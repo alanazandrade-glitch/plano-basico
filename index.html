@@ -2159,11 +2159,64 @@
       </div>
 
       <div class="pt-3 border-t flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border-card);">
+        <div class="w-full surface-soft rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-1">
+          <div class="min-w-0">
+            <span class="text-xs font-bold text-main block flex items-center gap-1.5">
+              <i data-lucide="hard-drive-download" class="w-3.5 h-3.5 text-accent"></i> Backup e Restauração
+            </span>
+            <p id="lastBackupInfo" class="text-[10px] text-muted mt-0.5">Nenhum backup exportado ainda.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="exportBackup()"
+              class="px-3.5 py-1.5 rounded-full btn-accent text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Exportar JSON
+            </button>
+            <label class="px-3.5 py-1.5 rounded-full surface-soft text-xs font-semibold text-main cursor-pointer hover:border-accent border border-transparent flex items-center gap-1.5">
+              <i data-lucide="upload" class="w-3.5 h-3.5 text-accent"></i> Importar backup
+              <input type="file" accept="application/json" class="hidden" onchange="importBackup(event)" />
+            </label>
+          </div>
+        </div>
+        <div class="w-full surface-soft rounded-xl p-3 space-y-2.5 mb-1">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="min-w-0">
+              <span class="text-xs font-bold text-main block flex items-center gap-1.5">
+                <i data-lucide="bell-ring" class="w-3.5 h-3.5 text-accent"></i> Notificações de Tarefas e Pagamentos
+              </span>
+              <p id="notifPermissionStatus" class="text-[10px] text-muted mt-0.5">Verificando permissão do navegador...</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="requestNotificationPermission()"
+                class="px-3 py-1.5 rounded-full btn-accent text-xs font-semibold flex items-center gap-1.5">
+                <i data-lucide="bell" class="w-3.5 h-3.5"></i> Ativar no navegador
+              </button>
+              <button type="button" onclick="checkScheduledNotifications(true)"
+                class="px-3 py-1.5 rounded-full surface-soft text-xs font-semibold text-main hover:border-accent border border-transparent">
+                Verificar agora
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-xs">
+            <label class="flex items-center gap-2 p-2 rounded-lg bg-black/15 cursor-pointer select-none">
+              <input id="prefNotifTasks" type="checkbox" onchange="updateNotificationPref('tasks', this.checked)" style="accent-color: var(--accent);" />
+              <span>Tarefas agendadas</span>
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded-lg bg-black/15 cursor-pointer select-none">
+              <input id="prefNotifPayments" type="checkbox" onchange="updateNotificationPref('payments', this.checked)" style="accent-color: var(--accent);" />
+              <span>Pagamentos pendentes</span>
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded-lg surface-soft px-2.5 py-1.5 text-[11px] text-muted flex-1">
+              <span>Antecedência:</span>
+              <select id="prefNotifAdvanceDays" onchange="updateNotificationPref('advanceDays', Number(this.value))" class="bg-transparent text-main font-semibold focus:outline-none ml-auto">
+                <option value="0" class="bg-[#161a1e] text-white">No dia</option>
+                <option value="1" class="bg-[#161a1e] text-white">1 dia antes</option>
+                <option value="2" class="bg-[#161a1e] text-white">2 dias antes</option>
+                <option value="3" class="bg-[#161a1e] text-white">3 dias antes</option>
+              </select>
+            </label>
+          </div>
+        </div>
         <div class="flex flex-wrap items-center gap-2">
-          <label class="px-3 py-1.5 rounded-full surface-soft text-xs font-semibold text-main cursor-pointer hover:border-accent border border-transparent">
-            Importar backup
-            <input type="file" accept="application/json" class="hidden" onchange="importBackup(event)" />
-          </label>
           <button type="button" onclick="resetAllData()" class="px-3 py-1.5 rounded-full surface-soft text-xs font-semibold text-rose-400 hover:opacity-85">
             Restaurar padrão
           </button>
@@ -2179,6 +2232,7 @@
     const STORAGE_KEY = 'plano_basico_html_v2';
     const AUTH_KEY = 'plano_basico_auth_v1';
     const PREFS_KEY = 'plano_basico_prefs_v1';
+    const NOTIF_LOG_KEY = 'plano_basico_notif_sent_v1';
     const uid = () => Math.random().toString(36).slice(2, 9);
     const fmtBRL = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
@@ -2220,70 +2274,73 @@
       {
         id: 'clean-mauve', group: 'Essenciais', label: 'Malva Discreto',
         accentLight: '#7E6182', accentDark: '#B69BB8', textLight: '#FFFFFF', textDark: '#171B20', soft: 'rgba(182,155,184,0.16)'
-      },
-      {
-        id: 'minimal-gray', group: 'Essenciais', label: 'Minimal Cinza',
-        accentLight: '#4B525A', accentDark: '#B4BCC4', textLight: '#FFFFFF', textDark: '#15181C', soft: 'rgba(180,188,196,0.16)',
-        light: { page: '#F1F2F3', card: '#FFFFFF', soft: '#E6E8EB', border: '#D2D6DC', text: '#22262B', muted: '#646B73', nav: 'rgba(255,255,255,0.94)' },
-        dark: { page: '#15171A', card: '#1F2327', soft: '#292E34', border: '#383F47', text: '#EBEEF2', muted: '#9EA6B0', nav: 'rgba(31,35,39,0.94)' }
-      },
-      {
-        id: 'minimal-offwhite', group: 'Essenciais', label: 'Minimal Offwhite',
-        accentLight: '#6F6A62', accentDark: '#DDD7CC', textLight: '#FFFFFF', textDark: '#1B1916', soft: 'rgba(221,215,204,0.20)',
-        light: { page: '#F8F7F4', card: '#FFFFFF', soft: '#F0EEE9', border: '#E1DDD5', text: '#2B2824', muted: '#736E66', nav: 'rgba(255,255,255,0.95)' },
-        dark: { page: '#181715', card: '#23211E', soft: '#2E2B27', border: '#403C36', text: '#F2EFEA', muted: '#AEA89E', nav: 'rgba(35,33,30,0.94)' }
-      },
-      {
-        id: 'delicate-gray', group: 'Editoriais', label: 'Cinza Delicado',
-        accentLight: '#6C737B', accentDark: '#C6CCD2', textLight: '#FFFFFF', textDark: '#181B1E', soft: 'rgba(198,204,210,0.18)',
-        light: { page: '#F4F5F6', card: '#FFFFFF', soft: '#ECEEF0', border: '#D8DCE0', text: '#262A2E', muted: '#6B727A', nav: 'rgba(255,255,255,0.94)' },
-        dark: { page: '#16181B', card: '#212428', soft: '#2C3035', border: '#3B4047', text: '#ECEFF2', muted: '#A3AAB2', nav: 'rgba(33,36,40,0.94)' }
-      },
-
-      // Editoriais (Adaptam superfícies no Claro e no Escuro)
-      {
-        id: 'stone-lavender', group: 'Editoriais', label: 'Stone & Lavender',
-        accentLight: '#756684', accentDark: '#C4B7D1', textLight: '#FFFFFF', textDark: '#19181E', soft: 'rgba(169,157,180,0.20)',
-        light: { page: '#F4F3F6', card: '#FFFFFF', soft: '#EAE7EE', border: '#D9D4E0', text: '#26232C', muted: '#6D6777', nav: 'rgba(255,255,255,0.94)' },
-        dark: { page: '#17161C', card: '#222029', soft: '#2E2B37', border: '#3E3A4A', text: '#ECEAF2', muted: '#A6A0B5', nav: 'rgba(34,32,41,0.94)' }
-      },
-      {
-        id: 'sand-greige', group: 'Editoriais', label: 'Sand & Greige',
-        accentLight: '#7E6E5D', accentDark: '#D1C3B2', textLight: '#FFFFFF', textDark: '#1D1C1A', soft: 'rgba(181,167,151,0.22)',
-        light: { page: '#F5F3EF', card: '#FFFFFF', soft: '#ECE8E1', border: '#DCD5CA', text: '#2C2925', muted: '#706A61', nav: 'rgba(255,255,255,0.94)' },
-        dark: { page: '#1A1917', card: '#252320', soft: '#33302C', border: '#45413B', text: '#EFECE6', muted: '#ADA69C', nav: 'rgba(37,35,32,0.94)' }
-      },
-      {
-        id: 'blue-haze', group: 'Editoriais', label: 'Blue Haze',
-        accentLight: '#56728E', accentDark: '#B3C6D8', textLight: '#FFFFFF', textDark: '#171C23', soft: 'rgba(145,166,188,0.20)',
-        light: { page: '#F1F5F8', card: '#FFFFFF', soft: '#E4EBF1', border: '#CFD9E3', text: '#202B36', muted: '#627282', nav: 'rgba(255,255,255,0.94)' },
-        dark: { page: '#141920', card: '#1F2630', soft: '#2A3442', border: '#394658', text: '#EAF0F6', muted: '#9DB0C4', nav: 'rgba(31,38,48,0.94)' }
-      },
-      {
-        id: 'sage-pearl', group: 'Editoriais', label: 'Sage & Pearl',
-        accentLight: '#58725A', accentDark: '#BAC9BB', textLight: '#FFFFFF', textDark: '#171D19', soft: 'rgba(148,164,147,0.20)',
-        light: { page: '#F2F5F2', card: '#FFFFFF', soft: '#E5ECE5', border: '#CED9CE', text: '#212B23', muted: '#637165', nav: 'rgba(255,255,255,0.94)' },
-        dark: { page: '#151B17', card: '#202822', soft: '#2B362E', border: '#3B493F', text: '#EBF0EC', muted: '#A1B0A4', nav: 'rgba(32,40,34,0.94)' }
-      },
-
-      // Vibrantes (Acentos de destaque)
-      {
-        id: 'emerald', group: 'Vibrantes', label: 'Esmeralda',
-        accentLight: '#2E8B67', accentDark: '#6EE7B7', textLight: '#FFFFFF', textDark: '#0B2219', soft: 'rgba(110,231,183,0.16)'
-      },
-      {
-        id: 'wine', group: 'Vibrantes', label: 'Vinho Suave',
-        accentLight: '#9A4356', accentDark: '#D47A8D', textLight: '#FFFFFF', textDark: '#1D0D12', soft: 'rgba(184,93,111,0.18)'
-      },
-      {
-        id: 'indigo', group: 'Vibrantes', label: 'Índigo Real',
-        accentLight: '#4F5BD5', accentDark: '#8FA0FF', textLight: '#FFFFFF', textDark: '#11153A', soft: 'rgba(129,140,248,0.16)'
-      },
-      {
-        id: 'terracotta', group: 'Vibrantes', label: 'Terracota',
-        accentLight: '#B4563E', accentDark: '#E5957F', textLight: '#FFFFFF', textDark: '#240E08', soft: 'rgba(224,122,95,0.18)'
       }
     ];
+
+    function updateBackupInfoLabel() {
+      const el = document.getElementById('lastBackupInfo');
+      if (!el) return;
+      try {
+        const ts = localStorage.getItem('plano_basico_last_backup_v1');
+        if (ts) {
+          const dt = new Date(ts);
+          if (!Number.isNaN(dt.getTime())) {
+            el.textContent = `Último backup em ${dt.toLocaleDateString('pt-BR')} às ${dt.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}.`;
+            return;
+          }
+        }
+      } catch {}
+      el.textContent = 'Nenhum backup exportado ainda.';
+    }
+
+    function exportBackup() {
+      try {
+        const payload = {
+          app: 'Plano Básico',
+          version: 'v4',
+          exportedAt: new Date().toISOString(),
+          state,
+          prefs
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const stamp = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `plano-basico-backup-${stamp}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        localStorage.setItem('plano_basico_last_backup_v1', payload.exportedAt);
+        updateBackupInfoLabel();
+        showToast('Backup exportado com sucesso!');
+      } catch {
+        showToast('Não foi possível exportar o backup.');
+      }
+    }
+
+    function importBackup(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        try {
+          const p = JSON.parse(ev.target.result);
+          if (p.state) {
+            state = p.state;
+            if (p.prefs) { prefs = p.prefs; applyPrefs(); }
+            saveState(); renderAll(); updateBackupInfoLabel(); closeModal('settingsModal'); showToast('Backup importado!');
+          } else if (p.tasks && p.studies) {
+            state = p; saveState(); renderAll(); updateBackupInfoLabel(); closeModal('settingsModal'); showToast('Backup importado!');
+          } else {
+            showToast('Arquivo de backup inválido.');
+          }
+        } catch { showToast('Arquivo inválido.'); }
+      };
+      r.readAsText(file);
+      e.target.value = '';
+    }
 
     const BACKGROUNDS = [
       {
@@ -2331,15 +2388,184 @@
     let prefs = (() => {
       try {
         const s = localStorage.getItem(PREFS_KEY);
-        if (s) return JSON.parse(s);
+        if (s) {
+          const parsed = JSON.parse(s);
+          parsed.notifications = Object.assign({ tasks: true, payments: true, advanceDays: 1 }, parsed.notifications || {});
+          return parsed;
+        }
       } catch {}
-      return { layout: 'full', themeMode: 'dark', font: 'Outfit', fontSize: '17px', palette: 'sage-green', bg: 'forest', customBg: '', homeStudySource: 'planner', cardOpacity: 65 };
+      return {
+        layout: 'full',
+        themeMode: 'dark',
+        font: 'Outfit',
+        fontSize: '17px',
+        palette: 'sage-green',
+        bg: 'forest',
+        customBg: '',
+        homeStudySource: 'planner',
+        cardOpacity: 65,
+        notifications: { tasks: true, payments: true, advanceDays: 1 }
+      };
     })();
 
     function savePrefs() {
       try {
         localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
       } catch {}
+    }
+
+    function getNotificationPrefs() {
+      prefs.notifications = Object.assign({ tasks: true, payments: true, advanceDays: 1 }, prefs.notifications || {});
+      return prefs.notifications;
+    }
+
+    function syncNotificationSettingsUI() {
+      const nPrefs = getNotificationPrefs();
+      const tasksEl = document.getElementById('prefNotifTasks');
+      const payEl = document.getElementById('prefNotifPayments');
+      const advEl = document.getElementById('prefNotifAdvanceDays');
+      const statusEl = document.getElementById('notifPermissionStatus');
+
+      if (tasksEl) tasksEl.checked = !!nPrefs.tasks;
+      if (payEl) payEl.checked = !!nPrefs.payments;
+      if (advEl) advEl.value = String(nPrefs.advanceDays ?? 1);
+
+      if (statusEl) {
+        if (!('Notification' in window)) {
+          statusEl.textContent = 'Este navegador não suporta notificações nativas; alertas internos continuam ativos.';
+        } else if (Notification.permission === 'granted') {
+          statusEl.textContent = 'Notificações nativas ativadas no navegador.';
+        } else if (Notification.permission === 'denied') {
+          statusEl.textContent = 'Permissão bloqueada no navegador. Libere nas configurações do site.';
+        } else {
+          statusEl.textContent = 'Permissão pendente. Clique em "Ativar no navegador".';
+        }
+      }
+    }
+
+    function updateNotificationPref(key, value) {
+      const nPrefs = getNotificationPrefs();
+      nPrefs[key] = value;
+      savePrefs();
+      syncNotificationSettingsUI();
+      showToast('Preferência de notificação salva!');
+    }
+
+    async function requestNotificationPermission() {
+      if (!('Notification' in window)) {
+        syncNotificationSettingsUI();
+        return showToast('Navegador sem suporte a notificações nativas. Alertas no app ativos.');
+      }
+      try {
+        const perm = await Notification.requestPermission();
+        syncNotificationSettingsUI();
+        if (perm === 'granted') {
+          showToast('Notificações do navegador ativadas!');
+          checkScheduledNotifications(true);
+        } else {
+          showToast('Permissão não concedida. Alertas internos permanecem ativos.');
+        }
+      } catch {
+        syncNotificationSettingsUI();
+        showToast('Não foi possível solicitar permissão de notificação.');
+      }
+    }
+
+    function getSentNotificationsMap() {
+      try {
+        const raw = localStorage.getItem(NOTIF_LOG_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveSentNotificationsMap(map) {
+      try {
+        localStorage.setItem(NOTIF_LOG_KEY, JSON.stringify(map));
+      } catch {}
+    }
+
+    function toIsoDateLocal(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function emitReminderNotification(dedupeKey, title, body, force = false) {
+      const sentMap = getSentNotificationsMap();
+      const todayIso = toIsoDateLocal(new Date());
+      const fullKey = `${todayIso}:${dedupeKey}`;
+      if (!force && sentMap[fullKey]) return false;
+
+      sentMap[fullKey] = Date.now();
+      saveSentNotificationsMap(sentMap);
+
+      showToast(`${title}: ${body}`);
+
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification(title, { body, tag: dedupeKey });
+        } catch {}
+      }
+      return true;
+    }
+
+    function checkScheduledNotifications(force = false) {
+      const nPrefs = getNotificationPrefs();
+      const now = new Date();
+      const todayIso = toIsoDateLocal(now);
+      const advanceDays = Math.max(0, Number(nPrefs.advanceDays) || 0);
+      const limitDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + advanceDays);
+      const limitIso = toIsoDateLocal(limitDate);
+      const nowHm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      let triggered = 0;
+
+      if (nPrefs.tasks) {
+        const agendaTasks = state?.agenda?.tasks || [];
+        agendaTasks.forEach(t => {
+          if (!t || t.status === 'done' || !t.date) return;
+          if (t.date < todayIso || t.date > limitIso) return;
+          if (t.date === todayIso && t.time && t.time > nowHm && !force) return;
+          const label = t.date === todayIso ? `Hoje${t.time ? ` às ${t.time}` : ''}` : `Vence em ${t.date}`;
+          if (emitReminderNotification(`task-${t.id}`, 'Tarefa agendada', `${t.title} (${label})`, force)) {
+            triggered++;
+          }
+        });
+
+        const workTasks = state?.work?.tasks || [];
+        workTasks.forEach(t => {
+          if (!t || t.status === 'done' || !t.due) return;
+          if (t.due < todayIso || t.due > limitIso) return;
+          if (emitReminderNotification(`work-${t.id}`, 'Tarefa de trabalho', `${t.title} (${t.due})`, force)) {
+            triggered++;
+          }
+        });
+      }
+
+      if (nPrefs.payments) {
+        const entries = state?.wallet?.entries || [];
+        entries.forEach(e => {
+          if (!e || e.type !== 'expense' || e.paid || !e.dueDate) return;
+          if (e.dueDate > limitIso) return;
+          const statusTxt = e.dueDate < todayIso ? 'Vencida' : (e.dueDate === todayIso ? 'Vence hoje' : `Vence em ${e.dueDate}`);
+          if (emitReminderNotification(`pay-${e.id}`, 'Pagamento pendente', `${e.title} • ${fmtBRL(e.amount)} (${statusTxt})`, force)) {
+            triggered++;
+          }
+        });
+      }
+
+      if (force && triggered === 0) {
+        showToast('Nenhuma tarefa ou pagamento pendente na janela configurada.');
+      }
+      return triggered;
+    }
+
+    let notificationWatcherStarted = false;
+    function startNotificationWatcher() {
+      if (notificationWatcherStarted) return;
+      notificationWatcherStarted = true;
+      setTimeout(() => checkScheduledNotifications(false), 1800);
+      setInterval(() => checkScheduledNotifications(false), 60000);
     }
 
     function setPreference(key, value) {
@@ -2517,13 +2743,20 @@
         const raw = localStorage.getItem(AUTH_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          return {
-            users: Array.isArray(parsed.users) ? parsed.users : [],
-            session: parsed.session || null
-          };
+          const users = Array.isArray(parsed.users) ? parsed.users : [];
+          const session = parsed.session && typeof parsed.session === 'object' ? parsed.session : null;
+          return { users, session };
         }
       } catch {}
       return { users: [], session: null };
+    }
+
+    function hasValidSession(store) {
+      const s = store?.session;
+      if (!s || typeof s.name !== 'string' || !s.name.trim()) return false;
+      if (s.guest === true || s.email === 'visitante@planobasico.app') return true;
+      if (!s.email || typeof s.email !== 'string') return false;
+      return Array.isArray(store.users) && store.users.some(u => u.email === s.email.trim().toLowerCase());
     }
 
     function saveAuthStore(store) {
@@ -2640,7 +2873,7 @@
 
     function enterAsGuest() {
       const store = getAuthStore();
-      store.session = { name: 'Visitante', email: 'visitante@planobasico.app' };
+      store.session = { name: 'Visitante', email: 'visitante@planobasico.app', guest: true };
       saveAuthStore(store);
       enterApp('Visitante');
     }
@@ -7685,7 +7918,7 @@
       ensureModalsAtRoot();
       const el = document.getElementById(id);
       if (el) {
-        if (id === 'settingsModal') applyPrefs();
+        if (id === 'settingsModal') { applyPrefs(); updateBackupInfoLabel(); syncNotificationSettingsUI(); }
         el.classList.remove('hidden');
         if (window.lucide) lucide.createIcons();
       }
@@ -7699,10 +7932,15 @@
     window.addEventListener('DOMContentLoaded', () => {
       ensureModalsAtRoot();
       applyPrefs();
+      syncNotificationSettingsUI();
       restorePomRuntime();
+      startNotificationWatcher();
       const store = getAuthStore();
-      if (store.session && store.session.name) {
-        enterApp(store.session.name);
+      document.getElementById('aiAssistantFab')?.classList.add('hidden');
+      document.getElementById('appShell')?.classList.add('hidden');
+      document.getElementById('authScreen')?.classList.remove('hidden');
+      if (hasValidSession(store)) {
+        enterApp(store.session.name.trim());
       } else if (window.lucide) {
         lucide.createIcons();
       }
