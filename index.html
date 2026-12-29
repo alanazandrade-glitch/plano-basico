@@ -1763,7 +1763,7 @@
             </section>
 
             <!-- Card TREINOS -->
-            <section id="workoutPlannerCard" class="glass-card p-3.5 flex flex-col justify-between gap-2" data-health-card="h-workouts">
+            <section id="workoutPlannerCard" class="glass-card p-3 flex flex-col justify-between gap-1.5" data-health-card="h-workouts">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="text-xs uppercase tracking-wider text-muted font-bold flex items-center gap-1.5">
@@ -1780,30 +1780,30 @@
                   </button>
                 </div>
               </div>
-              <div id="hCardBody-h-workouts" class="flex-1 flex flex-col justify-between gap-2.5">
+              <div id="hCardBody-h-workouts" class="flex-1 flex flex-col justify-between gap-2">
                 <div class="flex items-baseline justify-between gap-2">
-                  <div class="text-xs text-muted"><strong id="workoutCount" class="text-xl text-main tabular-nums">0</strong> de <span id="workoutGoalText">4</span> nesta semana</div>
+                  <div class="text-xs text-muted"><strong id="workoutCount" class="text-lg text-main tabular-nums">0</strong> de <span id="workoutGoalText">4</span> nesta semana</div>
                   <button type="button" onclick="switchHealthSub('planner')" class="text-xs text-accent font-semibold hover:underline">Planejamento completo →</button>
                 </div>
-                <div id="workoutDaysGrid" class="grid grid-cols-7 gap-1.5 text-center"></div>
-                <div class="flex flex-wrap gap-2 pt-1.5 border-t" style="border-color: var(--border-card);">
-                  <button type="button" onclick="quickLogWorkout()" class="flex-1 py-1.5 px-3 rounded-full surface-soft hover:bg-accent-soft text-main text-xs font-semibold transition">
+                <div id="workoutDaysGrid" class="grid grid-cols-7 gap-1 text-center"></div>
+                <div class="flex flex-wrap gap-1.5 pt-1 border-t" style="border-color: var(--border-card);">
+                  <button type="button" onclick="quickLogWorkout()" class="flex-1 py-1 px-2.5 rounded-full surface-soft hover:bg-accent-soft text-main text-xs font-semibold transition">
                     Concluir próximo
                   </button>
-                  <button type="button" onclick="openHealthDetailModal('workoutExtra')" class="px-3 py-1.5 rounded-full surface-soft text-accent text-xs font-semibold hover:opacity-85">
+                  <button type="button" onclick="openHealthDetailModal('workoutExtra')" class="px-2.5 py-1 rounded-full surface-soft text-accent text-xs font-semibold hover:opacity-85">
                     + Treino extra
                   </button>
                   <a href="https://www.hevyapp.com/" target="_blank" rel="noopener noreferrer"
-                    class="px-3 py-1.5 rounded-full btn-accent text-xs font-semibold flex items-center justify-center gap-1.5 shrink-0"
+                    class="px-2.5 py-1 rounded-full btn-accent text-xs font-semibold flex items-center justify-center gap-1 shrink-0"
                     title="Abrir o app Hevy">
-                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Hevy
+                    <i data-lucide="external-link" class="w-3 h-3"></i> Hevy
                   </a>
                 </div>
               </div>
             </section>
 
             <!-- Card HÁBITOS DE AUTOCUIDADO (quadradinhos lado a lado compactos com texto maior) -->
-            <section class="glass-card p-3.5 flex flex-col justify-between gap-2" data-health-card="h-selfcare">
+            <section class="glass-card p-3 flex flex-col justify-between gap-1.5" data-health-card="h-selfcare">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
                   <h3 class="text-xs uppercase tracking-wider text-muted font-bold flex items-center gap-1.5">
@@ -1819,16 +1819,16 @@
                   </button>
                 </div>
               </div>
-              <div id="hCardBody-h-selfcare" class="flex-1 flex flex-col justify-between gap-2">
-                <div id="selfcareList" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-40 overflow-y-auto pr-0.5"></div>
-                <form onsubmit="addSelfcare(event)" class="flex gap-1.5 pt-1.5 border-t" style="border-color: var(--border-card);">
+              <div id="hCardBody-h-selfcare" class="flex-1 flex flex-col justify-between gap-1.5">
+                <div id="selfcareList" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 max-h-28 overflow-y-auto pr-0.5"></div>
+                <form onsubmit="addSelfcare(event)" class="flex gap-1.5 pt-1 border-t" style="border-color: var(--border-card);">
                   <input id="newSelfcareInput" type="text" placeholder="Novo hábito (ex.: Skincare, pausa...)"
                     class="flex-1 surface-soft rounded-xl px-2.5 py-1 text-xs focus:outline-none"/>
                   <select id="newSelfcareFreq" class="surface-soft rounded-xl px-2 py-1 text-xs text-main focus:outline-none">
                     <option value="daily">Diário</option>
                     <option value="weekly">Semanal</option>
                   </select>
-                  <button type="submit" class="px-3 py-1 rounded-xl btn-accent text-xs font-bold">+</button>
+                  <button type="submit" class="px-2.5 py-1 rounded-xl btn-accent text-xs font-bold">+</button>
                 </form>
               </div>
             </section>
@@ -13099,26 +13099,26 @@
             const streak = calcSelfcareStreak(s);
             return `
               <div onclick="toggleSelfcare('${s.id}')" role="button" tabindex="0"
-                class="group relative min-h-[74px] p-2.5 rounded-xl flex flex-col justify-between gap-1.5 cursor-pointer select-none transition-all border ${
+                class="group relative min-h-[58px] p-2 rounded-xl flex flex-col justify-between gap-1 cursor-pointer select-none transition-all border ${
                   s.done ? 'btn-accent border-transparent shadow-sm' : 'surface-soft border-transparent hover:border-accent/60'
                 }">
                 <div class="flex items-start justify-between gap-1">
-                  <span class="text-xs sm:text-[13px] font-bold leading-snug line-clamp-2 ${s.done ? 'line-through opacity-90' : 'text-main'}"
+                  <span class="text-xs font-bold leading-tight line-clamp-2 ${s.done ? 'line-through opacity-90' : 'text-main'}"
                     style="${s.done ? 'color: var(--accent-text);' : ''}">${s.title}</span>
-                  <span class="w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${s.done ? 'bg-black/20' : 'border border-current opacity-30'}"
+                  <span class="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${s.done ? 'bg-black/20' : 'border border-current opacity-30'}"
                     style="${s.done ? 'color: var(--accent-text);' : 'color: var(--text-muted);'}">
-                    <i data-lucide="check" class="w-2.5 h-2.5"></i>
+                    <i data-lucide="check" class="w-2 h-2"></i>
                   </span>
                 </div>
-                <div class="flex items-center justify-between gap-1 pt-0.5">
+                <div class="flex items-center justify-between gap-1">
                   <div class="flex items-center gap-1">
-                    <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${s.done ? 'bg-black/15' : 'bg-black/10 text-muted'}"
+                    <span class="px-1 py-0.5 rounded text-[9.5px] font-semibold ${s.done ? 'bg-black/15' : 'bg-black/10 text-muted'}"
                       style="${s.done ? 'color: var(--accent-text);' : ''}">${s.freq === 'weekly' ? 'Sem' : 'Dia'}</span>
-                    ${streak > 0 ? `<span class="text-[10.5px] font-bold tabular-nums ${s.done ? '' : 'text-amber-300'}" style="${s.done ? 'color: var(--accent-text);' : ''}">${streak}d</span>` : ''}
+                    ${streak > 0 ? `<span class="text-[10px] font-bold tabular-nums ${s.done ? '' : 'text-amber-300'}" style="${s.done ? 'color: var(--accent-text);' : ''}">${streak}d</span>` : ''}
                   </div>
-                  <div class="flex items-center gap-1 opacity-75 group-hover:opacity-100" onclick="event.stopPropagation()">
-                    <button type="button" onclick="editSelfcare('${s.id}')" class="p-0.5 hover:opacity-100" style="${s.done ? 'color: var(--accent-text);' : 'color: var(--text-muted);'}" title="Editar"><i data-lucide="pencil" class="w-3 h-3"></i></button>
-                    <button type="button" onclick="deleteSelfcare('${s.id}')" class="p-0.5 hover:text-rose-400" style="${s.done ? 'color: var(--accent-text);' : 'color: var(--text-muted);'}" title="Excluir"><i data-lucide="trash-2" class="w-3 h-3"></i></button>
+                  <div class="flex items-center gap-0.5 opacity-75 group-hover:opacity-100" onclick="event.stopPropagation()">
+                    <button type="button" onclick="editSelfcare('${s.id}')" class="p-0.5 hover:opacity-100" style="${s.done ? 'color: var(--accent-text);' : 'color: var(--text-muted);'}" title="Editar"><i data-lucide="pencil" class="w-2.5 h-2.5"></i></button>
+                    <button type="button" onclick="deleteSelfcare('${s.id}')" class="p-0.5 hover:text-rose-400" style="${s.done ? 'color: var(--accent-text);' : 'color: var(--text-muted);'}" title="Excluir"><i data-lucide="trash-2" class="w-2.5 h-2.5"></i></button>
                   </div>
                 </div>
               </div>
