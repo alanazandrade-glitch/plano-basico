@@ -463,9 +463,9 @@
           </div>
         </section>
 
-        <!-- Linha 3: Cinco blocos operacionais padronizados lado a lado -->
-        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
-          <!-- Estudo do Dia -->
+        <!-- Linha 3: Blocos operacionais uniformes (4 colunas com Hidratação + Sono & Humor empilhados compactos) -->
+        <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5 items-stretch">
+          <!-- Coluna 1: Estudo do Dia -->
           <div class="glass-card p-4 flex flex-col justify-between gap-3">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[10px] uppercase tracking-wider text-muted font-semibold flex items-center gap-1.5">
@@ -500,28 +500,7 @@
             </button>
           </div>
 
-          <!-- Hidratação -->
-          <div class="glass-card p-4 flex flex-col justify-between gap-3">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] uppercase tracking-wider text-muted font-semibold flex items-center gap-1.5">
-                <i data-lucide="droplets" class="w-3.5 h-3.5" style="color: var(--color-blue);"></i> Hidratação
-              </span>
-              <span id="homeWaterPct" class="text-[11px] font-bold" style="color: var(--color-blue);">0%</span>
-            </div>
-            <div class="space-y-2">
-              <div class="flex items-baseline justify-between">
-                <span id="homeWaterValue" class="text-2xl font-bold text-main tabular-nums">0 L</span>
-                <span id="homeWaterGoal" class="text-[11px] text-muted">Meta: 2.5 L</span>
-              </div>
-              <div id="homeWaterCups" class="grid grid-cols-5 gap-1.5 pt-0.5" aria-label="Copinhos de hidratação"></div>
-            </div>
-            <div class="grid grid-cols-2 gap-1.5">
-              <button type="button" onclick="addWater(200)" class="py-2 rounded-full surface-soft hover:opacity-85 text-xs font-semibold">+200 ml</button>
-              <button type="button" onclick="addWater(500)" class="py-2 rounded-full text-xs font-bold text-[#0B0B0C] hover:opacity-90 transition" style="background: var(--color-blue);">+500 ml</button>
-            </div>
-          </div>
-
-          <!-- Treino (nome do treino, dia, hora + dica e motivação inteligentes baseadas no sono e humor) -->
+          <!-- Coluna 2: Treino (nome do treino, dia, hora + dica e motivação inteligentes baseadas no sono e humor) -->
           <div onclick="goToWorkoutPlanner()" role="button" tabindex="0" title="Abrir planejamento de treinos"
             class="glass-card p-4 flex flex-col justify-between gap-2.5 cursor-pointer hover:border-accent transition">
             <div class="flex items-center justify-between gap-2">
@@ -553,44 +532,60 @@
             </div>
           </div>
 
-          <!-- Sono e Humor -->
-          <div class="glass-card p-4 flex flex-col justify-between gap-3">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] uppercase tracking-wider text-muted font-semibold flex items-center gap-1.5">
-                <i data-lucide="moon" class="w-3.5 h-3.5 shrink-0" style="color: var(--color-blue);"></i> Sono & Humor
-              </span>
-              <span id="homeSleepGoalText" class="text-[11px] text-muted">Meta: 8h</span>
-            </div>
-            <div class="space-y-0.5">
-              <div class="flex items-baseline gap-2.5">
-                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full surface-soft shrink-0 self-center" style="color: var(--color-blue);" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="8.5" opacity="0.9"></circle>
-                    <path d="M12 7.5v4.7l3 1.8"></path>
-                  </svg>
+          <!-- Coluna 3: Hidratação + Sono & Humor compactos um em cima do outro -->
+          <div class="flex flex-col gap-3">
+            <!-- Hidratação (compacto) -->
+            <div class="glass-card p-3 flex flex-col justify-between gap-2 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] uppercase tracking-wider text-muted font-semibold flex items-center gap-1.5">
+                  <i data-lucide="droplets" class="w-3.5 h-3.5" style="color: var(--color-blue);"></i> Hidratação
                 </span>
-                <span id="homeSleepHours" onclick="switchTab('health')" role="button" tabindex="0" title="Registrar horas dormidas na aba Saúde"
-                  class="text-3xl sm:text-4xl font-extrabold text-main tabular-nums leading-none whitespace-nowrap cursor-pointer hover:opacity-85 transition">--:--</span>
-                <span id="homeSleepSubLabel" class="text-xs font-medium text-muted whitespace-nowrap">dormidas</span>
+                <div class="flex items-center gap-1.5">
+                  <span id="homeWaterGoal" class="text-[10px] text-muted">Meta: 2.5 L</span>
+                  <span id="homeWaterPct" class="text-[10.5px] font-bold tabular-nums" style="color: var(--color-blue);">0%</span>
+                </div>
               </div>
-              <p class="text-xs text-muted pt-1">Média 7 dias: <strong id="homeSleepAvgText" class="text-main">--:--</strong></p>
+              <div class="flex items-center gap-2.5">
+                <span id="homeWaterValue" class="text-lg font-extrabold text-main tabular-nums shrink-0">0 L</span>
+                <div id="homeWaterCups" class="grid grid-cols-5 gap-1 flex-1" aria-label="Copinhos de hidratação"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="addWater(200)" class="py-1 rounded-full surface-soft hover:opacity-85 text-[11px] font-semibold">+200 ml</button>
+                <button type="button" onclick="addWater(500)" class="py-1 rounded-full text-[11px] font-bold text-[#0B0B0C] hover:opacity-90 transition" style="background: var(--color-blue);">+500 ml</button>
+              </div>
             </div>
-            <div class="space-y-2.5 pt-1.5 border-t" style="border-color: var(--border-card);">
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[10px] font-semibold uppercase tracking-wider text-muted">Qualidade do sono</span>
-                  <span id="homeSleepQualityLabel" class="text-[10px] font-bold text-accent">Boa • 4/5</span>
+
+            <!-- Sono e Humor (compacto) -->
+            <div class="glass-card p-3 flex flex-col justify-between gap-2 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] uppercase tracking-wider text-muted font-semibold flex items-center gap-1.5">
+                  <i data-lucide="moon" class="w-3.5 h-3.5 shrink-0" style="color: var(--color-blue);"></i> Sono & Humor
+                </span>
+                <span id="homeSleepGoalText" class="text-[10px] text-muted">Meta: 8h</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <div class="flex items-baseline gap-1.5">
+                  <span id="homeSleepHours" onclick="switchTab('health')" role="button" tabindex="0" title="Registrar horas dormidas na aba Saúde"
+                    class="text-xl font-extrabold text-main tabular-nums leading-none whitespace-nowrap cursor-pointer hover:opacity-85 transition">--:--</span>
+                  <span id="homeSleepSubLabel" class="text-[10px] font-medium text-muted whitespace-nowrap">dormidas</span>
+                </div>
+                <span class="text-[10px] text-muted whitespace-nowrap">7d: <strong id="homeSleepAvgText" class="text-main">--:--</strong></span>
+              </div>
+              <div class="space-y-1.5 pt-1 border-t" style="border-color: var(--border-card);">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-[9.5px] font-semibold uppercase tracking-wider text-muted">Qualidade</span>
+                  <span id="homeSleepQualityLabel" class="text-[9.5px] font-bold text-accent">Boa • 4/5</span>
                 </div>
                 <div class="grid grid-cols-5 gap-1" id="homeSleepQualityBtns" role="group" aria-label="Qualidade do sono"></div>
-              </div>
-              <div class="flex items-center justify-between gap-1.5">
-                <span class="text-[10px] font-semibold uppercase tracking-wider text-muted shrink-0">Humor</span>
-                <div class="flex items-center justify-start gap-1 overflow-x-auto no-scrollbar min-w-0" id="homeMoodBtns" role="group" aria-label="Humor do dia"></div>
+                <div class="flex items-center justify-between gap-1.5 pt-0.5">
+                  <span class="text-[9.5px] font-semibold uppercase tracking-wider text-muted shrink-0">Humor</span>
+                  <div class="flex items-center justify-start gap-1 overflow-x-auto no-scrollbar min-w-0" id="homeMoodBtns" role="group" aria-label="Humor do dia"></div>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Hábitos (compacto, lado a lado com Treino e Sono & Humor) -->
+          <!-- Coluna 4: Hábitos -->
           <div class="glass-card p-4 flex flex-col justify-between gap-2.5">
             <div class="space-y-1.5">
               <div class="flex items-center justify-between gap-2">
