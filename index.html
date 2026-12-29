@@ -397,112 +397,112 @@
       </header>
 
       <!-- ÁREA 1: PÁGINA INICIAL -->
-      <main id="view-home" class="space-y-4">
+      <main id="view-home" class="space-y-3">
         <!-- Linha 1: Saudação + Contagem da Prova + Seletor Semanal -->
-        <section class="grid grid-cols-1 xl:grid-cols-12 gap-3.5 items-stretch">
-          <div class="xl:col-span-5 px-1 py-1 flex flex-col justify-between gap-3">
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-3 items-stretch">
+          <div class="xl:col-span-5 px-1 py-0.5 flex flex-col justify-between gap-2">
             <div>
               <span class="text-[10px] uppercase tracking-[0.16em] text-muted font-semibold">Visão do dia</span>
-              <h2 id="homeGreeting" class="text-2xl sm:text-[28px] font-bold text-main tracking-tight mt-1">Boa tarde, Alana</h2>
-              <p id="homeDateLabel" class="text-xs text-muted mt-1 capitalize">Hoje é segunda-feira, 28 de dezembro de 2026</p>
+              <h2 id="homeGreeting" class="text-xl sm:text-2xl font-bold text-main tracking-tight mt-0.5">Boa tarde, Alana</h2>
+              <p id="homeDateLabel" class="text-[11px] text-muted mt-0.5 capitalize">Hoje é segunda-feira, 28 de dezembro de 2026</p>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5 pt-2">
+            <div class="flex flex-wrap items-center gap-1.5 pt-1">
               <button type="button" onclick="syncAutoGoals(true)"
-                class="px-3 py-1.5 rounded-full surface-soft text-[11px] font-semibold text-main hover:border-accent border border-transparent transition flex items-center gap-1.5">
+                class="px-2.5 py-1 rounded-full surface-soft text-[11px] font-semibold text-main hover:border-accent border border-transparent transition flex items-center gap-1.5">
                 <i data-lucide="refresh-cw" class="w-3 h-3 text-accent"></i> Sincronizar metas
               </button>
               <button type="button" onclick="runSmartReview()"
-                class="px-3 py-1.5 rounded-full surface-soft text-[11px] font-semibold text-main hover:border-accent border border-transparent transition flex items-center gap-1.5">
+                class="px-2.5 py-1 rounded-full surface-soft text-[11px] font-semibold text-main hover:border-accent border border-transparent transition flex items-center gap-1.5">
                 <i data-lucide="brain" class="w-3 h-3" style="color: var(--color-blue);"></i> Revisão
               </button>
               <button type="button" onclick="switchTab('studies'); switchStudySub('performance');"
-                class="px-3 py-1.5 rounded-full surface-soft text-[11px] font-semibold text-main hover:border-accent border border-transparent transition flex items-center gap-1.5">
+                class="px-2.5 py-1 rounded-full surface-soft text-[11px] font-semibold text-main hover:border-accent border border-transparent transition flex items-center gap-1.5">
                 <i data-lucide="bar-chart-3" class="w-3 h-3" style="color: var(--color-green);"></i> Relatório
               </button>
             </div>
           </div>
 
-          <div id="countdownCard" class="xl:col-span-3 p-4 sm:p-5 rounded-[1.125rem] flex flex-col justify-between gap-2.5 transition-all duration-300"
-            style="background: var(--accent); color: var(--accent-text); border: 1px solid color-mix(in srgb, var(--accent-text) 18%, transparent); box-shadow: 0 14px 32px color-mix(in srgb, var(--accent) 28%, transparent);">
+          <div id="countdownCard" class="xl:col-span-3 p-3.5 rounded-[1.125rem] flex flex-col justify-between gap-1.5 transition-all duration-300"
+            style="background: var(--accent); color: var(--accent-text); border: 1px solid color-mix(in srgb, var(--accent-text) 18%, transparent); box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 24%, transparent);">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
-                <span class="text-[10px] uppercase tracking-wider font-bold flex items-center gap-1" style="color: var(--accent-text); opacity: 0.82;">
+                <span class="text-[9.5px] uppercase tracking-wider font-bold flex items-center gap-1" style="color: var(--accent-text); opacity: 0.82;">
                   <i data-lucide="target" class="w-3 h-3 shrink-0" style="color: var(--accent-text);"></i> Prova alvo
                 </span>
-                <h3 id="countdownExamName" class="text-lg sm:text-xl font-extrabold leading-tight mt-0.5 truncate" style="color: var(--accent-text);">Concurso Técnico DF</h3>
+                <h3 id="countdownExamName" class="text-base sm:text-lg font-extrabold leading-tight mt-0.5 truncate" style="color: var(--accent-text);">Concurso Técnico DF</h3>
               </div>
               <button type="button" onclick="openExamCountdownModal()"
                 class="p-1.5 rounded-lg shrink-0 transition cursor-pointer hover:scale-105"
                 style="background: color-mix(in srgb, var(--accent-text) 14%, transparent); color: var(--accent-text); border: 1px solid color-mix(in srgb, var(--accent-text) 22%, transparent);"
                 title="Editar prova" aria-label="Editar contagem regressiva da prova">
-                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                <i data-lucide="pencil" class="w-3 h-3"></i>
               </button>
             </div>
             <div class="flex items-baseline justify-between gap-2">
               <div class="flex items-baseline gap-1.5">
-                <span id="countdownDays" class="text-5xl sm:text-6xl font-black tabular-nums leading-none" style="color: var(--accent-text);">--</span>
-                <span class="text-xs font-bold" style="color: var(--accent-text); opacity: 0.82;">dias</span>
+                <span id="countdownDays" class="text-4xl sm:text-[42px] font-black tabular-nums leading-none" style="color: var(--accent-text);">--</span>
+                <span class="text-[11px] font-bold" style="color: var(--accent-text); opacity: 0.82;">dias</span>
               </div>
-              <span id="countdownDateText" class="text-[11px] font-semibold flex items-center gap-1" style="color: var(--accent-text); opacity: 0.9;">
+              <span id="countdownDateText" class="text-[10.5px] font-semibold flex items-center gap-1" style="color: var(--accent-text); opacity: 0.9;">
                 <i data-lucide="calendar" class="w-3 h-3" style="color: var(--accent-text);"></i> --/--/----
               </span>
             </div>
-            <div class="h-1.5 rounded-full overflow-hidden" style="background: color-mix(in srgb, var(--accent-text) 22%, transparent);">
+            <div class="h-1 rounded-full overflow-hidden" style="background: color-mix(in srgb, var(--accent-text) 22%, transparent);">
               <div id="countdownBar" class="h-full rounded-full transition-all duration-500" style="width: 45%; background: var(--accent-text);"></div>
             </div>
           </div>
 
-          <div class="xl:col-span-4 glass-card p-4 flex flex-col justify-between gap-2.5">
+          <div class="xl:col-span-4 glass-card p-3.5 flex flex-col justify-between gap-2">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-main flex items-center gap-1.5">
-                <i data-lucide="calendar-days" class="w-4 h-4" style="color: var(--color-yellow);"></i> Semana atual
+                <i data-lucide="calendar-days" class="w-3.5 h-3.5" style="color: var(--color-yellow);"></i> Semana atual
               </span>
-              <span id="sumWeeklyDone" class="text-[11px] text-muted">Concluídos sem.: <strong class="text-main">0</strong></span>
+              <span id="sumWeeklyDone" class="text-[10.5px] text-muted">Concluídos sem.: <strong class="text-main">0</strong></span>
             </div>
             <div id="weekSelector" class="grid grid-cols-7 gap-1"></div>
           </div>
         </section>
 
-        <!-- Linha 3: Blocos operacionais uniformes (4 colunas com Hidratação + Sono & Humor empilhados compactos) -->
-        <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5 items-stretch">
+        <!-- Linha 3: Blocos operacionais uniformes e compactos -->
+        <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3 items-stretch">
           <!-- Coluna 1: Estudo do Dia -->
-          <div class="glass-card p-4 flex flex-col justify-between gap-3">
+          <div class="glass-card p-3.5 flex flex-col justify-between gap-2">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[10px] uppercase tracking-wider text-muted font-semibold flex items-center gap-1.5">
                 <i data-lucide="book-open" class="w-3.5 h-3.5 text-accent"></i> Estudo do Dia
               </span>
               <div class="flex items-center gap-1.5">
-                <div class="inline-flex rounded-full surface-soft p-0.5 text-[10px]" role="group" aria-label="Fonte do Estudo do Dia">
+                <div class="inline-flex rounded-full surface-soft p-0.5 text-[9.5px]" role="group" aria-label="Fonte do Estudo do Dia">
                   <button type="button" id="homeStudySourceCycle" onclick="setHomeStudySource('cycle')"
                     class="px-2 py-0.5 rounded-full font-semibold transition">Ciclo</button>
                   <button type="button" id="homeStudySourcePlanner" onclick="setHomeStudySource('planner')"
                     class="px-2 py-0.5 rounded-full font-semibold transition">Plano</button>
                 </div>
-                <span id="homeStudyMeta" class="text-[11px] font-medium text-muted">50 min</span>
+                <span id="homeStudyMeta" class="text-[10.5px] font-medium text-muted">50 min</span>
               </div>
             </div>
-            <div class="space-y-2">
+            <div class="space-y-1.5">
               <div>
-                <span class="text-[10px] uppercase tracking-wider text-muted font-semibold block">Disciplina</span>
-                <h3 id="homeStudySubject" class="text-base font-extrabold text-main truncate">Arquivologia</h3>
+                <span class="text-[9.5px] uppercase tracking-wider text-muted font-semibold block">Disciplina</span>
+                <h3 id="homeStudySubject" class="text-sm sm:text-base font-extrabold text-main truncate">Arquivologia</h3>
               </div>
-              <div class="flex items-center gap-1.5 text-xs">
-                <span class="text-[10px] uppercase tracking-wider font-semibold text-accent shrink-0">Tópico:</span>
-                <p id="homeStudyTopic" class="text-xs font-medium text-main/90 truncate">Lei 8.159/91 e LAI</p>
+              <div class="flex items-center gap-1.5 text-[11px]">
+                <span class="text-[9.5px] uppercase tracking-wider font-semibold text-accent shrink-0">Tópico:</span>
+                <p id="homeStudyTopic" class="text-[11px] font-medium text-main/90 truncate">Lei 8.159/91 e LAI</p>
               </div>
-              <div class="surface-soft rounded-xl px-3 py-2 flex items-start gap-2">
-                <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-accent shrink-0 mt-0.5"></i>
-                <p id="homeStudyTip" class="text-[11px] text-main/90 leading-snug">Resolva 15 questões do tema antes de fechar o bloco.</p>
+              <div class="surface-soft rounded-xl px-2.5 py-1.5 flex items-start gap-1.5">
+                <i data-lucide="lightbulb" class="w-3 h-3 text-accent shrink-0 mt-0.5"></i>
+                <p id="homeStudyTip" class="text-[10.5px] text-main/90 leading-snug line-clamp-2">Resolva 15 questões do tema antes de fechar o bloco.</p>
               </div>
             </div>
-            <button type="button" onclick="startTodayStudy()" class="w-full py-2 rounded-full btn-accent text-xs font-semibold flex items-center justify-center gap-1.5">
-              <i data-lucide="play" class="w-3.5 h-3.5"></i> Iniciar bloco
+            <button type="button" onclick="startTodayStudy()" class="w-full py-1.5 rounded-full btn-accent text-xs font-semibold flex items-center justify-center gap-1.5">
+              <i data-lucide="play" class="w-3 h-3"></i> Iniciar bloco
             </button>
           </div>
 
-          <!-- Coluna 2: Treino (nome do treino, dia, hora + dica e motivação inteligentes baseadas no sono e humor) -->
+          <!-- Coluna 2: Treino (nome do treino, dia, hora + dica e motivação inteligentes) -->
           <div onclick="goToWorkoutPlanner()" role="button" tabindex="0" title="Abrir planejamento de treinos"
-            class="glass-card p-4 flex flex-col justify-between gap-2.5 cursor-pointer hover:border-accent transition">
+            class="glass-card p-3.5 flex flex-col justify-between gap-2 cursor-pointer hover:border-accent transition">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[10px] uppercase tracking-wider text-muted font-semibold flex items-center gap-1.5">
                 <i data-lucide="dumbbell" class="w-3.5 h-3.5 shrink-0" style="color: var(--color-yellow);"></i>
@@ -510,89 +510,89 @@
               </span>
               <span id="homeWorkoutSyncBadge" class="text-[9.5px] font-semibold px-2 py-0.5 rounded-full surface-soft text-muted truncate max-w-[125px]">Análise do dia</span>
             </div>
-            <div class="space-y-2">
-              <h3 id="homeNextWorkoutName" class="text-lg sm:text-xl font-extrabold text-main leading-tight truncate">Inferiores A</h3>
+            <div class="space-y-1.5">
+              <h3 id="homeNextWorkoutName" class="text-base sm:text-lg font-extrabold text-main leading-tight truncate">Inferiores A</h3>
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span id="homeNextWorkoutDay" class="px-2.5 py-1 rounded-full surface-soft text-[11px] font-semibold text-main flex items-center gap-1">
+                <span id="homeNextWorkoutDay" class="px-2 py-0.5 rounded-full surface-soft text-[10.5px] font-semibold text-main flex items-center gap-1">
                   <i data-lucide="calendar" class="w-3 h-3" style="color: var(--color-yellow);"></i>
                   <span>Seg</span>
                 </span>
-                <span id="homeNextWorkoutTime" class="px-2.5 py-1 rounded-full surface-soft text-[11px] font-semibold text-main tabular-nums flex items-center gap-1">
+                <span id="homeNextWorkoutTime" class="px-2 py-0.5 rounded-full surface-soft text-[10.5px] font-semibold text-main tabular-nums flex items-center gap-1">
                   <i data-lucide="clock" class="w-3 h-3" style="color: var(--color-yellow);"></i>
                   <span>18:30</span>
                 </span>
               </div>
             </div>
-            <div class="surface-soft rounded-xl p-2.5 space-y-1.5 not-italic" style="border-left: 3px solid var(--color-yellow);">
+            <div class="surface-soft rounded-xl p-2 space-y-1 not-italic" style="border-left: 3px solid var(--color-yellow);">
               <div class="flex items-start gap-1.5">
                 <i data-lucide="sparkles" class="w-3 h-3 shrink-0 mt-0.5" style="color: var(--color-yellow);"></i>
-                <p id="homeWorkoutSmartTip" class="text-[10.5px] text-main/90 leading-snug not-italic">Separe a roupa com antecedência para ir no horário sem negociar.</p>
+                <p id="homeWorkoutSmartTip" class="text-[10px] text-main/90 leading-snug not-italic line-clamp-2">Separe a roupa com antecedência para ir no horário sem negociar.</p>
               </div>
-              <p id="homeWorkoutSmartQuote" class="text-[10.5px] font-semibold text-main leading-snug not-italic pt-1 border-t" style="border-color: var(--border-card);">“Você nunca se arrepende de um treino feito.”</p>
+              <p id="homeWorkoutSmartQuote" class="text-[10px] font-semibold text-main leading-snug not-italic pt-1 border-t line-clamp-2" style="border-color: var(--border-card);">“Você nunca se arrepende de um treino feito.”</p>
             </div>
           </div>
 
           <!-- Coluna 3: Hidratação + Sono & Humor compactos um em cima do outro -->
-          <div class="flex flex-col gap-3">
+          <div class="flex flex-col gap-2.5">
             <!-- Hidratação (compacto) -->
-            <div class="glass-card p-3 flex flex-col justify-between gap-2 flex-1">
+            <div class="glass-card p-2.5 flex flex-col justify-between gap-1.5 flex-1">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] uppercase tracking-wider text-muted font-semibold flex items-center gap-1.5">
-                  <i data-lucide="droplets" class="w-3.5 h-3.5" style="color: var(--color-blue);"></i> Hidratação
+                <span class="text-[9.5px] uppercase tracking-wider text-muted font-semibold flex items-center gap-1">
+                  <i data-lucide="droplets" class="w-3 h-3" style="color: var(--color-blue);"></i> Hidratação
                 </span>
                 <div class="flex items-center gap-1.5">
-                  <span id="homeWaterGoal" class="text-[10px] text-muted">Meta: 2.5 L</span>
-                  <span id="homeWaterPct" class="text-[10.5px] font-bold tabular-nums" style="color: var(--color-blue);">0%</span>
+                  <span id="homeWaterGoal" class="text-[9.5px] text-muted">Meta: 2.5 L</span>
+                  <span id="homeWaterPct" class="text-[10px] font-bold tabular-nums" style="color: var(--color-blue);">0%</span>
                 </div>
               </div>
-              <div class="flex items-center gap-2.5">
-                <span id="homeWaterValue" class="text-lg font-extrabold text-main tabular-nums shrink-0">0 L</span>
+              <div class="flex items-center gap-2">
+                <span id="homeWaterValue" class="text-base font-extrabold text-main tabular-nums shrink-0">0 L</span>
                 <div id="homeWaterCups" class="grid grid-cols-5 gap-1 flex-1" aria-label="Copinhos de hidratação"></div>
               </div>
               <div class="grid grid-cols-2 gap-1.5">
-                <button type="button" onclick="addWater(200)" class="py-1 rounded-full surface-soft hover:opacity-85 text-[11px] font-semibold">+200 ml</button>
-                <button type="button" onclick="addWater(500)" class="py-1 rounded-full text-[11px] font-bold text-[#0B0B0C] hover:opacity-90 transition" style="background: var(--color-blue);">+500 ml</button>
+                <button type="button" onclick="addWater(200)" class="py-1 rounded-full surface-soft hover:opacity-85 text-[10.5px] font-semibold">+200 ml</button>
+                <button type="button" onclick="addWater(500)" class="py-1 rounded-full text-[10.5px] font-bold text-[#0B0B0C] hover:opacity-90 transition" style="background: var(--color-blue);">+500 ml</button>
               </div>
             </div>
 
             <!-- Sono e Humor (compacto) -->
-            <div class="glass-card p-3 flex flex-col justify-between gap-2 flex-1">
+            <div class="glass-card p-2.5 flex flex-col justify-between gap-1.5 flex-1">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] uppercase tracking-wider text-muted font-semibold flex items-center gap-1.5">
-                  <i data-lucide="moon" class="w-3.5 h-3.5 shrink-0" style="color: var(--color-blue);"></i> Sono & Humor
+                <span class="text-[9.5px] uppercase tracking-wider text-muted font-semibold flex items-center gap-1">
+                  <i data-lucide="moon" class="w-3 h-3 shrink-0" style="color: var(--color-blue);"></i> Sono & Humor
                 </span>
-                <span id="homeSleepGoalText" class="text-[10px] text-muted">Meta: 8h</span>
+                <span id="homeSleepGoalText" class="text-[9.5px] text-muted">Meta: 8h</span>
               </div>
               <div class="flex items-baseline justify-between gap-2">
-                <div class="flex items-baseline gap-1.5">
+                <div class="flex items-baseline gap-1">
                   <span id="homeSleepHours" onclick="switchTab('health')" role="button" tabindex="0" title="Registrar horas dormidas na aba Saúde"
-                    class="text-xl font-extrabold text-main tabular-nums leading-none whitespace-nowrap cursor-pointer hover:opacity-85 transition">--:--</span>
-                  <span id="homeSleepSubLabel" class="text-[10px] font-medium text-muted whitespace-nowrap">dormidas</span>
+                    class="text-lg font-extrabold text-main tabular-nums leading-none whitespace-nowrap cursor-pointer hover:opacity-85 transition">--:--</span>
+                  <span id="homeSleepSubLabel" class="text-[9.5px] font-medium text-muted whitespace-nowrap">dormidas</span>
                 </div>
-                <span class="text-[10px] text-muted whitespace-nowrap">7d: <strong id="homeSleepAvgText" class="text-main">--:--</strong></span>
+                <span class="text-[9.5px] text-muted whitespace-nowrap">7d: <strong id="homeSleepAvgText" class="text-main">--:--</strong></span>
               </div>
-              <div class="space-y-1.5 pt-1 border-t" style="border-color: var(--border-card);">
+              <div class="space-y-1 pt-1 border-t" style="border-color: var(--border-card);">
                 <div class="flex items-center justify-between gap-1.5">
-                  <span class="text-[9.5px] font-semibold uppercase tracking-wider text-muted">Qualidade</span>
-                  <span id="homeSleepQualityLabel" class="text-[9.5px] font-bold text-accent">Boa • 4/5</span>
+                  <span class="text-[9px] font-semibold uppercase tracking-wider text-muted">Qualidade</span>
+                  <span id="homeSleepQualityLabel" class="text-[9px] font-bold text-accent">Boa • 4/5</span>
                 </div>
                 <div class="grid grid-cols-5 gap-1" id="homeSleepQualityBtns" role="group" aria-label="Qualidade do sono"></div>
                 <div class="flex items-center justify-between gap-1.5 pt-0.5">
-                  <span class="text-[9.5px] font-semibold uppercase tracking-wider text-muted shrink-0">Humor</span>
+                  <span class="text-[9px] font-semibold uppercase tracking-wider text-muted shrink-0">Humor</span>
                   <div class="flex items-center justify-start gap-1 overflow-x-auto no-scrollbar min-w-0" id="homeMoodBtns" role="group" aria-label="Humor do dia"></div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Coluna 4: Hábitos -->
-          <div class="glass-card p-4 flex flex-col justify-between gap-2.5">
-            <div class="space-y-1.5">
+          <!-- Coluna 4: Hábitos (compacto) -->
+          <div class="glass-card p-3.5 flex flex-col justify-between gap-2">
+            <div class="space-y-1">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[10px] uppercase tracking-wider text-muted font-semibold flex items-center gap-1.5">
                   <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-accent"></i> Hábitos
                 </span>
-                <span id="homeHabitsRatio" class="text-[11px] font-bold text-accent tabular-nums">0/4</span>
+                <span id="homeHabitsRatio" class="text-[10.5px] font-bold text-accent tabular-nums">0/4</span>
               </div>
               <div class="h-1 rounded-full bg-black/25 overflow-hidden">
                 <div id="homeHabitsBar" class="h-full bg-accent rounded-full transition-all duration-300" style="width: 0%"></div>
@@ -601,15 +601,15 @@
             <div id="habitsList" class="grid grid-cols-2 gap-1.5 my-auto"></div>
             <form onsubmit="addHabit(event)" class="flex gap-1.5">
               <input id="newHabitInput" type="text" placeholder="Novo hábito..."
-                class="flex-1 min-w-0 surface-soft rounded-xl px-2.5 py-1.5 text-[11px] focus:outline-none focus:border-accent"/>
-              <button type="submit" class="px-2.5 py-1.5 rounded-xl btn-accent text-xs font-bold shrink-0" title="Adicionar hábito">+</button>
+                class="flex-1 min-w-0 surface-soft rounded-xl px-2.5 py-1 text-[11px] focus:outline-none focus:border-accent"/>
+              <button type="submit" class="px-2.5 py-1 rounded-xl btn-accent text-xs font-bold shrink-0" title="Adicionar hábito">+</button>
             </form>
           </div>
         </section>
 
         <!-- Linha 4: Tarefas do Dia (maior) + Pomodoro de Tarefas (compacto ao lado) -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
-          <div class="lg:col-span-8 xl:col-span-9 glass-card p-4 sm:p-5 flex flex-col gap-3">
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
+          <div class="lg:col-span-8 xl:col-span-9 glass-card p-3.5 sm:p-4 flex flex-col gap-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <h3 class="text-sm font-bold text-main flex items-center gap-2">
@@ -5462,28 +5462,28 @@
         const habitDoneToday = isHabitDoneOnDate(h, activeDay.iso, todayIso);
         return `
           <div onclick="toggleHabit('${h.id}')" role="button" tabindex="0"
-            class="relative aspect-square rounded-xl p-1.5 flex flex-col items-center justify-center gap-1 text-center cursor-pointer select-none transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] ${
+            class="relative h-[86px] rounded-xl p-1.5 flex flex-col items-center justify-center gap-1 text-center cursor-pointer select-none transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] ${
               habitDoneToday ? 'btn-accent shadow-md' : 'surface-soft border border-transparent hover:border-accent/60'
             }">
             <button type="button" onclick="event.stopPropagation(); openHabitIconModal('${h.id}')"
               title="Personalizar ícone e nome do hábito" aria-label="Personalizar hábito ${h.label}"
-              class="absolute top-1 left-1 w-5 h-5 rounded-md flex items-center justify-center transition ${
+              class="absolute top-1 left-1 w-4 h-4 rounded-md flex items-center justify-center transition ${
                 habitDoneToday ? 'bg-black/15 hover:bg-black/25' : 'bg-black/15 text-muted hover:text-main'
               }"
               style="${habitDoneToday ? 'color: var(--accent-text);' : ''}">
               <i data-lucide="sliders-horizontal" class="w-2.5 h-2.5"></i>
             </button>
-            <span class="absolute top-1 right-1 w-4 h-4 rounded-full flex items-center justify-center transition ${
+            <span class="absolute top-1 right-1 w-3.5 h-3.5 rounded-full flex items-center justify-center transition ${
               habitDoneToday ? 'bg-black/20' : 'border border-current opacity-25'
             }" style="${habitDoneToday ? 'color: var(--accent-text);' : 'color: var(--text-muted);'}">
-              <i data-lucide="check" class="w-2.5 h-2.5"></i>
+              <i data-lucide="check" class="w-2 h-2"></i>
             </span>
-            <div class="w-10 h-10 rounded-xl flex items-center justify-center transition ${
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center transition ${
               habitDoneToday ? 'bg-black/15' : 'bg-accent-soft text-accent'
             }" style="${habitDoneToday ? 'color: var(--accent-text);' : ''}">
-              <i data-lucide="${iconName}" class="w-6 h-6"></i>
+              <i data-lucide="${iconName}" class="w-5 h-5"></i>
             </div>
-            <span class="text-xs sm:text-[13px] font-extrabold leading-tight line-clamp-2 px-0.5 ${habitDoneToday ? '' : 'text-main'}" style="${habitDoneToday ? 'color: var(--accent-text);' : ''}">${h.label}</span>
+            <span class="text-[11.5px] font-extrabold leading-tight line-clamp-1 px-0.5 ${habitDoneToday ? '' : 'text-main'}" style="${habitDoneToday ? 'color: var(--accent-text);' : ''}">${h.label}</span>
           </div>
         `;
       }).join('');
@@ -5932,12 +5932,12 @@
             <button type="button" onclick="setSleepQuality(${lv.val})"
               title="Qualidade do sono: ${lv.full} (${lv.val}/5)"
               aria-label="Qualidade do sono ${lv.full} (${lv.val} de 5)"
-              class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 transition-all ${
+              class="py-1 px-0.5 rounded-lg flex flex-col items-center justify-center gap-0.5 transition-all ${
                 active ? 'shadow-sm scale-[1.03]' : 'surface-soft text-muted hover:text-main opacity-75 hover:opacity-100'
               }"
               style="${active ? `background: color-mix(in srgb, ${lv.color} 20%, transparent); border: 1.5px solid ${lv.color}; color: ${lv.color};` : 'border: 1px solid transparent;'}">
-              <i data-lucide="${lv.icon}" class="w-3.5 h-3.5 shrink-0"></i>
-              <span class="text-[8.5px] font-bold leading-none truncate max-w-full">${lv.short}</span>
+              <i data-lucide="${lv.icon}" class="w-3 h-3 shrink-0"></i>
+              <span class="text-[8px] font-bold leading-none truncate max-w-full">${lv.short}</span>
             </button>
           `;
         }).join('');
