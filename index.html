@@ -20,27 +20,27 @@
   <style>
     /* Variáveis dinâmicas de tema, paleta e fonte */
     :root {
-      /* Paleta Clean Professional (sem verde neon ou saturação excessiva) */
-      --color-green: #83A995;
-      --color-yellow: #D6B978;
-      --color-blue: #829DB5;
-      --color-red: #C98282;
-      --color-orange: #D6B978;
-      --color-pink: #B69BB8;
+      /* Paleta Dark Mode: Obsidiana (#0A0A0C), Grafite (#1E1F25), Ardósia (#3B3F4A), Ouro Fosco (#C9A24E), Branco Gelo (#F2F5F8) */
+      --color-green: #58B082;
+      --color-yellow: #C9A24E;
+      --color-blue: #6F99C4;
+      --color-red: #D96C6C;
+      --color-orange: #C9A24E;
+      --color-pink: #B894B8;
 
-      --accent: #83A995;
-      --accent-soft: rgba(131, 169, 149, 0.16);
-      --accent-text: #171B20;
-      --bg-page: #171B20;
-      --bg-card: #222830;
-      --bg-card-secondary: #29313A;
-      --border-card: #343D47;
-      --text-main: #F1F3F4;
-      --text-muted: #AAB3BC;
-      --surface-soft: #29313A;
-      --nav-bg: rgba(34, 40, 48, 0.94);
-      --card-alpha: 0.65;
-      --surface-alpha: 0.61;
+      --accent: #C9A24E;
+      --accent-soft: rgba(201, 162, 78, 0.14);
+      --accent-text: #0A0A0C;
+      --bg-page: #0A0A0C;
+      --bg-card: #1E1F25;
+      --bg-card-secondary: #282B34;
+      --border-card: #3B3F4A;
+      --text-main: #F2F5F8;
+      --text-muted: #A4ABB8;
+      --surface-soft: #282B34;
+      --nav-bg: rgba(30, 31, 37, 0.94);
+      --card-alpha: 0.92;
+      --surface-alpha: 0.86;
       --app-font: 'Outfit', sans-serif;
       --app-font-size: 17px;
     }
@@ -162,15 +162,24 @@
       color: #252A30;
     }
 
+    body:not(.light-mode) .glass-card {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    body:not(.light-mode) .nav-pill {
+      box-shadow: 0 14px 40px rgba(10, 10, 12, 0.72), 0 0 0 1px rgba(59, 63, 74, 0.45);
+    }
+
     body:not(.light-mode) select option {
-      background-color: #222830;
-      color: #F1F3F4;
+      background-color: var(--bg-card);
+      color: var(--text-main);
     }
 
     /* Scrollbar discreta */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.28); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb { background: rgba(59, 63, 74, 0.75); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3B3F4A; }
 
     /* Anel circular SVG suave */
     .ring-circle {
@@ -193,9 +202,13 @@
     input, select, textarea {
       color: var(--text-main);
     }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
     input::placeholder, textarea::placeholder {
       color: var(--text-muted);
-      opacity: 0.75;
+      opacity: 0.78;
     }
   </style>
 </head>
@@ -269,11 +282,30 @@
         <span class="px-3 text-[11px] text-muted absolute" style="background: var(--bg-card); border-radius: 99px;">ou</span>
       </div>
 
-      <button onclick="enterAsGuest()"
-        class="w-full py-2.5 rounded-full surface-soft text-xs font-semibold text-main hover:opacity-85 transition flex items-center justify-center gap-2">
-        <i data-lucide="user-check" class="w-4 h-4 text-accent"></i>
-        Entrar como visitante
-      </button>
+      <div class="space-y-2.5">
+        <button type="button" onclick="openSocialAuth('google')"
+          class="w-full py-2.5 px-4 rounded-full surface-soft text-xs font-semibold text-main hover:border-accent border border-transparent transition flex items-center justify-center gap-2.5">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.85-.07-1.68-.21-2.48H12v4.69h6.44a5.51 5.51 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.57-5.15 3.57-8.83z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.9l-3.87-3c-1.07.72-2.45 1.15-4.06 1.15-3.13 0-5.78-2.11-6.73-4.96H1.27v3.1A12 12 0 0 0 12 24z"/>
+            <path fill="#FBBC05" d="M5.27 14.29a7.19 7.19 0 0 1 0-4.58v-3.1H1.27a12 12 0 0 0 0 10.78l4-3.1z"/>
+            <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.61l4 3.1C6.22 6.86 8.87 4.75 12 4.75z"/>
+          </svg>
+          <span>Continuar com Google</span>
+        </button>
+
+        <button type="button" onclick="openSocialAuth('apple')"
+          class="w-full py-2.5 px-4 rounded-full surface-soft text-xs font-semibold text-main hover:border-accent border border-transparent transition flex items-center justify-center gap-2.5">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
+          </svg>
+          <span>Continuar com Apple</span>
+        </button>
+      </div>
+
+      <p class="text-[10px] text-center text-muted">
+        O acesso ao Plano Básico é liberado somente após o login.
+      </p>
     </div>
   </div>
 
@@ -308,13 +340,13 @@
             <i data-lucide="timer" class="w-4 h-4 shrink-0" style="color: var(--color-blue);"></i>
             <select id="topPomodoroArea" title="Área de foco"
               class="bg-transparent text-[11px] font-semibold text-main focus:outline-none cursor-pointer pr-1">
-              <option value="Estudos" class="bg-[#161a1e] text-white">Estudos</option>
-              <option value="Trabalho" class="bg-[#161a1e] text-white">Trabalho</option>
-              <option value="Agenda" class="bg-[#161a1e] text-white">Agenda</option>
-              <option value="Saúde" class="bg-[#161a1e] text-white">Saúde</option>
-              <option value="Metas" class="bg-[#161a1e] text-white">Metas</option>
-              <option value="Leituras" class="bg-[#161a1e] text-white">Leituras</option>
-              <option value="Geral" class="bg-[#161a1e] text-white">Geral</option>
+              <option value="Estudos" class="bg-[#1E1F25] text-[#F2F5F8]">Estudos</option>
+              <option value="Trabalho" class="bg-[#1E1F25] text-[#F2F5F8]">Trabalho</option>
+              <option value="Agenda" class="bg-[#1E1F25] text-[#F2F5F8]">Agenda</option>
+              <option value="Saúde" class="bg-[#1E1F25] text-[#F2F5F8]">Saúde</option>
+              <option value="Metas" class="bg-[#1E1F25] text-[#F2F5F8]">Metas</option>
+              <option value="Leituras" class="bg-[#1E1F25] text-[#F2F5F8]">Leituras</option>
+              <option value="Geral" class="bg-[#1E1F25] text-[#F2F5F8]">Geral</option>
             </select>
             <span id="topPomodoroDisplay" class="text-xs font-bold tabular-nums min-w-[40px] text-center" style="color: var(--color-blue);">25:00</span>
             <button type="button" onclick="toggleTopPomodoro()" id="topPomodoroToggleBtn"
@@ -1080,8 +1112,8 @@
             <div>
               <label class="text-[10px] text-muted block mb-1">Tipo</label>
               <select id="wType" class="w-full surface-soft rounded-xl px-3 py-2 text-xs">
-                <option value="expense" class="bg-[#161a1e] text-white">Despesa</option>
-                <option value="income" class="bg-[#161a1e] text-white">Receita</option>
+                <option value="expense" class="bg-[#1E1F25] text-[#F2F5F8]">Despesa</option>
+                <option value="income" class="bg-[#1E1F25] text-[#F2F5F8]">Receita</option>
               </select>
             </div>
             <div class="col-span-2">
@@ -1136,7 +1168,7 @@
             <div class="flex flex-wrap items-center gap-2">
               <select id="walletCategoryFilter" onchange="renderWallet(); if(window.lucide) lucide.createIcons();"
                 class="surface-soft rounded-xl px-3 py-1.5 text-xs focus:outline-none">
-                <option value="all" class="bg-[#161a1e] text-white">Todas as categorias</option>
+                <option value="all" class="bg-[#1E1F25] text-[#F2F5F8]">Todas as categorias</option>
               </select>
               <div id="walletStatusFilters" class="flex gap-1 surface-soft p-1 rounded-full">
                 <button type="button" onclick="setWalletStatusFilter('all')" data-wstatus="all" class="px-2.5 py-1 rounded-full text-[11px] font-semibold btn-accent">Todas</button>
@@ -1405,9 +1437,9 @@
                 <label class="text-[10px] text-muted block mb-1">Sexo</label>
                 <select id="mSex" onchange="updateBodyMetric('sex', this.value)"
                   class="w-full surface-soft rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-accent">
-                  <option value="Feminino" class="bg-[#161a1e] text-white">Feminino</option>
-                  <option value="Masculino" class="bg-[#161a1e] text-white">Masculino</option>
-                  <option value="Outro" class="bg-[#161a1e] text-white">Outro</option>
+                  <option value="Feminino" class="bg-[#1E1F25] text-[#F2F5F8]">Feminino</option>
+                  <option value="Masculino" class="bg-[#1E1F25] text-[#F2F5F8]">Masculino</option>
+                  <option value="Outro" class="bg-[#1E1F25] text-[#F2F5F8]">Outro</option>
                 </select>
               </div>
               <div>
@@ -1593,9 +1625,9 @@
               <input id="workTaskDue" type="date"
                 class="surface-soft rounded-xl px-2 py-1.5 text-xs focus:outline-none focus:border-accent"/>
               <select id="workTaskPriority" class="surface-soft rounded-xl px-2 py-1.5 text-xs focus:outline-none">
-                <option value="Alta" class="bg-[#161a1e] text-white">Alta</option>
-                <option value="Média" class="bg-[#161a1e] text-white">Média</option>
-                <option value="Baixa" class="bg-[#161a1e] text-white">Baixa</option>
+                <option value="Alta" class="bg-[#1E1F25] text-[#F2F5F8]">Alta</option>
+                <option value="Média" class="bg-[#1E1F25] text-[#F2F5F8]">Média</option>
+                <option value="Baixa" class="bg-[#1E1F25] text-[#F2F5F8]">Baixa</option>
               </select>
               <button type="submit" class="px-3 py-1.5 rounded-xl btn-accent text-xs shrink-0">+</button>
             </form>
@@ -1691,10 +1723,10 @@
               class="w-48 sm:w-56 surface-soft rounded-full px-3.5 py-2 text-xs focus:outline-none focus:border-accent"/>
             <select id="mediaSortSelect" onchange="renderMedia(); if(window.lucide) lucide.createIcons();"
               class="surface-soft rounded-full px-3 py-2 text-xs focus:outline-none">
-              <option value="recent" class="bg-[#161a1e] text-white">Ordenar: Recentes</option>
-              <option value="progress" class="bg-[#161a1e] text-white">Maior progresso</option>
-              <option value="rating" class="bg-[#161a1e] text-white">Maior nota</option>
-              <option value="title" class="bg-[#161a1e] text-white">Título (A–Z)</option>
+              <option value="recent" class="bg-[#1E1F25] text-[#F2F5F8]">Ordenar: Recentes</option>
+              <option value="progress" class="bg-[#1E1F25] text-[#F2F5F8]">Maior progresso</option>
+              <option value="rating" class="bg-[#1E1F25] text-[#F2F5F8]">Maior nota</option>
+              <option value="title" class="bg-[#1E1F25] text-[#F2F5F8]">Título (A–Z)</option>
             </select>
             <div class="flex items-center gap-1 surface-soft p-1 rounded-full">
               <button type="button" id="mediaViewGridBtn" onclick="setMediaViewMode('grid')" class="p-1.5 rounded-full btn-accent" title="Grade">
@@ -1742,9 +1774,9 @@
                 class="lg:col-span-2 surface-soft rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-accent"/>
               <select id="mediaTypeInput" onchange="updateMediaProgressLabels()"
                 class="lg:col-span-2 surface-soft rounded-xl px-3 py-2 text-xs focus:outline-none">
-                <option value="Livro" class="bg-[#161a1e] text-white">Livro</option>
-                <option value="Filme" class="bg-[#161a1e] text-white">Filme</option>
-                <option value="Série" class="bg-[#161a1e] text-white">Série</option>
+                <option value="Livro" class="bg-[#1E1F25] text-[#F2F5F8]">Livro</option>
+                <option value="Filme" class="bg-[#1E1F25] text-[#F2F5F8]">Filme</option>
+                <option value="Série" class="bg-[#1E1F25] text-[#F2F5F8]">Série</option>
               </select>
               <button type="submit" class="lg:col-span-3 py-2 rounded-full btn-accent text-xs font-bold">
                 Salvar na biblioteca
@@ -1779,20 +1811,20 @@
             <div class="flex flex-wrap items-center gap-2">
               <select id="mediaStatusFilter" onchange="renderMedia(); if(window.lucide) lucide.createIcons();"
                 class="surface-soft rounded-xl px-3 py-1.5 text-xs focus:outline-none">
-                <option value="all" class="bg-[#161a1e] text-white">Todos os status</option>
-                <option value="in_progress" class="bg-[#161a1e] text-white">Em andamento</option>
-                <option value="done" class="bg-[#161a1e] text-white">Concluídos</option>
-                <option value="queued" class="bg-[#161a1e] text-white">Na fila</option>
+                <option value="all" class="bg-[#1E1F25] text-[#F2F5F8]">Todos os status</option>
+                <option value="in_progress" class="bg-[#1E1F25] text-[#F2F5F8]">Em andamento</option>
+                <option value="done" class="bg-[#1E1F25] text-[#F2F5F8]">Concluídos</option>
+                <option value="queued" class="bg-[#1E1F25] text-[#F2F5F8]">Na fila</option>
               </select>
               <select id="mediaGenreFilter" onchange="renderMedia(); if(window.lucide) lucide.createIcons();"
                 class="surface-soft rounded-xl px-3 py-1.5 text-xs focus:outline-none">
-                <option value="all" class="bg-[#161a1e] text-white">Todos os gêneros</option>
+                <option value="all" class="bg-[#1E1F25] text-[#F2F5F8]">Todos os gêneros</option>
               </select>
               <select id="mediaRatingFilter" onchange="renderMedia(); if(window.lucide) lucide.createIcons();"
                 class="surface-soft rounded-xl px-3 py-1.5 text-xs focus:outline-none">
-                <option value="0" class="bg-[#161a1e] text-white">Qualquer nota</option>
-                <option value="4" class="bg-[#161a1e] text-white">4+ estrelas</option>
-                <option value="5" class="bg-[#161a1e] text-white">5 estrelas</option>
+                <option value="0" class="bg-[#1E1F25] text-[#F2F5F8]">Qualquer nota</option>
+                <option value="4" class="bg-[#1E1F25] text-[#F2F5F8]">4+ estrelas</option>
+                <option value="5" class="bg-[#1E1F25] text-[#F2F5F8]">5 estrelas</option>
               </select>
             </div>
           </div>
@@ -1950,6 +1982,29 @@
     </form>
   </div>
 
+  <!-- ========================================================
+       MODAL: EDITAR CONTAGEM REGRESSIVA DA PROVA
+       ======================================================== -->
+  <div id="examModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <form onsubmit="saveExamCountdown(event)" class="glass-card w-full max-w-sm p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-main">Editar Contagem Regressiva</h3>
+        <button type="button" onclick="closeModal('examModal')" class="text-muted hover:text-main"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <div>
+          <label for="examNameInput" class="block text-muted font-medium mb-1">Nome do concurso / prova</label>
+          <input id="examNameInput" type="text" required placeholder="Ex.: Concurso Técnico DF" class="w-full surface-soft rounded-xl px-3 py-2"/>
+        </div>
+        <div>
+          <label for="examDateInput" class="block text-muted font-medium mb-1">Data da prova</label>
+          <input id="examDateInput" type="date" required class="w-full surface-soft rounded-xl px-3 py-2"/>
+        </div>
+      </div>
+      <button type="submit" class="w-full py-2.5 rounded-full btn-accent text-xs">Salvar prova</button>
+    </form>
+  </div>
+
       <!-- MODAL: DISCIPLINA / TÓPICOS EDITÁVEIS -->
       <div id="subjectModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
         <div class="glass-card w-full max-w-5xl min-h-[75vh] p-6 sm:p-8 space-y-4 max-h-[94vh] flex flex-col">
@@ -1978,11 +2033,11 @@
               <input id="subjTopicSearch" type="text" oninput="renderSubjectModal()" placeholder="Buscar assunto..."
                 class="surface-soft rounded-xl px-3 py-1.5 text-xs focus:outline-none"/>
               <select id="subjTopicStatusFilter" onchange="renderSubjectModal()" class="surface-soft rounded-xl px-2.5 py-1.5 text-xs">
-                <option value="all" class="bg-[#161a1e] text-white">Todos</option>
-                <option value="not_started" class="bg-[#161a1e] text-white">Não iniciado</option>
-                <option value="in_progress" class="bg-[#161a1e] text-white">Em andamento</option>
-                <option value="done" class="bg-[#161a1e] text-white">Concluído</option>
-                <option value="review" class="bg-[#161a1e] text-white">Revisar</option>
+                <option value="all" class="bg-[#1E1F25] text-[#F2F5F8]">Todos</option>
+                <option value="not_started" class="bg-[#1E1F25] text-[#F2F5F8]">Não iniciado</option>
+                <option value="in_progress" class="bg-[#1E1F25] text-[#F2F5F8]">Em andamento</option>
+                <option value="done" class="bg-[#1E1F25] text-[#F2F5F8]">Concluído</option>
+                <option value="review" class="bg-[#1E1F25] text-[#F2F5F8]">Revisar</option>
             </select>
           </div>
         </div>
@@ -2088,6 +2143,45 @@
   </div>
 
   <!-- ========================================================
+       MODAL: LOGIN SOCIAL (GOOGLE / APPLE)
+       ======================================================== -->
+  <div id="socialAuthModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <form onsubmit="handleSocialAuthSubmit(event)" class="glass-card w-full max-w-sm p-5 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div id="socialAuthIcon" class="w-10 h-10 rounded-2xl surface-soft flex items-center justify-center shrink-0 text-main"></div>
+          <div>
+            <h3 id="socialAuthTitle" class="text-base font-bold text-main">Continuar</h3>
+            <p id="socialAuthSubtitle" class="text-[11px] text-muted">Informe seus dados para entrar.</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('socialAuthModal')" class="text-muted hover:text-main">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="socialAuthName" class="text-[11px] font-medium text-muted block mb-1">Seu nome</label>
+          <input id="socialAuthName" type="text" required placeholder="Como quer ser chamado(a)?"
+            class="w-full surface-soft rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-accent"/>
+        </div>
+        <div>
+          <label for="socialAuthEmail" class="text-[11px] font-medium text-muted block mb-1">E-mail da conta</label>
+          <input id="socialAuthEmail" type="email" required placeholder="seu@email.com"
+            class="w-full surface-soft rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-accent"/>
+        </div>
+        <p class="text-[10px] text-muted leading-relaxed">
+          Modo local: sem servidor OAuth conectado. Para autenticação oficial Google/Apple em produção, configure suas credenciais em um backend.
+        </p>
+        <p id="socialAuthError" class="hidden text-xs text-rose-400 font-medium"></p>
+      </div>
+      <button id="socialAuthSubmitBtn" type="submit" class="w-full py-2.5 rounded-full btn-accent text-xs shadow-lg">
+        Entrar
+      </button>
+    </form>
+  </div>
+
+  <!-- ========================================================
        MODAL: CONFIGURAÇÕES E PERSONALIZAÇÃO
        ======================================================== -->
   <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
@@ -2103,12 +2197,12 @@
       </div>
 
       <div class="grid grid-cols-2 gap-2">
-        <button type="button" onclick="setPreference('themeMode', 'light')"
-          class="py-2.5 px-3 rounded-xl text-xs font-semibold surface-soft hover:border-accent border border-transparent flex items-center justify-center gap-2">
+        <button id="themeModeLightBtn" type="button" onclick="setPreference('themeMode', 'light')"
+          class="py-2.5 px-3 rounded-xl text-xs font-semibold surface-soft hover:border-accent border border-transparent flex items-center justify-center gap-2 transition">
           <i data-lucide="sun" class="w-4 h-4 text-accent"></i> Modo Claro
         </button>
-        <button type="button" onclick="setPreference('themeMode', 'dark')"
-          class="py-2.5 px-3 rounded-xl text-xs font-semibold surface-soft hover:border-accent border border-transparent flex items-center justify-center gap-2">
+        <button id="themeModeDarkBtn" type="button" onclick="setPreference('themeMode', 'dark')"
+          class="py-2.5 px-3 rounded-xl text-xs font-semibold surface-soft hover:border-accent border border-transparent flex items-center justify-center gap-2 transition">
           <i data-lucide="moon" class="w-4 h-4 text-accent"></i> Modo Escuro
         </button>
       </div>
@@ -2208,10 +2302,10 @@
             <label class="flex items-center gap-2 p-2 rounded-lg surface-soft px-2.5 py-1.5 text-[11px] text-muted flex-1">
               <span>Antecedência:</span>
               <select id="prefNotifAdvanceDays" onchange="updateNotificationPref('advanceDays', Number(this.value))" class="bg-transparent text-main font-semibold focus:outline-none ml-auto">
-                <option value="0" class="bg-[#161a1e] text-white">No dia</option>
-                <option value="1" class="bg-[#161a1e] text-white">1 dia antes</option>
-                <option value="2" class="bg-[#161a1e] text-white">2 dias antes</option>
-                <option value="3" class="bg-[#161a1e] text-white">3 dias antes</option>
+                <option value="0" class="bg-[#1E1F25] text-[#F2F5F8]">No dia</option>
+                <option value="1" class="bg-[#1E1F25] text-[#F2F5F8]">1 dia antes</option>
+                <option value="2" class="bg-[#1E1F25] text-[#F2F5F8]">2 dias antes</option>
+                <option value="3" class="bg-[#1E1F25] text-[#F2F5F8]">3 dias antes</option>
               </select>
             </label>
           </div>
@@ -2258,22 +2352,188 @@
     ];
 
     const PALETTES = [
-      // Essenciais (Clean Professional)
+      // Essenciais
+      {
+        id: 'amber-obsidian', group: 'Essenciais', label: 'Âmbar Obsidiana',
+        swatches: ['#0A0A0C', '#1E1F25', '#3B3F4A', '#C9A24E', '#F2F5F8'],
+        accentLight: '#A68236', accentDark: '#C9A24E', textLight: '#0A0A0C', textDark: '#0A0A0C',
+        soft: 'rgba(201,162,78,0.14)',
+        dark: {
+          page: '#0A0A0C',
+          card: '#1E1F25',
+          soft: '#282B34',
+          border: '#3B3F4A',
+          text: '#F2F5F8',
+          muted: '#A4ABB8',
+          nav: 'rgba(30, 31, 37, 0.94)'
+        },
+        light: {
+          page: '#F5F4F0',
+          card: '#FFFFFF',
+          soft: '#ECEAE3',
+          border: '#D6D2C7',
+          text: '#1E1F25',
+          muted: '#616570',
+          nav: 'rgba(255, 255, 255, 0.94)'
+        }
+      },
       {
         id: 'clean-professional', group: 'Essenciais', label: 'Clean Sálvia',
-        accentLight: '#5C8A74', accentDark: '#83A995', textLight: '#FFFFFF', textDark: '#171B20', soft: 'rgba(131,169,149,0.16)'
+        accentLight: '#5C8A74', accentDark: '#83A995', textLight: '#FFFFFF', textDark: '#0A0A0C', soft: 'rgba(131,169,149,0.16)'
       },
       {
         id: 'clean-slate-blue', group: 'Essenciais', label: 'Ardósia Azul',
-        accentLight: '#557694', accentDark: '#829DB5', textLight: '#FFFFFF', textDark: '#171B20', soft: 'rgba(130,157,181,0.16)'
-      },
-      {
-        id: 'clean-gold', group: 'Essenciais', label: 'Âmbar Editorial',
-        accentLight: '#A88438', accentDark: '#D6B978', textLight: '#FFFFFF', textDark: '#171B20', soft: 'rgba(214,185,120,0.16)'
+        accentLight: '#557694', accentDark: '#829DB5', textLight: '#FFFFFF', textDark: '#0A0A0C', soft: 'rgba(130,157,181,0.16)'
       },
       {
         id: 'clean-mauve', group: 'Essenciais', label: 'Malva Discreto',
-        accentLight: '#7E6182', accentDark: '#B69BB8', textLight: '#FFFFFF', textDark: '#171B20', soft: 'rgba(182,155,184,0.16)'
+        accentLight: '#7E6182', accentDark: '#B69BB8', textLight: '#FFFFFF', textDark: '#0A0A0C', soft: 'rgba(182,155,184,0.16)'
+      },
+
+      // Editoriais (9 paletas personalizadas — claro e escuro)
+      {
+        id: 'coral-indigo', group: 'Editoriais', label: 'Coral & Índigo',
+        swatches: ['#FFD7CD', '#4D517E', '#FF8585', '#FF5B59', '#FFB8B0'],
+        accentLight: '#E04A48', accentDark: '#FF7A78', textLight: '#FFFFFF', textDark: '#141522',
+        soft: 'rgba(255,91,89,0.16)',
+        dark: {
+          page: '#141522', card: '#1E2033', soft: '#2A2D45', border: '#4D517E',
+          text: '#FFF2EE', muted: '#B8BCD4', nav: 'rgba(30, 32, 51, 0.94)'
+        },
+        light: {
+          page: '#FFF5F2', card: '#FFFFFF', soft: '#FFE8E2', border: '#F0C7BE',
+          text: '#2B2E4A', muted: '#6B6E8C', nav: 'rgba(255, 255, 255, 0.94)'
+        },
+        colorsDark: { yellow: '#FFB8B0', orange: '#FF8585', blue: '#8F95CC', red: '#FF5B59', green: '#6FC2A6', pink: '#FF8585' },
+        colorsLight: { yellow: '#D96B5E', orange: '#E05A55', blue: '#4D517E', red: '#D63D3B', green: '#3F8B72', pink: '#D66B6B' }
+      },
+      {
+        id: 'teal-amber', group: 'Editoriais', label: 'Turquesa & Âmbar',
+        swatches: ['#00AEB2', '#96F4D4', '#FFE8B2', '#FFAD01', '#FF8900'],
+        accentLight: '#008F93', accentDark: '#00C4C8', textLight: '#FFFFFF', textDark: '#07171A',
+        soft: 'rgba(0,174,178,0.16)',
+        dark: {
+          page: '#07171A', card: '#0F2529', soft: '#16343A', border: '#255259',
+          text: '#F2FCF9', muted: '#9BC4C2', nav: 'rgba(15, 37, 41, 0.94)'
+        },
+        light: {
+          page: '#F2FBF9', card: '#FFFFFF', soft: '#E3F7F1', border: '#BCE4DA',
+          text: '#0F2E31', muted: '#4C7375', nav: 'rgba(255, 255, 255, 0.94)'
+        },
+        colorsDark: { yellow: '#FFAD01', orange: '#FF8900', blue: '#00AEB2', green: '#66D9B4', red: '#E57A6D', pink: '#F5C487' },
+        colorsLight: { yellow: '#C78200', orange: '#D96E00', blue: '#008F93', green: '#2F9E7D', red: '#C45349', pink: '#B87B3B' }
+      },
+      {
+        id: 'petrol-coral', group: 'Editoriais', label: 'Petróleo & Coral',
+        swatches: ['#193946', '#FF6247', '#FFD9B2', '#ECF2E8', '#97CFB8'],
+        accentLight: '#E34B31', accentDark: '#FF6F56', textLight: '#FFFFFF', textDark: '#0D1F27',
+        soft: 'rgba(255,98,71,0.16)',
+        dark: {
+          page: '#0D1F27', card: '#152E38', soft: '#1D3E4B', border: '#2F5868',
+          text: '#ECF2E8', muted: '#9CB8BA', nav: 'rgba(21, 46, 56, 0.94)'
+        },
+        light: {
+          page: '#ECF2E8', card: '#FFFFFF', soft: '#E1EAE0', border: '#C2D4C6',
+          text: '#193946', muted: '#4D6B73', nav: 'rgba(255, 255, 255, 0.94)'
+        },
+        colorsDark: { yellow: '#FFD9B2', orange: '#FF6247', blue: '#6CA6B8', green: '#97CFB8', red: '#FF6247', pink: '#F0B69C' },
+        colorsLight: { yellow: '#C48449', orange: '#E34B31', blue: '#193946', green: '#4B8E76', red: '#C9442E', pink: '#B86E56' }
+      },
+      {
+        id: 'solar-blue', group: 'Editoriais', label: 'Azul Solar',
+        swatches: ['#31CAFE', '#0166B6', '#94DFFF', '#00C0FA', '#FFD355'],
+        accentLight: '#0166B6', accentDark: '#31CAFE', textLight: '#FFFFFF', textDark: '#071422',
+        soft: 'rgba(49,202,254,0.16)',
+        dark: {
+          page: '#071422', card: '#0F2238', soft: '#17314F', border: '#244A75',
+          text: '#F0F8FF', muted: '#9BBBD6', nav: 'rgba(15, 34, 56, 0.94)'
+        },
+        light: {
+          page: '#F0F9FF', card: '#FFFFFF', soft: '#E0F3FF', border: '#B8DDF5',
+          text: '#0B3052', muted: '#476E91', nav: 'rgba(255, 255, 255, 0.94)'
+        },
+        colorsDark: { yellow: '#FFD355', orange: '#F2B83C', blue: '#31CAFE', green: '#5CD6B5', red: '#EA7474', pink: '#94DFFF' },
+        colorsLight: { yellow: '#C49419', orange: '#C98A1A', blue: '#0166B6', green: '#2F8E75', red: '#C44B4B', pink: '#3A82B5' }
+      },
+      {
+        id: 'mint-night', group: 'Editoriais', label: 'Menta & Noturno',
+        swatches: ['#FFD6B8', '#A8C4D0', '#69E7D1', '#0E151D', '#3B6492'],
+        accentLight: '#2B5B8A', accentDark: '#69E7D1', textLight: '#FFFFFF', textDark: '#0E151D',
+        soft: 'rgba(105,231,209,0.15)',
+        dark: {
+          page: '#0E151D', card: '#16212E', soft: '#1F2F42', border: '#3B6492',
+          text: '#F2F7FA', muted: '#A8C4D0', nav: 'rgba(22, 33, 46, 0.94)'
+        },
+        light: {
+          page: '#F3F7F9', card: '#FFFFFF', soft: '#E5EEF3', border: '#C2D5DF',
+          text: '#0E151D', muted: '#4E6578', nav: 'rgba(255, 255, 255, 0.94)'
+        },
+        colorsDark: { yellow: '#FFD6B8', orange: '#F0B68D', blue: '#A8C4D0', green: '#69E7D1', red: '#E27E7E', pink: '#FFD6B8' },
+        colorsLight: { yellow: '#BD8455', orange: '#C77E49', blue: '#3B6492', green: '#249E8C', red: '#BF5454', pink: '#A47560' }
+      },
+      {
+        id: 'terracotta-olive', group: 'Editoriais', label: 'Terracota & Oliva',
+        swatches: ['#C49686', '#FEC3A1', '#F0F0F2', '#FF8B4D', '#384825'],
+        accentLight: '#D8662B', accentDark: '#FF8B4D', textLight: '#FFFFFF', textDark: '#171D12',
+        soft: 'rgba(255,139,77,0.16)',
+        dark: {
+          page: '#171D12', card: '#232B1B', soft: '#303925', border: '#4E573E',
+          text: '#F0F0F2', muted: '#C4B3A8', nav: 'rgba(35, 43, 27, 0.94)'
+        },
+        light: {
+          page: '#F4F2F0', card: '#FFFFFF', soft: '#EBE5E0', border: '#D5C3B8',
+          text: '#2B351E', muted: '#6E6359', nav: 'rgba(255, 255, 255, 0.94)'
+        },
+        colorsDark: { yellow: '#FEC3A1', orange: '#FF8B4D', blue: '#9BB09D', green: '#88AA64', red: '#DF7361', pink: '#C49686' },
+        colorsLight: { yellow: '#B87A4D', orange: '#D8662B', blue: '#586A5A', green: '#4E6932', red: '#BF503E', pink: '#9E6F60' }
+      },
+      {
+        id: 'retro-mint', group: 'Editoriais', label: 'Retrô Menta',
+        swatches: ['#69E7D1', '#5B5B59', '#FF5B59', '#FFC729', '#FFE9CF'],
+        accentLight: '#1F9B87', accentDark: '#69E7D1', textLight: '#FFFFFF', textDark: '#1B1B1A',
+        soft: 'rgba(105,231,209,0.16)',
+        dark: {
+          page: '#1B1B1A', card: '#282826', soft: '#363634', border: '#5B5B59',
+          text: '#FFF5E8', muted: '#BEB8B0', nav: 'rgba(40, 40, 38, 0.94)'
+        },
+        light: {
+          page: '#FFF6EB', card: '#FFFFFF', soft: '#F7EBD9', border: '#E0D0B8',
+          text: '#2D2D2B', muted: '#6B6862', nav: 'rgba(255, 255, 255, 0.94)'
+        },
+        colorsDark: { yellow: '#FFC729', orange: '#F29F3D', blue: '#7AB8D4', green: '#69E7D1', red: '#FF5B59', pink: '#FFE9CF' },
+        colorsLight: { yellow: '#C4900C', orange: '#C97B1C', blue: '#427E99', green: '#1F9B87', red: '#D6413F', pink: '#B5896A' }
+      },
+      {
+        id: 'slate-peach', group: 'Editoriais', label: 'Ardósia & Pêssego',
+        swatches: ['#213840', '#647B85', '#ACC0CB', '#F1EEDF', '#FFAD69'],
+        accentLight: '#D87A32', accentDark: '#FFAD69', textLight: '#FFFFFF', textDark: '#142328',
+        soft: 'rgba(255,173,105,0.16)',
+        dark: {
+          page: '#142328', card: '#213840', soft: '#2B4650', border: '#4E656F',
+          text: '#F1EEDF', muted: '#ACC0CB', nav: 'rgba(33, 56, 64, 0.94)'
+        },
+        light: {
+          page: '#F1EEDF', card: '#FFFFFF', soft: '#E6E4D8', border: '#C6D1D3',
+          text: '#213840', muted: '#5A7078', nav: 'rgba(255, 255, 255, 0.94)'
+        },
+        colorsDark: { yellow: '#FFAD69', orange: '#FFAD69', blue: '#ACC0CB', green: '#7BB8A2', red: '#E07F6B', pink: '#D9C2A8' },
+        colorsLight: { yellow: '#C27435', orange: '#D87A32', blue: '#476573', green: '#45806E', red: '#BF5846', pink: '#8C7A68' }
+      },
+      {
+        id: 'sand-orange', group: 'Editoriais', label: 'Areia & Laranja',
+        swatches: ['#E6C091', '#725A3E', '#FFAF7A', '#FFEEDA', '#FF6905'],
+        accentLight: '#D95500', accentDark: '#FF8533', textLight: '#FFFFFF', textDark: '#1A140F',
+        soft: 'rgba(255,105,5,0.16)',
+        dark: {
+          page: '#1A140F', card: '#292017', soft: '#3A2D20', border: '#725A3E',
+          text: '#FFEEDA', muted: '#D4B694', nav: 'rgba(41, 32, 23, 0.94)'
+        },
+        light: {
+          page: '#FFF4E6', card: '#FFFFFF', soft: '#F7E7D1', border: '#DFC39F',
+          text: '#3F3122', muted: '#725A3E', nav: 'rgba(255, 255, 255, 0.94)'
+        },
+        colorsDark: { yellow: '#E6C091', orange: '#FF6905', blue: '#8CA4B5', green: '#7FB386', red: '#E36B52', pink: '#FFAF7A' },
+        colorsLight: { yellow: '#A67E4C', orange: '#D95500', blue: '#526D80', green: '#4C8256', red: '#C44B35', pink: '#C77548' }
       }
     ];
 
@@ -2344,40 +2604,44 @@
 
     const BACKGROUNDS = [
       {
-        id: 'clean-slate', label: 'Clean Slate (Padrão)', light: false, palette: 'clean-professional',
-        css: "linear-gradient(180deg, #171B20 0%, #171B20 100%)"
+        id: 'obsidian-amber', label: 'Obsidiana & Âmbar (Padrão)', light: false, palette: 'amber-obsidian',
+        css: "radial-gradient(ellipse at 18% 0%, rgba(201, 162, 78, 0.05) 0%, transparent 45%), radial-gradient(ellipse at 85% 95%, rgba(59, 63, 74, 0.22) 0%, transparent 50%), linear-gradient(180deg, #0A0A0C 0%, #0A0A0C 100%)"
       },
       {
-        id: 'obsidian-waves', label: 'Obsidian Waves', light: false, palette: 'clean-professional',
-        css: "radial-gradient(ellipse at 50% 42%, rgba(34, 40, 48, 0.45) 0%, rgba(23, 27, 32, 0.94) 74%)"
+        id: 'clean-slate', label: 'Obsidiana Sólido', light: false, palette: 'amber-obsidian',
+        css: "linear-gradient(180deg, #0A0A0C 0%, #0A0A0C 100%)"
       },
       {
-        id: 'midnight-solid', label: 'Midnight Elegance (Escuro)', light: false, palette: 'midnight-blue',
-        css: "linear-gradient(180deg, #17191F 0%, #17191F 100%)"
+        id: 'obsidian-waves', label: 'Obsidian Waves', light: false, palette: 'amber-obsidian',
+        css: "radial-gradient(ellipse at 50% 42%, rgba(59, 63, 74, 0.28) 0%, rgba(10, 10, 12, 0.96) 74%)"
+      },
+      {
+        id: 'midnight-solid', label: 'Grafite Escuro', light: false, palette: 'amber-obsidian',
+        css: "linear-gradient(180deg, #121318 0%, #0A0A0C 100%)"
       },
       {
         id: 'soft-minimal', label: 'Soft Minimal (Claro)', light: true, palette: 'soft-blue',
         css: "linear-gradient(180deg, #F7F7F5 0%, #F7F7F5 100%)"
       },
       {
-        id: 'mountains', label: 'Montanhas ao entardecer', light: false, palette: 'stone-lavender',
-        css: "linear-gradient(180deg, rgba(23,25,31,0.72) 0%, rgba(23,25,31,0.88) 55%, rgba(23,25,31,0.96) 100%), url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=80')"
+        id: 'mountains', label: 'Montanhas ao entardecer', light: false, palette: 'amber-obsidian',
+        css: "linear-gradient(180deg, rgba(10,10,12,0.74) 0%, rgba(10,10,12,0.88) 55%, rgba(10,10,12,0.96) 100%), url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=80')"
       },
       {
-        id: 'stars', label: 'Noite estrelada', light: false, palette: 'indigo',
-        css: "linear-gradient(180deg, rgba(8,10,20,0.58) 0%, rgba(12,15,28,0.85) 100%), url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1920&q=80')"
+        id: 'stars', label: 'Noite estrelada', light: false, palette: 'amber-obsidian',
+        css: "linear-gradient(180deg, rgba(10,10,12,0.68) 0%, rgba(10,10,12,0.90) 100%), url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1920&q=80')"
       },
       {
-        id: 'forest', label: 'Floresta escura', light: false, palette: 'sage-green',
-        css: "linear-gradient(180deg, rgba(10,18,14,0.62) 0%, rgba(10,14,12,0.88) 100%), url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1920&q=80')"
+        id: 'forest', label: 'Floresta escura', light: false, palette: 'amber-obsidian',
+        css: "linear-gradient(180deg, rgba(10,10,12,0.72) 0%, rgba(10,10,12,0.92) 100%), url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1920&q=80')"
       },
       {
-        id: 'deep-ocean', label: 'Oceano profundo', light: false, palette: 'ocean',
-        css: "linear-gradient(180deg, rgba(6,22,36,0.65) 0%, rgba(5,12,22,0.92) 100%), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80')"
+        id: 'deep-ocean', label: 'Oceano profundo', light: false, palette: 'amber-obsidian',
+        css: "linear-gradient(180deg, rgba(10,10,12,0.72) 0%, rgba(10,10,12,0.92) 100%), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80')"
       },
       {
-        id: 'gradient-dark', label: 'Gradiente minimalista', light: false, palette: 'blue-haze',
-        css: "radial-gradient(circle at top right, #22252D 0%, #17191F 60%, #121419 100%)"
+        id: 'gradient-dark', label: 'Gradiente minimalista', light: false, palette: 'amber-obsidian',
+        css: "radial-gradient(circle at top right, #3B3F4A 0%, #1E1F25 45%, #0A0A0C 100%)"
       },
       {
         id: 'light-minimal', label: 'Off-white suave (claro)', light: true, palette: 'soft-beige',
@@ -2391,6 +2655,15 @@
         if (s) {
           const parsed = JSON.parse(s);
           parsed.notifications = Object.assign({ tasks: true, payments: true, advanceDays: 1 }, parsed.notifications || {});
+          if ((parsed.darkPaletteVersion || 0) < 1) {
+            if ((parsed.themeMode || 'dark') !== 'light') {
+              parsed.palette = 'amber-obsidian';
+              parsed.bg = 'obsidian-amber';
+              parsed.cardOpacity = 92;
+            }
+            parsed.darkPaletteVersion = 1;
+            localStorage.setItem(PREFS_KEY, JSON.stringify(parsed));
+          }
           return parsed;
         }
       } catch {}
@@ -2399,11 +2672,12 @@
         themeMode: 'dark',
         font: 'Outfit',
         fontSize: '17px',
-        palette: 'sage-green',
-        bg: 'forest',
+        palette: 'amber-obsidian',
+        bg: 'obsidian-amber',
         customBg: '',
         homeStudySource: 'planner',
-        cardOpacity: 65,
+        cardOpacity: 92,
+        darkPaletteVersion: 1,
         notifications: { tasks: true, payments: true, advanceDays: 1 }
       };
     })();
@@ -2597,7 +2871,7 @@
       document.body.classList.toggle('light-mode', isLight);
 
       // Transparência dos cards (escala 35% a 100%, padrão 65%)
-      const opacityPct = Math.min(100, Math.max(35, Number(prefs.cardOpacity ?? 65) || 65));
+      const opacityPct = Math.min(100, Math.max(35, Number(prefs.cardOpacity ?? 92) || 92));
       const cardAlpha = (opacityPct / 100).toFixed(2);
       const surfaceAlpha = Math.max(0.25, Math.min(1, (opacityPct - 4) / 100)).toFixed(2);
       root.style.setProperty('--card-alpha', cardAlpha);
@@ -2623,36 +2897,75 @@
 
       // Cores de destaque da paleta
       const accentColor = isLight
-        ? (palObj.accentLight || palObj.accent || '#5C8A74')
-        : (palObj.accentDark || palObj.accent || '#83A995');
+        ? (palObj.accentLight || palObj.accent || '#A68236')
+        : (palObj.accentDark || palObj.accent || '#C9A24E');
       const accentTextColor = isLight
-        ? (palObj.textLight || '#FFFFFF')
-        : (palObj.textDark || '#171B20');
+        ? (palObj.textLight || '#0A0A0C')
+        : (palObj.textDark || '#0A0A0C');
 
+      const bodyStyle = document.body.style;
+      bodyStyle.setProperty('--accent', accentColor);
+      bodyStyle.setProperty('--accent-text', accentTextColor);
+      bodyStyle.setProperty('--accent-soft', palObj.soft || 'rgba(201, 162, 78, 0.14)');
       root.style.setProperty('--accent', accentColor);
       root.style.setProperty('--accent-text', accentTextColor);
-      root.style.setProperty('--accent-soft', palObj.soft || 'rgba(131, 169, 149, 0.16)');
+      root.style.setProperty('--accent-soft', palObj.soft || 'rgba(201, 162, 78, 0.14)');
 
-      // Superfícies editoriais (quando a paleta define light/dark)
+      // Destaca botão de Modo Claro / Escuro ativo nas Configurações
+      const lightBtn = document.getElementById('themeModeLightBtn');
+      const darkBtn = document.getElementById('themeModeDarkBtn');
+      if (lightBtn) {
+        lightBtn.className = isLight
+          ? 'py-2.5 px-3 rounded-xl text-xs font-bold btn-accent border border-transparent flex items-center justify-center gap-2 transition'
+          : 'py-2.5 px-3 rounded-xl text-xs font-semibold surface-soft text-main hover:border-accent border border-transparent flex items-center justify-center gap-2 transition';
+      }
+      if (darkBtn) {
+        darkBtn.className = !isLight
+          ? 'py-2.5 px-3 rounded-xl text-xs font-bold btn-accent border border-transparent flex items-center justify-center gap-2 transition'
+          : 'py-2.5 px-3 rounded-xl text-xs font-semibold surface-soft text-main hover:border-accent border border-transparent flex items-center justify-center gap-2 transition';
+      }
+
+      // Superfícies editoriais (aplicadas em body.style para funcionar tanto no claro quanto no escuro)
       const surfaceSet = isLight ? palObj.light : palObj.dark;
       const surfaceProps = ['--bg-page', '--bg-card', '--surface-soft', '--border-card', '--text-main', '--text-muted', '--nav-bg'];
       if (surfaceSet) {
-        root.style.setProperty('--bg-page', surfaceSet.page);
-        root.style.setProperty('--bg-card', surfaceSet.card);
-        root.style.setProperty('--surface-soft', surfaceSet.soft);
-        root.style.setProperty('--border-card', surfaceSet.border);
-        root.style.setProperty('--text-main', surfaceSet.text);
-        root.style.setProperty('--text-muted', surfaceSet.muted);
-        root.style.setProperty('--nav-bg', surfaceSet.nav);
+        bodyStyle.setProperty('--bg-page', surfaceSet.page);
+        bodyStyle.setProperty('--bg-card', surfaceSet.card);
+        bodyStyle.setProperty('--surface-soft', surfaceSet.soft);
+        bodyStyle.setProperty('--border-card', surfaceSet.border);
+        bodyStyle.setProperty('--text-main', surfaceSet.text);
+        bodyStyle.setProperty('--text-muted', surfaceSet.muted);
+        bodyStyle.setProperty('--nav-bg', surfaceSet.nav);
       } else {
-        surfaceProps.forEach(prop => root.style.removeProperty(prop));
+        surfaceProps.forEach(prop => {
+          bodyStyle.removeProperty(prop);
+          root.style.removeProperty(prop);
+        });
+      }
+
+      // Cores semânticas harmonizadas por paleta
+      const semColors = isLight ? palObj.colorsLight : palObj.colorsDark;
+      const semProps = ['--color-green', '--color-yellow', '--color-blue', '--color-red', '--color-orange', '--color-pink'];
+      if (semColors) {
+        semProps.forEach(prop => {
+          const k = prop.replace('--color-', '');
+          if (semColors[k]) bodyStyle.setProperty(prop, semColors[k]);
+          else bodyStyle.removeProperty(prop);
+        });
+      } else {
+        semProps.forEach(prop => bodyStyle.removeProperty(prop));
       }
 
       // Fundo da página (#app-bg)
       const bgEl = document.getElementById('app-bg');
+      const photoBgIds = new Set(['mountains', 'stars', 'forest', 'deep-ocean']);
       if (bgEl) {
         if (prefs.customBg) {
           bgEl.style.backgroundImage = `linear-gradient(180deg, rgba(15,18,22,0.55) 0%, rgba(15,18,22,0.82) 100%), url('${prefs.customBg}')`;
+        } else if (surfaceSet && !photoBgIds.has(bgObj?.id)) {
+          const glowOpacity = isLight ? '18' : '14';
+          const secOpacity = isLight ? '14' : '30';
+          bgEl.style.backgroundImage = `radial-gradient(ellipse at 18% 0%, ${accentColor}${glowOpacity} 0%, transparent 48%), radial-gradient(ellipse at 85% 95%, ${surfaceSet.border}${secOpacity} 0%, transparent 52%), linear-gradient(180deg, ${surfaceSet.page} 0%, ${surfaceSet.page} 100%)`;
         } else if (bgObj && bgObj.css) {
           bgEl.style.backgroundImage = bgObj.css;
         } else {
@@ -2697,24 +3010,30 @@
       if (activeBadgeEl) activeBadgeEl.textContent = `${currentPal.group} • ${currentPal.label}`;
 
       if (paletteGroupsEl) {
-        const groups = ['Essenciais', 'Editoriais', 'Vibrantes'];
+        const groups = ['Essenciais', 'Editoriais', 'Vibrantes'].filter(g => PALETTES.some(p => p.group === g));
         paletteGroupsEl.innerHTML = groups.map(groupName => {
           const items = PALETTES.filter(p => p.group === groupName);
           return `
             <div class="space-y-1.5">
               <div class="flex items-center justify-between text-[10px] text-muted font-medium">
                 <span>${groupName}</span>
-                <span>${groupName === 'Editoriais' ? 'Adapta superfícies' : 'Acento'}</span>
+                <span>${groupName === 'Editoriais' ? 'Adapta claro e escuro' : 'Acento'}</span>
               </div>
-              <div class="grid grid-cols-2 gap-2">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                 ${items.map(p => {
                   const swatch = isLight ? (p.accentLight || p.accent) : (p.accentDark || p.accent);
                   const isSelected = prefs.palette === p.id;
+                  const strip = Array.isArray(p.swatches) && p.swatches.length
+                    ? `<span class="flex w-full h-4 rounded-lg overflow-hidden border border-black/15 shrink-0">${p.swatches.map(c => `<span class="flex-1 h-full" style="background:${c}"></span>`).join('')}</span>`
+                    : `<span class="w-full h-4 rounded-lg shrink-0 border border-black/15" style="background:${swatch}"></span>`;
                   return `
                     <button type="button" onclick="setPreference('palette','${p.id}')"
-                      class="py-2 px-2.5 rounded-xl text-xs flex items-center gap-2 transition ${isSelected ? 'border-2 border-accent surface-soft text-main font-bold' : 'surface-soft text-muted hover:text-main border border-transparent'}">
-                      <span class="w-4 h-4 rounded-full shrink-0 border border-black/15" style="background:${swatch}"></span>
-                      <span class="truncate">${p.label}</span>
+                      class="p-2 rounded-xl text-[11px] flex flex-col gap-1.5 text-left transition ${isSelected ? 'border-2 border-accent surface-soft text-main font-bold' : 'surface-soft text-muted hover:text-main border border-transparent'}">
+                      ${strip}
+                      <span class="flex items-center justify-between gap-1.5 w-full">
+                        <span class="truncate">${p.label}</span>
+                        <span class="w-2.5 h-2.5 rounded-full shrink-0 border border-black/15" style="background:${swatch}"></span>
+                      </span>
                     </button>
                   `;
                 }).join('')}
@@ -2754,9 +3073,16 @@
     function hasValidSession(store) {
       const s = store?.session;
       if (!s || typeof s.name !== 'string' || !s.name.trim()) return false;
-      if (s.guest === true || s.email === 'visitante@planobasico.app') return true;
+      // Bloqueia qualquer sessão de visitante salva anteriormente
+      if (s.guest === true || s.email === 'visitante@planobasico.app') return false;
       if (!s.email || typeof s.email !== 'string') return false;
-      return Array.isArray(store.users) && store.users.some(u => u.email === s.email.trim().toLowerCase());
+      const emailNorm = s.email.trim().toLowerCase();
+      return Array.isArray(store.users) && store.users.some(u => {
+        if (u.email !== emailNorm) return false;
+        if (!s.provider || s.provider === 'email') return true;
+        const list = Array.isArray(u.providers) ? u.providers : (u.provider ? [u.provider] : []);
+        return list.includes(s.provider);
+      });
     }
 
     function saveAuthStore(store) {
@@ -2855,27 +3181,102 @@
         if (store.users.some(u => u.email === email)) {
           return showErr('Este e-mail já está cadastrado.');
         }
-        const user = { name, email, password };
+        const user = { name, email, password, provider: 'email', providers: ['email'] };
         store.users.push(user);
-        store.session = remember ? { name, email } : null;
+        store.session = remember ? { name, email, provider: 'email' } : null;
         saveAuthStore(store);
         enterApp(name);
       } else {
-        const user = store.users.find(u => u.email === email && u.password === password);
+        const user = store.users.find(u => u.email === email);
         if (!user) {
           return showErr('E-mail ou senha incorretos.');
         }
-        store.session = remember ? { name: user.name, email: user.email } : null;
+        if (typeof user.password !== 'string' || !user.password.length) {
+          const provList = Array.isArray(user.providers) ? user.providers : (user.provider ? [user.provider] : []);
+          const provLabel = provList.includes('apple') && provList.includes('google')
+            ? 'Google ou Apple'
+            : (provList.includes('apple') ? 'Apple' : 'Google');
+          return showErr(`Esta conta usa login com ${provLabel}. Use o botão correspondente abaixo.`);
+        }
+        if (user.password !== password) {
+          return showErr('E-mail ou senha incorretos.');
+        }
+        store.session = remember ? { name: user.name, email: user.email, provider: 'email' } : null;
         saveAuthStore(store);
         enterApp(user.name);
       }
     }
 
-    function enterAsGuest() {
+    let activeSocialProvider = null;
+
+    function openSocialAuth(provider) {
+      activeSocialProvider = provider === 'apple' ? 'apple' : 'google';
+      const isApple = activeSocialProvider === 'apple';
+      const titleEl = document.getElementById('socialAuthTitle');
+      const subEl = document.getElementById('socialAuthSubtitle');
+      const emailEl = document.getElementById('socialAuthEmail');
+      const nameEl = document.getElementById('socialAuthName');
+      const btnEl = document.getElementById('socialAuthSubmitBtn');
+      const iconEl = document.getElementById('socialAuthIcon');
+      const errEl = document.getElementById('socialAuthError');
+
+      if (titleEl) titleEl.textContent = isApple ? 'Continuar com Apple' : 'Continuar com Google';
+      if (subEl) subEl.textContent = isApple
+        ? 'Informe seu nome e e-mail do ID Apple para entrar.'
+        : 'Informe seu nome e e-mail da conta Google para entrar.';
+      if (emailEl) {
+        emailEl.placeholder = isApple ? 'seu@icloud.com' : 'seu@gmail.com';
+        emailEl.value = '';
+      }
+      if (nameEl) nameEl.value = '';
+      if (btnEl) btnEl.textContent = isApple ? 'Entrar com Apple' : 'Entrar com Google';
+      if (iconEl) {
+        iconEl.innerHTML = isApple
+          ? '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>'
+          : '<svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.85-.07-1.68-.21-2.48H12v4.69h6.44a5.51 5.51 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.57-5.15 3.57-8.83z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.9l-3.87-3c-1.07.72-2.45 1.15-4.06 1.15-3.13 0-5.78-2.11-6.73-4.96H1.27v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.27 14.29a7.19 7.19 0 0 1 0-4.58v-3.1H1.27a12 12 0 0 0 0 10.78l4-3.1z"/><path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.61l4 3.1C6.22 6.86 8.87 4.75 12 4.75z"/></svg>';
+      }
+      if (errEl) {
+        errEl.classList.add('hidden');
+        errEl.textContent = '';
+      }
+      openModal('socialAuthModal');
+    }
+
+    function handleSocialAuthSubmit(e) {
+      e.preventDefault();
+      if (!activeSocialProvider) return;
+      const name = (document.getElementById('socialAuthName')?.value || '').trim();
+      const email = (document.getElementById('socialAuthEmail')?.value || '').trim().toLowerCase();
+      const remember = !!document.getElementById('authRemember')?.checked;
+      const errEl = document.getElementById('socialAuthError');
+
+      const showSocialErr = (msg) => {
+        if (errEl) {
+          errEl.textContent = msg;
+          errEl.classList.remove('hidden');
+        }
+      };
+
+      if (!name || !email) {
+        return showSocialErr('Preencha seu nome e e-mail para continuar.');
+      }
+
       const store = getAuthStore();
-      store.session = { name: 'Visitante', email: 'visitante@planobasico.app', guest: true };
+      let user = store.users.find(u => u.email === email);
+      if (user) {
+        user.name = name || user.name;
+        const provs = Array.isArray(user.providers) ? user.providers : (user.provider ? [user.provider] : ['email']);
+        if (!provs.includes(activeSocialProvider)) provs.push(activeSocialProvider);
+        user.providers = provs;
+      } else {
+        user = { name, email, password: null, provider: activeSocialProvider, providers: [activeSocialProvider] };
+        store.users.push(user);
+      }
+      store.session = remember ? { name: user.name, email: user.email, provider: activeSocialProvider } : null;
       saveAuthStore(store);
-      enterApp('Visitante');
+      closeModal('socialAuthModal');
+      enterApp(user.name);
+      showToast(`Conectado com ${activeSocialProvider === 'apple' ? 'Apple' : 'Google'}!`);
     }
 
     function enterApp(name) {
@@ -2906,6 +3307,9 @@
       saveAuthStore(store);
       closeModal('settingsModal');
       closeModal('aiAssistantModal');
+      closeModal('socialAuthModal');
+      const authPassEl = document.getElementById('authPassword');
+      if (authPassEl) authPassEl.value = '';
       document.getElementById('aiAssistantFab')?.classList.add('hidden');
       document.getElementById('appShell')?.classList.add('hidden');
       document.getElementById('authScreen')?.classList.remove('hidden');
@@ -2922,7 +3326,8 @@
     function getDefaultState() {
       const mk = getMonthKey();
       return {
-        selectedDay: 0,
+        selectedDay: getCurrentWeekInfo().todayIdx,
+        selectedDayDate: getCurrentWeekInfo().todayKey,
         tasks: [
           { id: uid(), title: 'Revisar Lei 8.159/91 (Arquivologia)', done: false, meta: 'Estudos • Prioridade alta' },
           { id: uid(), title: 'Resolver 20 questões de Constitucional', done: true, meta: 'Estudos' },
@@ -3089,6 +3494,11 @@
           const def = getDefaultState();
           // Migração segura de novos campos
           if (!parsed.examCountdown) parsed.examCountdown = def.examCountdown;
+          const weekInfo = getCurrentWeekInfo();
+          if (parsed.selectedDayDate !== weekInfo.todayKey || typeof parsed.selectedDay !== 'number' || parsed.selectedDay < 0 || parsed.selectedDay > 6) {
+            parsed.selectedDay = weekInfo.todayIdx;
+            parsed.selectedDayDate = weekInfo.todayKey;
+          }
           if (!parsed.agenda) parsed.agenda = def.agenda;
           if (!parsed.health.sleepGoal) parsed.health.sleepGoal = 8;
           if (!parsed.health.workoutGoal) parsed.health.workoutGoal = 4;
@@ -3191,17 +3601,43 @@
     }
 
     // ================= PÁGINA INICIAL =================
+    function getCurrentWeekInfo() {
+      const labels = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const jsDay = today.getDay(); // 0=Dom, 1=Seg...
+      const todayIdx = jsDay === 0 ? 6 : jsDay - 1;
+      const monday = new Date(today);
+      monday.setDate(today.getDate() - todayIdx);
+      const days = labels.map((l, i) => {
+        const dt = new Date(monday);
+        dt.setDate(monday.getDate() + i);
+        return {
+          l,
+          n: String(dt.getDate()).padStart(2, '0'),
+          isToday: i === todayIdx
+        };
+      });
+      const y = today.getFullYear();
+      const m = String(today.getMonth() + 1).padStart(2, '0');
+      const d = String(today.getDate()).padStart(2, '0');
+      return { days, todayIdx, todayKey: `${y}-${m}-${d}` };
+    }
+
     function renderHome() {
-      const days = [
-        { l: 'Seg', n: '28' }, { l: 'Ter', n: '29' }, { l: 'Qua', n: '30' },
-        { l: 'Qui', n: '31' }, { l: 'Sex', n: '01' }, { l: 'Sáb', n: '02' }, { l: 'Dom', n: '03' }
-      ];
+      const { days, todayIdx, todayKey } = getCurrentWeekInfo();
+      if (state.selectedDayDate !== todayKey || typeof state.selectedDay !== 'number' || state.selectedDay < 0 || state.selectedDay > 6) {
+        state.selectedDay = todayIdx;
+        state.selectedDayDate = todayKey;
+      }
       const weekSelectorEl = document.getElementById('weekSelector');
       if (weekSelectorEl) {
         weekSelectorEl.innerHTML = days.map((d, i) => `
-          <button type="button" onclick="state.selectedDay=${i}; saveState(); renderHome();"
+          <button type="button" onclick="state.selectedDay=${i}; state.selectedDayDate='${todayKey}'; saveState(); renderHome();"
             class="flex flex-col items-center justify-center h-14 rounded-2xl border transition ${
-              state.selectedDay === i ? 'btn-accent border-transparent' : 'surface-soft text-muted hover:text-main'
+              state.selectedDay === i
+                ? 'btn-accent border-transparent'
+                : (d.isToday ? 'surface-soft text-main border-accent' : 'surface-soft text-muted hover:text-main')
             }">
             <span class="text-[10px] opacity-80">${d.l}</span>
             <span class="text-xs font-bold mt-0.5">${d.n}</span>
@@ -4113,8 +4549,8 @@
         if (sel) {
           const editais = state.studies.editais || [];
           sel.innerHTML = editais.length
-            ? editais.map(ed => `<option value="${ed.id}" class="bg-[#161a1e] text-white">${ed.name}</option>`).join('')
-            : '<option value="" class="bg-[#161a1e] text-white">Nenhum concurso</option>';
+            ? editais.map(ed => `<option value="${ed.id}" class="bg-[#1E1F25] text-[#F2F5F8]">${ed.name}</option>`).join('')
+            : '<option value="" class="bg-[#1E1F25] text-[#F2F5F8]">Nenhum concurso</option>';
           sel.value = cfg.primaryEditalId || editais[0]?.id || '';
         }
       }
@@ -4229,12 +4665,12 @@
           const bh = (val / maxS) * 82;
           const x = 36 + i * 78;
           return `
-            <rect x="${x}" y="${102 - bh}" width="34" height="${Math.max(4, bh)}" rx="6" fill="#82A9D6" />
-            <text x="${x + 17}" y="122" text-anchor="middle" fill="#A9A9B2" font-size="9">${(s.name || 'Sim').slice(0, 8)}</text>
-            <text x="${x + 17}" y="${96 - bh}" text-anchor="middle" fill="#EDEDED" font-size="9">${val}%</text>
+            <rect x="${x}" y="${102 - bh}" width="34" height="${Math.max(4, bh)}" rx="6" fill="var(--accent)" />
+            <text x="${x + 17}" y="122" text-anchor="middle" fill="var(--text-muted)" font-size="9">${(s.name || 'Sim').slice(0, 8)}</text>
+            <text x="${x + 17}" y="${96 - bh}" text-anchor="middle" fill="var(--text-main)" font-size="9">${val}%</text>
           `;
         }).join('');
-        chartsEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[380px] h-36">${bars || '<text x="20" y="70" fill="#A9A9B2" font-size="12">Registre simulados para comparar evolução.</text>'}</svg>`;
+        chartsEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[380px] h-36">${bars || '<text x="20" y="70" fill="var(--text-muted)" font-size="12">Registre simulados para comparar evolução.</text>'}</svg>`;
       }
 
       if (diagEl) {
@@ -4349,10 +4785,10 @@
       const daySel = document.getElementById('plannerQuickDay');
       const subSel = document.getElementById('plannerQuickSubject');
       if (daySel) {
-        daySel.innerHTML = (state.studies.planner.days || []).map((d, i) => `<option value="${i}" class="bg-[#161a1e] text-white">${d.day}</option>`).join('');
+        daySel.innerHTML = (state.studies.planner.days || []).map((d, i) => `<option value="${i}" class="bg-[#1E1F25] text-[#F2F5F8]">${d.day}</option>`).join('');
       }
       if (subSel) {
-        subSel.innerHTML = (state.studies.subjects || []).map(s => `<option value="${s.name.replace(/"/g, '&quot;')}" class="bg-[#161a1e] text-white">${s.name}</option>`).join('');
+        subSel.innerHTML = (state.studies.subjects || []).map(s => `<option value="${s.name.replace(/"/g, '&quot;')}" class="bg-[#1E1F25] text-[#F2F5F8]">${s.name}</option>`).join('');
       }
       populatePlannerQuickTopics();
     }
@@ -4364,8 +4800,8 @@
       const sub = (state.studies.subjects || []).find(s => s.name === subName);
       const topics = sub?.topics || [];
       topSel.innerHTML = topics.length
-        ? topics.map(t => `<option value="${t.title.replace(/"/g, '&quot;')}" class="bg-[#161a1e] text-white">${t.title}</option>`).join('')
-        : '<option value="Revisão geral" class="bg-[#161a1e] text-white">Revisão geral</option>';
+        ? topics.map(t => `<option value="${t.title.replace(/"/g, '&quot;')}" class="bg-[#1E1F25] text-[#F2F5F8]">${t.title}</option>`).join('')
+        : '<option value="Revisão geral" class="bg-[#1E1F25] text-[#F2F5F8]">Revisão geral</option>';
     }
 
     function addStudyPlannerBlockFromBar(e) {
@@ -4514,10 +4950,10 @@
               <input type="text" value="${(t.title || '').replace(/"/g, '&quot;')}" onchange="renameTopic('${t.id}', this.value)"
                 class="flex-1 bg-transparent text-xs font-medium focus:outline-none ${st === 'done' ? 'line-through text-muted' : 'text-main'}"/>
               <select onchange="setTopicStatus('${t.id}', this.value)" class="surface-soft rounded-lg px-2 py-1 text-[10px]">
-                <option value="not_started" ${st === 'not_started' ? 'selected' : ''} class="bg-[#161a1e] text-white">Não iniciado</option>
-                <option value="in_progress" ${st === 'in_progress' ? 'selected' : ''} class="bg-[#161a1e] text-white">Em andamento</option>
-                <option value="done" ${st === 'done' ? 'selected' : ''} class="bg-[#161a1e] text-white">Concluído</option>
-                <option value="review" ${st === 'review' ? 'selected' : ''} class="bg-[#161a1e] text-white">Revisar</option>
+                <option value="not_started" ${st === 'not_started' ? 'selected' : ''} class="bg-[#1E1F25] text-[#F2F5F8]">Não iniciado</option>
+                <option value="in_progress" ${st === 'in_progress' ? 'selected' : ''} class="bg-[#1E1F25] text-[#F2F5F8]">Em andamento</option>
+                <option value="done" ${st === 'done' ? 'selected' : ''} class="bg-[#1E1F25] text-[#F2F5F8]">Concluído</option>
+                <option value="review" ${st === 'review' ? 'selected' : ''} class="bg-[#1E1F25] text-[#F2F5F8]">Revisar</option>
               </select>
               <button type="button" onclick="deleteTopic('${t.id}')" class="text-muted hover:text-rose-400"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
             </div>
@@ -4652,8 +5088,8 @@
       if (pomSelect) {
         const prev = pomSelect.value;
         pomSelect.innerHTML = subjects.length
-          ? subjects.map(s => `<option value="${s.name.replace(/"/g, '&quot;')}" class="bg-[#161a1e] text-white">${s.name}</option>`).join('')
-          : '<option value="Geral" class="bg-[#161a1e] text-white">Geral</option>';
+          ? subjects.map(s => `<option value="${s.name.replace(/"/g, '&quot;')}" class="bg-[#1E1F25] text-[#F2F5F8]">${s.name}</option>`).join('')
+          : '<option value="Geral" class="bg-[#1E1F25] text-[#F2F5F8]">Geral</option>';
         if (prev && Array.from(pomSelect.options).some(o => o.value === prev)) pomSelect.value = prev;
       }
       populatePomodoroTopics();
@@ -4703,7 +5139,7 @@
       const qSubSel = document.getElementById('qLogSubject');
       if (qSubSel) {
         const prevQ = qSubSel.value;
-        qSubSel.innerHTML = subjects.map(s => `<option value="${s.name.replace(/"/g, '&quot;')}" class="bg-[#161a1e] text-white">${s.name}</option>`).join('');
+        qSubSel.innerHTML = subjects.map(s => `<option value="${s.name.replace(/"/g, '&quot;')}" class="bg-[#1E1F25] text-[#F2F5F8]">${s.name}</option>`).join('');
         if (prevQ && Array.from(qSubSel.options).some(o => o.value === prevQ)) qSubSel.value = prevQ;
       }
       populateQuestionLogTopics();
@@ -4781,8 +5217,8 @@
       const sub = (state.studies.subjects || []).find(s => s.name === subName);
       const topics = sub?.topics || [];
       topSel.innerHTML = topics.length
-        ? topics.map(t => `<option value="${t.title.replace(/"/g, '&quot;')}" class="bg-[#161a1e] text-white">${t.title}</option>`).join('')
-        : '<option value="Geral" class="bg-[#161a1e] text-white">Geral</option>';
+        ? topics.map(t => `<option value="${t.title.replace(/"/g, '&quot;')}" class="bg-[#1E1F25] text-[#F2F5F8]">${t.title}</option>`).join('')
+        : '<option value="Geral" class="bg-[#1E1F25] text-[#F2F5F8]">Geral</option>';
     }
 
     function populateQuestionLogTopics() {
@@ -4792,8 +5228,8 @@
       const sub = (state.studies.subjects || []).find(s => s.name === subName);
       const topics = sub?.topics || [];
       topSel.innerHTML = topics.length
-        ? topics.map(t => `<option value="${t.title.replace(/"/g, '&quot;')}" class="bg-[#161a1e] text-white">${t.title}</option>`).join('')
-        : '<option value="Geral" class="bg-[#161a1e] text-white">Geral</option>';
+        ? topics.map(t => `<option value="${t.title.replace(/"/g, '&quot;')}" class="bg-[#1E1F25] text-[#F2F5F8]">${t.title}</option>`).join('')
+        : '<option value="Geral" class="bg-[#1E1F25] text-[#F2F5F8]">Geral</option>';
     }
 
     function addQuestionLog(e) {
@@ -5109,8 +5545,8 @@
 
       const subjects = state.studies.subjects || [];
       const subjectOptions = subjects.length
-        ? subjects.map((s) => `<option value="${s.name.replace(/"/g, '&quot;')}" class="bg-[#161a1e] text-white">${s.name}</option>`).join('')
-        : '<option value="Revisão Geral" class="bg-[#161a1e] text-white">Revisão Geral</option>';
+        ? subjects.map((s) => `<option value="${s.name.replace(/"/g, '&quot;')}" class="bg-[#1E1F25] text-[#F2F5F8]">${s.name}</option>`).join('')
+        : '<option value="Revisão Geral" class="bg-[#1E1F25] text-[#F2F5F8]">Revisão Geral</option>';
 
       gridEl.innerHTML = planner.days.map((d, dayIdx) => {
         const blocks = d.blocks || [];
@@ -6083,8 +6519,8 @@
       if (catSel) {
         const prevCat = catSel.value || 'all';
         const cats = Array.from(new Set(entries.map(e => e.category || 'Geral')));
-        catSel.innerHTML = `<option value="all" class="bg-[#161a1e] text-white">Todas as categorias</option>` +
-          cats.map(c => `<option value="${c.replace(/"/g, '&quot;')}" class="bg-[#161a1e] text-white">${c}</option>`).join('');
+        catSel.innerHTML = `<option value="all" class="bg-[#1E1F25] text-[#F2F5F8]">Todas as categorias</option>` +
+          cats.map(c => `<option value="${c.replace(/"/g, '&quot;')}" class="bg-[#1E1F25] text-[#F2F5F8]">${c}</option>`).join('');
         catSel.value = cats.includes(prevCat) ? prevCat : 'all';
       }
 
@@ -6195,15 +6631,15 @@
         const incH = (m.inc / maxVal) * innerH;
         const expH = (m.exp / maxVal) * innerH;
         return `
-          <rect x="${cx - bw - 2}" y="${topY + innerH - incH}" width="${bw}" height="${Math.max(2, incH)}" rx="4" fill="#10B981" opacity="0.88" />
-          <rect x="${cx + 2}" y="${topY + innerH - expH}" width="${bw}" height="${Math.max(2, expH)}" rx="4" fill="#F59E0B" opacity="0.88" />
-          <text x="${cx}" y="${H - 8}" text-anchor="middle" fill="rgba(237,237,237,0.72)" font-size="10">${m.label}</text>
+          <rect x="${cx - bw - 2}" y="${topY + innerH - incH}" width="${bw}" height="${Math.max(2, incH)}" rx="4" fill="var(--color-green)" opacity="0.9" />
+          <rect x="${cx + 2}" y="${topY + innerH - expH}" width="${bw}" height="${Math.max(2, expH)}" rx="4" fill="var(--accent)" opacity="0.92" />
+          <text x="${cx}" y="${H - 8}" text-anchor="middle" fill="var(--text-muted)" font-size="10">${m.label}</text>
         `;
       }).join('');
 
       evoEl.innerHTML = `
         <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[420px] h-44">
-          <line x1="${padX}" y1="${topY + innerH}" x2="${W - padX}" y2="${topY + innerH}" stroke="rgba(255,255,255,0.12)" />
+          <line x1="${padX}" y1="${topY + innerH}" x2="${W - padX}" y2="${topY + innerH}" stroke="var(--border-card)" />
           ${barsSvg}
         </svg>
       `;
@@ -7128,11 +7564,8 @@
 
     // ================= TRABALHO =================
     let workTaskFilter = 'all';
-    let workSelectedDay = 0;
-    const WORK_WEEK_DAYS = [
-      { l: 'Seg', n: '28' }, { l: 'Ter', n: '29' }, { l: 'Qua', n: '30' },
-      { l: 'Qui', n: '31' }, { l: 'Sex', n: '01' }, { l: 'Sáb', n: '02' }, { l: 'Dom', n: '03' }
-    ];
+    let workSelectedDay = getCurrentWeekInfo().todayIdx;
+    let workSelectedDayDate = getCurrentWeekInfo().todayKey;
 
     function ensureWorkState() {
       if (!state.work) {
@@ -7195,10 +7628,10 @@
         return true;
       });
       const prioCls = (p) => p === 'Alta'
-        ? 'bg-[#EF4444]/15 text-[#EF4444]'
+        ? 'bg-[#D96C6C]/15 text-[#D96C6C]'
         : p === 'Média'
-          ? 'bg-[#F59E0B]/15 text-[#F59E0B]'
-          : 'bg-[#10B981]/15 text-[#10B981]';
+          ? 'bg-[#C9A24E]/15 text-[#C9A24E]'
+          : 'bg-[#58B082]/15 text-[#58B082]';
 
       const tasksEl = document.getElementById('workTasksList');
       if (tasksEl) {
@@ -7226,12 +7659,19 @@
       }
 
       // Faixa semanal da Agenda de Trabalho
+      const workWeekInfo = getCurrentWeekInfo();
+      if (workSelectedDayDate !== workWeekInfo.todayKey || typeof workSelectedDay !== 'number' || workSelectedDay < 0 || workSelectedDay > 6) {
+        workSelectedDay = workWeekInfo.todayIdx;
+        workSelectedDayDate = workWeekInfo.todayKey;
+      }
       const stripEl = document.getElementById('workWeekStrip');
       if (stripEl) {
-        stripEl.innerHTML = WORK_WEEK_DAYS.map((d, i) => `
-          <button type="button" onclick="workSelectedDay=${i}; renderWork(); if(window.lucide) lucide.createIcons();"
-            class="h-14 rounded-xl flex flex-col items-center justify-center transition ${
-              workSelectedDay === i ? 'btn-accent' : 'surface-soft text-muted hover:text-main'
+        stripEl.innerHTML = workWeekInfo.days.map((d, i) => `
+          <button type="button" onclick="workSelectedDay=${i}; workSelectedDayDate='${workWeekInfo.todayKey}'; renderWork(); if(window.lucide) lucide.createIcons();"
+            class="h-14 rounded-xl border flex flex-col items-center justify-center transition ${
+              workSelectedDay === i
+                ? 'btn-accent border-transparent'
+                : (d.isToday ? 'surface-soft text-main border-accent' : 'surface-soft text-muted hover:text-main')
             }">
             <span class="text-[10px] opacity-80">${d.l}</span>
             <span class="text-xs font-bold mt-0.5">${d.n}</span>
@@ -7450,8 +7890,8 @@
       if (genreSel) {
         const prev = genreSel.value || 'all';
         const genres = Array.from(new Set(items.map(it => (it.genre || '').trim()).filter(Boolean)));
-        genreSel.innerHTML = `<option value="all" class="bg-[#161a1e] text-white">Todos os gêneros</option>` +
-          genres.map(g => `<option value="${g.replace(/"/g, '&quot;')}" class="bg-[#161a1e] text-white">${g}</option>`).join('');
+        genreSel.innerHTML = `<option value="all" class="bg-[#1E1F25] text-[#F2F5F8]">Todos os gêneros</option>` +
+          genres.map(g => `<option value="${g.replace(/"/g, '&quot;')}" class="bg-[#1E1F25] text-[#F2F5F8]">${g}</option>`).join('');
         genreSel.value = genres.includes(prev) ? prev : 'all';
       }
 
@@ -7859,7 +8299,7 @@
     }
     function resetAllData() {
       state = getDefaultState();
-      prefs = { layout: 'full', themeMode: 'dark', font: 'Outfit', fontSize: '17px', palette: 'sage-green', bg: 'forest', customBg: '', homeStudySource: 'planner', cardOpacity: 65 };
+      prefs = { layout: 'full', themeMode: 'dark', font: 'Outfit', fontSize: '17px', palette: 'amber-obsidian', bg: 'obsidian-amber', customBg: '', homeStudySource: 'planner', cardOpacity: 92, darkPaletteVersion: 1 };
       savePrefs();
       applyPrefs();
       saveState(); renderAll(); closeModal('settingsModal'); showToast('Dados restaurados!');
@@ -7903,7 +8343,7 @@
       };
     }
     function ensureModalsAtRoot() {
-      ['goalModal', 'subjectModal', 'editalModal', 'healthGoalModal', 'examModal', 'settingsModal', 'quickAddModal', 'aiAssistantModal', 'forgotPasswordModal'].forEach(id => {
+      ['goalModal', 'subjectModal', 'editalModal', 'healthGoalModal', 'examModal', 'settingsModal', 'quickAddModal', 'aiAssistantModal', 'forgotPasswordModal', 'socialAuthModal'].forEach(id => {
         const matches = document.querySelectorAll(`#${id}`);
         if (!matches.length) return;
         const primary = matches[0];
@@ -7941,8 +8381,12 @@
       document.getElementById('authScreen')?.classList.remove('hidden');
       if (hasValidSession(store)) {
         enterApp(store.session.name.trim());
-      } else if (window.lucide) {
-        lucide.createIcons();
+      } else {
+        if (store.session) {
+          store.session = null;
+          saveAuthStore(store);
+        }
+        if (window.lucide) lucide.createIcons();
       }
     });
   </script>
