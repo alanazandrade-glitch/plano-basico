@@ -1611,66 +1611,66 @@
         <!-- =======================================================
              ABA 1: VISÃO GERAL — PAINEL DE SAÚDE
              ======================================================= -->
-        <div id="health-panel-overview" class="space-y-3.5">
+        <div id="health-panel-overview" class="space-y-3">
           <!-- 1. Resumo Compacto dos Indicadores -->
-          <section class="glass-card p-4 space-y-3" data-health-card="h-summary">
+          <section class="glass-card p-3 space-y-2" data-health-card="h-summary">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="text-[11px] uppercase tracking-wider text-muted font-bold flex items-center gap-1.5">
+                <span class="text-xs uppercase tracking-wider text-muted font-bold flex items-center gap-1.5">
                   <i data-lucide="activity" class="w-3.5 h-3.5 text-accent"></i> Painel de Saúde
                 </span>
-                <span id="hCardSummary-h-summary" class="hidden text-[11px] text-muted truncate"></span>
+                <span id="hCardSummary-h-summary" class="hidden text-xs text-muted truncate"></span>
               </div>
-              <button type="button" onclick="togglePersistentHealthCard('h-summary')" id="hMinBtn-h-summary" class="p-1.5 rounded-lg surface-soft text-muted hover:text-main" title="Minimizar/Expandir">
+              <button type="button" onclick="togglePersistentHealthCard('h-summary')" id="hMinBtn-h-summary" class="p-1 rounded-lg surface-soft text-muted hover:text-main" title="Minimizar/Expandir">
                 <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
               </button>
             </div>
-            <div id="hCardBody-h-summary" class="space-y-3">
-              <div id="healthOverviewKpis" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2.5"></div>
-              <div id="healthWeeklyGoalsStrip" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t" style="border-color: var(--border-card);"></div>
+            <div id="hCardBody-h-summary" class="space-y-2">
+              <div id="healthOverviewKpis" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2"></div>
+              <div id="healthWeeklyGoalsStrip" class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1.5 border-t" style="border-color: var(--border-card);"></div>
             </div>
           </section>
 
-          <!-- 2. Hidratação Inteligente & Sono e Descanso -->
-          <div class="grid grid-cols-1 xl:grid-cols-2 gap-3.5">
+          <!-- 2. Grid 2x2 Uniforme: Hidratação, Sono, Treinos e Hábitos de Autocuidado -->
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-3 items-stretch">
             <!-- Card ÁGUA -->
-            <section class="glass-card p-4 flex flex-col justify-between gap-3" data-health-card="h-water">
+            <section class="glass-card p-3.5 flex flex-col justify-between gap-2" data-health-card="h-water">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
-                  <span class="text-[11px] uppercase tracking-wider text-muted font-bold flex items-center gap-1.5">
-                    <i data-lucide="glass-water" class="w-3.5 h-3.5 text-accent"></i> Hidratação Inteligente
+                  <span class="text-xs uppercase tracking-wider text-muted font-bold flex items-center gap-1.5">
+                    <i data-lucide="glass-water" class="w-3.5 h-3.5 text-accent"></i> Hidratação
                   </span>
-                  <span id="waterStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-accent-soft text-accent">Em andamento</span>
-                  <span id="hCardSummary-h-water" class="hidden text-[11px] text-muted truncate"></span>
+                  <span id="waterStatusBadge" class="px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-accent-soft text-accent">Em andamento</span>
+                  <span id="hCardSummary-h-water" class="hidden text-xs text-muted truncate"></span>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" onclick="editHealthGoal('waterGoal')" class="text-[11px] text-muted hover:text-accent flex items-center gap-1">
+                  <button type="button" onclick="editHealthGoal('waterGoal')" class="text-xs text-muted hover:text-accent flex items-center gap-1">
                     Meta: <span id="waterGoalLabel" class="font-semibold text-main">2.5 L</span> <i data-lucide="pencil" class="w-3 h-3"></i>
                   </button>
-                  <button type="button" onclick="togglePersistentHealthCard('h-water')" id="hMinBtn-h-water" class="p-1.5 rounded-lg surface-soft text-muted hover:text-main" title="Minimizar/Expandir">
+                  <button type="button" onclick="togglePersistentHealthCard('h-water')" id="hMinBtn-h-water" class="p-1 rounded-lg surface-soft text-muted hover:text-main" title="Minimizar/Expandir">
                     <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
                   </button>
                 </div>
               </div>
 
-              <div id="hCardBody-h-water" class="space-y-3">
-                <div class="flex items-center gap-3.5">
-                  <div class="relative w-10 h-16 rounded-b-lg rounded-t-sm border surface-soft overflow-hidden shrink-0" style="border-color: var(--border-card);">
+              <div id="hCardBody-h-water" class="flex-1 flex flex-col justify-between gap-2">
+                <div class="flex items-center gap-3">
+                  <div class="relative w-8 h-12 rounded-b-lg rounded-t-sm border surface-soft overflow-hidden shrink-0" style="border-color: var(--border-card);">
                     <div id="waterGlassFill" class="absolute bottom-0 left-0 right-0 bg-accent transition-all duration-500" style="height: 0%; opacity: 0.88;"></div>
                   </div>
-                  <div class="flex-1 min-w-0 space-y-2">
+                  <div class="flex-1 min-w-0 space-y-1.5">
                     <div class="flex items-baseline justify-between gap-2">
                       <div class="flex items-baseline gap-2">
-                        <span id="waterValueText" class="text-2xl font-bold text-main tabular-nums">0 L</span>
-                        <span id="waterRemainingText" class="text-[11px] text-muted tabular-nums">Faltam 2.50 L</span>
+                        <span id="waterValueText" class="text-xl font-extrabold text-main tabular-nums">0 L</span>
+                        <span id="waterRemainingText" class="text-xs text-muted tabular-nums">Faltam 2.50 L</span>
                       </div>
-                      <span id="waterSubText" class="text-[11px] font-semibold text-accent tabular-nums">0% • 0 reg.</span>
+                      <span id="waterSubText" class="text-xs font-semibold text-accent tabular-nums">0% • 0 reg.</span>
                     </div>
                     <div class="h-1.5 rounded-full bg-black/25 overflow-hidden">
                       <div id="waterProgressBarFill" class="h-full bg-accent rounded-full transition-all duration-300" style="width: 0%"></div>
                     </div>
-                    <div id="waterCupsGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5 pt-0.5" aria-label="Copinhos de água do dia"></div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] text-muted">
+                    <div id="waterCupsGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-1" aria-label="Copinhos de água do dia"></div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted">
                       <span id="waterAvgText">Média 7d: -- L/dia</span>
                       <span id="waterLastText">Último: --</span>
                     </div>
@@ -1679,15 +1679,15 @@
 
                 <div class="flex flex-wrap items-center justify-between gap-1.5 pt-2 border-t" style="border-color: var(--border-card);">
                   <div class="flex flex-wrap gap-1.5">
-                    <button type="button" onclick="addWater(150)" class="px-2.5 py-1 rounded-full surface-soft hover:opacity-80 text-[11px] font-medium">+150 ml</button>
-                    <button type="button" onclick="addWater(250)" class="px-2.5 py-1 rounded-full surface-soft hover:opacity-80 text-[11px] font-medium">+250 ml</button>
-                    <button type="button" onclick="addWater(500)" class="px-2.5 py-1 rounded-full btn-accent text-[11px]">+500 ml</button>
+                    <button type="button" onclick="addWater(150)" class="px-2.5 py-1 rounded-full surface-soft hover:opacity-80 text-xs font-medium">+150 ml</button>
+                    <button type="button" onclick="addWater(250)" class="px-2.5 py-1 rounded-full surface-soft hover:opacity-80 text-xs font-medium">+250 ml</button>
+                    <button type="button" onclick="addWater(500)" class="px-2.5 py-1 rounded-full btn-accent text-xs">+500 ml</button>
                   </div>
                   <div class="flex items-center gap-1">
-                    <button type="button" onclick="undoWater()" class="px-2.5 py-1 rounded-full surface-soft text-muted hover:text-main text-[11px] flex items-center gap-1" title="Desfazer último registro">
+                    <button type="button" onclick="undoWater()" class="px-2.5 py-1 rounded-full surface-soft text-muted hover:text-main text-xs flex items-center gap-1" title="Desfazer último registro">
                       <i data-lucide="undo-2" class="w-3 h-3"></i> Desfazer
                     </button>
-                    <button type="button" onclick="openHealthDetailModal('water')" class="px-2.5 py-1 rounded-full surface-soft text-accent hover:opacity-85 text-[11px] font-semibold flex items-center gap-1" title="Ver histórico, editar e configurar lembretes">
+                    <button type="button" onclick="openHealthDetailModal('water')" class="px-2.5 py-1 rounded-full surface-soft text-accent hover:opacity-85 text-xs font-semibold flex items-center gap-1" title="Ver histórico, editar e configurar lembretes">
                       <i data-lucide="history" class="w-3 h-3"></i> Histórico
                     </button>
                   </div>
@@ -1696,107 +1696,105 @@
             </section>
 
             <!-- Card SONO -->
-            <section class="glass-card p-4 flex flex-col justify-between gap-3" data-health-card="h-sleep">
+            <section class="glass-card p-3.5 flex flex-col justify-between gap-2" data-health-card="h-sleep">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
-                  <span class="text-[11px] uppercase tracking-wider text-muted font-bold flex items-center gap-1.5">
+                  <span class="text-xs uppercase tracking-wider text-muted font-bold flex items-center gap-1.5">
                     <i data-lucide="moon" class="w-3.5 h-3.5 text-accent"></i> Sono e Descanso
                   </span>
-                  <span id="hCardSummary-h-sleep" class="hidden text-[11px] text-muted truncate"></span>
+                  <span id="hCardSummary-h-sleep" class="hidden text-xs text-muted truncate"></span>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" onclick="editHealthGoal('sleepGoal')" class="text-[11px] text-muted hover:text-accent flex items-center gap-1">
+                  <button type="button" onclick="editHealthGoal('sleepGoal')" class="text-xs text-muted hover:text-accent flex items-center gap-1">
                     Meta: <span id="sleepGoalLabel" class="font-semibold text-main">8h</span>/noite <i data-lucide="pencil" class="w-3 h-3"></i>
                   </button>
-                  <button type="button" onclick="togglePersistentHealthCard('h-sleep')" id="hMinBtn-h-sleep" class="p-1.5 rounded-lg surface-soft text-muted hover:text-main" title="Minimizar/Expandir">
+                  <button type="button" onclick="togglePersistentHealthCard('h-sleep')" id="hMinBtn-h-sleep" class="p-1 rounded-lg surface-soft text-muted hover:text-main" title="Minimizar/Expandir">
                     <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
                   </button>
                 </div>
               </div>
 
-              <div id="hCardBody-h-sleep" class="space-y-3">
-                <div class="flex items-center gap-4">
-                  <div class="relative w-20 h-20 shrink-0">
-                    <svg class="w-20 h-20" viewBox="0 0 100 100">
+              <div id="hCardBody-h-sleep" class="flex-1 flex flex-col justify-between gap-2">
+                <div class="flex items-center gap-3">
+                  <div class="relative w-16 h-16 shrink-0">
+                    <svg class="w-16 h-16" viewBox="0 0 100 100">
                       <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(128,128,128,0.2)" stroke-width="9"/>
                       <circle id="sleepRing" class="ring-circle" cx="50" cy="50" r="42" fill="none" stroke="var(--accent)" stroke-width="9"
                         stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="30"/>
                     </svg>
                     <div class="absolute inset-0 flex items-center justify-center">
-                      <span id="sleepHoursText" class="text-base font-bold text-main tabular-nums">7:45</span>
+                      <span id="sleepHoursText" class="text-sm font-extrabold text-main tabular-nums">7:45</span>
                     </div>
                   </div>
-                  <div class="flex-1 space-y-2">
+                  <div class="flex-1 space-y-1.5">
                     <div class="grid grid-cols-2 gap-2">
                       <div>
-                        <label class="text-[10px] text-muted block mb-1">Dormiu</label>
+                        <label class="text-[11px] text-muted block mb-0.5">Dormiu</label>
                         <input id="sleepStart" type="time" value="23:00" onchange="updateSleep()"
                           class="w-full surface-soft rounded-xl px-2 py-1 text-xs"/>
                       </div>
                       <div>
-                        <label class="text-[10px] text-muted block mb-1">Acordou</label>
+                        <label class="text-[11px] text-muted block mb-0.5">Acordou</label>
                         <input id="sleepEnd" type="time" value="06:45" onchange="updateSleep()"
                           class="w-full surface-soft rounded-xl px-2 py-1 text-xs"/>
                       </div>
                     </div>
-                    <input id="sleepNoteInput" type="text" placeholder="Observações do sono (ex.: acordei disposto, cafeína tarde...)" onchange="updateSleep()"
-                      class="w-full surface-soft rounded-xl px-2.5 py-1 text-[11px] text-main focus:outline-none"/>
+                    <input id="sleepNoteInput" type="text" placeholder="Observações do sono..." onchange="updateSleep()"
+                      class="w-full surface-soft rounded-xl px-2.5 py-1 text-xs text-main focus:outline-none"/>
                   </div>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--border-card);">
-                  <div class="flex items-center gap-2">
-                    <span class="text-[10px] text-muted">Qualidade:</span>
-                    <div id="sleepQualityBtns" class="flex gap-1"></div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t" style="border-color: var(--border-card);">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs text-muted">Qualidade:</span>
+                    <div id="sleepQualityBtns" class="flex gap-0.5"></div>
                   </div>
-                  <div class="flex items-center gap-2 text-[10.5px] text-muted">
+                  <div class="flex items-center gap-2 text-xs text-muted">
                     <span>7d: <strong id="sleepAvg7d" class="text-main">--</strong></span>
                     <span>• 30d: <strong id="sleepAvg30d" class="text-main">--</strong></span>
                     <button type="button" onclick="openHealthDetailModal('sleep')" class="px-2 py-0.5 rounded-full surface-soft text-accent font-semibold hover:opacity-85">Evolução</button>
                   </div>
                 </div>
-                <div class="p-2 rounded-xl surface-soft flex items-start gap-2">
-                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-accent shrink-0 mt-0.5"></i>
-                  <p id="sleepSmartTip" class="text-[10.5px] text-main leading-snug">Registre seu sono para ver orientações personalizadas.</p>
+                <div class="px-2.5 py-1.5 rounded-xl surface-soft flex items-center gap-2">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-accent shrink-0"></i>
+                  <p id="sleepSmartTip" class="text-xs text-main leading-snug truncate">Registre seu sono para ver orientações personalizadas.</p>
                 </div>
               </div>
             </section>
-          </div>
 
-          <!-- 3. Treinos da Semana & Autocuidado Personalizável -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
-            <section id="workoutPlannerCard" class="glass-card p-4 space-y-3" data-health-card="h-workouts">
+            <!-- Card TREINOS -->
+            <section id="workoutPlannerCard" class="glass-card p-3.5 flex flex-col justify-between gap-2" data-health-card="h-workouts">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
-                  <span class="text-[11px] uppercase tracking-wider text-muted font-bold flex items-center gap-1.5">
+                  <span class="text-xs uppercase tracking-wider text-muted font-bold flex items-center gap-1.5">
                     <i data-lucide="dumbbell" class="w-3.5 h-3.5 text-emerald-400"></i> Treinos da Semana
                   </span>
-                  <span id="hCardSummary-h-workouts" class="hidden text-[11px] text-muted truncate"></span>
+                  <span id="hCardSummary-h-workouts" class="hidden text-xs text-muted truncate"></span>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" onclick="editHealthGoal('workoutGoal')" class="text-[11px] text-muted hover:text-accent flex items-center gap-1">
+                  <button type="button" onclick="editHealthGoal('workoutGoal')" class="text-xs text-muted hover:text-accent flex items-center gap-1">
                     Meta: <span id="workoutGoalLabel" class="font-semibold text-main">4x</span>/sem <i data-lucide="pencil" class="w-3 h-3"></i>
                   </button>
-                  <button type="button" onclick="togglePersistentHealthCard('h-workouts')" id="hMinBtn-h-workouts" class="p-1.5 rounded-lg surface-soft text-muted hover:text-main" title="Minimizar/Expandir">
+                  <button type="button" onclick="togglePersistentHealthCard('h-workouts')" id="hMinBtn-h-workouts" class="p-1 rounded-lg surface-soft text-muted hover:text-main" title="Minimizar/Expandir">
                     <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
                   </button>
                 </div>
               </div>
-              <div id="hCardBody-h-workouts" class="space-y-3">
+              <div id="hCardBody-h-workouts" class="flex-1 flex flex-col justify-between gap-2.5">
                 <div class="flex items-baseline justify-between gap-2">
-                  <div class="text-xs text-muted"><strong id="workoutCount" class="text-2xl text-main tabular-nums">0</strong> de <span id="workoutGoalText">4</span> nesta semana</div>
-                  <button type="button" onclick="switchHealthSub('planner')" class="text-[11px] text-accent font-semibold hover:underline">Planejamento completo →</button>
+                  <div class="text-xs text-muted"><strong id="workoutCount" class="text-xl text-main tabular-nums">0</strong> de <span id="workoutGoalText">4</span> nesta semana</div>
+                  <button type="button" onclick="switchHealthSub('planner')" class="text-xs text-accent font-semibold hover:underline">Planejamento completo →</button>
                 </div>
                 <div id="workoutDaysGrid" class="grid grid-cols-7 gap-1.5 text-center"></div>
-                <div class="flex flex-wrap gap-2">
-                  <button type="button" onclick="quickLogWorkout()" class="flex-1 py-2 px-3 rounded-full surface-soft hover:bg-accent-soft text-main text-xs font-semibold transition">
+                <div class="flex flex-wrap gap-2 pt-1.5 border-t" style="border-color: var(--border-card);">
+                  <button type="button" onclick="quickLogWorkout()" class="flex-1 py-1.5 px-3 rounded-full surface-soft hover:bg-accent-soft text-main text-xs font-semibold transition">
                     Concluir próximo
                   </button>
-                  <button type="button" onclick="openHealthDetailModal('workoutExtra')" class="px-3.5 py-2 rounded-full surface-soft text-accent text-xs font-semibold hover:opacity-85">
+                  <button type="button" onclick="openHealthDetailModal('workoutExtra')" class="px-3 py-1.5 rounded-full surface-soft text-accent text-xs font-semibold hover:opacity-85">
                     + Treino extra
                   </button>
                   <a href="https://www.hevyapp.com/" target="_blank" rel="noopener noreferrer"
-                    class="px-3.5 py-2 rounded-full btn-accent text-xs font-semibold flex items-center justify-center gap-1.5 shrink-0"
+                    class="px-3 py-1.5 rounded-full btn-accent text-xs font-semibold flex items-center justify-center gap-1.5 shrink-0"
                     title="Abrir o app Hevy">
                     <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Hevy
                   </a>
@@ -1804,45 +1802,46 @@
               </div>
             </section>
 
-            <section class="glass-card p-4 space-y-2.5" data-health-card="h-selfcare">
+            <!-- Card HÁBITOS DE AUTOCUIDADO (quadradinhos lado a lado compactos com texto maior) -->
+            <section class="glass-card p-3.5 flex flex-col justify-between gap-2" data-health-card="h-selfcare">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
-                  <h3 class="text-[11px] uppercase tracking-wider text-muted font-bold flex items-center gap-1.5">
+                  <h3 class="text-xs uppercase tracking-wider text-muted font-bold flex items-center gap-1.5">
                     <i data-lucide="heart" class="w-3.5 h-3.5 text-emerald-400"></i> Hábitos de Autocuidado
                   </h3>
-                  <span id="selfcarePctBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-accent-soft text-accent tabular-nums">0%</span>
-                  <span id="hCardSummary-h-selfcare" class="hidden text-[11px] text-muted truncate"></span>
+                  <span id="selfcarePctBadge" class="px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-accent-soft text-accent tabular-nums">0%</span>
+                  <span id="hCardSummary-h-selfcare" class="hidden text-xs text-muted truncate"></span>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" onclick="openHealthDetailModal('selfcare')" class="text-[11px] text-accent font-semibold hover:underline">Histórico</button>
-                  <button type="button" onclick="togglePersistentHealthCard('h-selfcare')" id="hMinBtn-h-selfcare" class="p-1.5 rounded-lg surface-soft text-muted hover:text-main" title="Minimizar/Expandir">
+                  <button type="button" onclick="openHealthDetailModal('selfcare')" class="text-xs text-accent font-semibold hover:underline">Histórico</button>
+                  <button type="button" onclick="togglePersistentHealthCard('h-selfcare')" id="hMinBtn-h-selfcare" class="p-1 rounded-lg surface-soft text-muted hover:text-main" title="Minimizar/Expandir">
                     <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
                   </button>
                 </div>
               </div>
-              <div id="hCardBody-h-selfcare" class="space-y-2.5">
-                <form onsubmit="addSelfcare(event)" class="flex gap-1.5">
-                  <input id="newSelfcareInput" type="text" placeholder="Ex.: Skincare, alongamento, pausa..."
-                    class="flex-1 surface-soft rounded-xl px-2.5 py-1.5 text-xs focus:outline-none"/>
-                  <select id="newSelfcareFreq" class="surface-soft rounded-xl px-2 py-1.5 text-[11px] text-main focus:outline-none">
+              <div id="hCardBody-h-selfcare" class="flex-1 flex flex-col justify-between gap-2">
+                <div id="selfcareList" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-40 overflow-y-auto pr-0.5"></div>
+                <form onsubmit="addSelfcare(event)" class="flex gap-1.5 pt-1.5 border-t" style="border-color: var(--border-card);">
+                  <input id="newSelfcareInput" type="text" placeholder="Novo hábito (ex.: Skincare, pausa...)"
+                    class="flex-1 surface-soft rounded-xl px-2.5 py-1 text-xs focus:outline-none"/>
+                  <select id="newSelfcareFreq" class="surface-soft rounded-xl px-2 py-1 text-xs text-main focus:outline-none">
                     <option value="daily">Diário</option>
                     <option value="weekly">Semanal</option>
                   </select>
-                  <button type="submit" class="px-3 py-1.5 rounded-xl btn-accent text-xs font-bold">+</button>
+                  <button type="submit" class="px-3 py-1 rounded-xl btn-accent text-xs font-bold">+</button>
                 </form>
-                <div id="selfcareList" class="space-y-1.5 max-h-48 overflow-y-auto pr-0.5"></div>
               </div>
             </section>
           </div>
 
-          <!-- 4. Dicas & Assistente Inteligente -->
-          <section class="glass-card p-4 space-y-2.5" data-health-card="h-tips">
+          <!-- 3. Dicas & Assistente Inteligente -->
+          <section class="glass-card p-3 space-y-2" data-health-card="h-tips">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
-                <h3 class="text-[11px] uppercase tracking-wider text-muted font-bold flex items-center gap-1.5">
+                <h3 class="text-xs uppercase tracking-wider text-muted font-bold flex items-center gap-1.5">
                   <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-accent"></i> Dicas & Assistente Inteligente
                 </h3>
-                <span id="hCardSummary-h-tips" class="hidden text-[11px] text-muted truncate"></span>
+                <span id="hCardSummary-h-tips" class="hidden text-xs text-muted truncate"></span>
               </div>
               <button type="button" onclick="togglePersistentHealthCard('h-tips')" id="hMinBtn-h-tips" class="p-1.5 rounded-lg surface-soft text-muted hover:text-main" title="Minimizar/Expandir">
                 <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
@@ -13099,21 +13098,33 @@
         ? h.selfcare.map(s => {
             const streak = calcSelfcareStreak(s);
             return `
-              <div class="flex items-center justify-between gap-2 p-2 rounded-xl surface-soft">
-                <label class="flex items-center gap-2 min-w-0 cursor-pointer flex-1">
-                  <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleSelfcare('${s.id}')" class="w-4 h-4 shrink-0" style="accent-color: var(--accent);"/>
-                  <span class="text-xs truncate ${s.done ? 'line-through text-muted' : 'text-main'}">${s.title}</span>
-                  <span class="px-1.5 py-0.5 rounded text-[9px] font-semibold surface-soft text-muted shrink-0">${s.freq === 'weekly' ? 'Sem' : 'Dia'}</span>
-                </label>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  ${streak > 0 ? `<span class="text-[10px] font-bold text-amber-300 tabular-nums" title="Sequência atual">${streak}d</span>` : ''}
-                  <button type="button" onclick="editSelfcare('${s.id}')" class="text-muted hover:text-accent" title="Editar"><i data-lucide="pencil" class="w-3 h-3"></i></button>
-                  <button type="button" onclick="deleteSelfcare('${s.id}')" class="text-muted hover:text-rose-400" title="Excluir"><i data-lucide="trash-2" class="w-3 h-3"></i></button>
+              <div onclick="toggleSelfcare('${s.id}')" role="button" tabindex="0"
+                class="group relative min-h-[74px] p-2.5 rounded-xl flex flex-col justify-between gap-1.5 cursor-pointer select-none transition-all border ${
+                  s.done ? 'btn-accent border-transparent shadow-sm' : 'surface-soft border-transparent hover:border-accent/60'
+                }">
+                <div class="flex items-start justify-between gap-1">
+                  <span class="text-xs sm:text-[13px] font-bold leading-snug line-clamp-2 ${s.done ? 'line-through opacity-90' : 'text-main'}"
+                    style="${s.done ? 'color: var(--accent-text);' : ''}">${s.title}</span>
+                  <span class="w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${s.done ? 'bg-black/20' : 'border border-current opacity-30'}"
+                    style="${s.done ? 'color: var(--accent-text);' : 'color: var(--text-muted);'}">
+                    <i data-lucide="check" class="w-2.5 h-2.5"></i>
+                  </span>
+                </div>
+                <div class="flex items-center justify-between gap-1 pt-0.5">
+                  <div class="flex items-center gap-1">
+                    <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${s.done ? 'bg-black/15' : 'bg-black/10 text-muted'}"
+                      style="${s.done ? 'color: var(--accent-text);' : ''}">${s.freq === 'weekly' ? 'Sem' : 'Dia'}</span>
+                    ${streak > 0 ? `<span class="text-[10.5px] font-bold tabular-nums ${s.done ? '' : 'text-amber-300'}" style="${s.done ? 'color: var(--accent-text);' : ''}">${streak}d</span>` : ''}
+                  </div>
+                  <div class="flex items-center gap-1 opacity-75 group-hover:opacity-100" onclick="event.stopPropagation()">
+                    <button type="button" onclick="editSelfcare('${s.id}')" class="p-0.5 hover:opacity-100" style="${s.done ? 'color: var(--accent-text);' : 'color: var(--text-muted);'}" title="Editar"><i data-lucide="pencil" class="w-3 h-3"></i></button>
+                    <button type="button" onclick="deleteSelfcare('${s.id}')" class="p-0.5 hover:text-rose-400" style="${s.done ? 'color: var(--accent-text);' : 'color: var(--text-muted);'}" title="Excluir"><i data-lucide="trash-2" class="w-3 h-3"></i></button>
+                  </div>
                 </div>
               </div>
             `;
           }).join('')
-        : '<p class="text-xs text-muted text-center py-3">Adicione hábitos como skincare, alongamento ou pausas.</p>';
+        : '<p class="col-span-full text-xs text-muted text-center py-4">Adicione hábitos como skincare, alongamento ou pausas.</p>';
     }
 
     // Painel Resumo Compacto (Visão Geral)
@@ -13127,37 +13138,37 @@
     const kpiEl = document.getElementById('healthOverviewKpis');
     if (kpiEl) {
       kpiEl.innerHTML = `
-        <button type="button" onclick="openHealthDetailModal('water')" class="text-left p-3 rounded-xl surface-soft hover:opacity-90 transition space-y-0.5">
-          <span class="text-[10px] uppercase tracking-wider text-muted font-semibold block">Hidratação</span>
-          <strong class="text-base font-bold text-accent tabular-nums">${waterPct}%</strong>
-          <span class="text-[10px] text-muted block truncate">${(waterMl / 1000).toFixed(2)} / ${(waterGoal / 1000).toFixed(1)} L</span>
+        <button type="button" onclick="openHealthDetailModal('water')" class="text-left p-2.5 rounded-xl surface-soft hover:opacity-90 transition space-y-0.5">
+          <span class="text-[10.5px] uppercase tracking-wider text-muted font-semibold block">Hidratação</span>
+          <strong class="text-base font-extrabold text-accent tabular-nums">${waterPct}%</strong>
+          <span class="text-[11px] text-muted block truncate">${(waterMl / 1000).toFixed(2)} / ${(waterGoal / 1000).toFixed(1)} L</span>
         </button>
-        <button type="button" onclick="openHealthDetailModal('sleep')" class="text-left p-3 rounded-xl surface-soft hover:opacity-90 transition space-y-0.5">
-          <span class="text-[10px] uppercase tracking-wider text-muted font-semibold block">Sono</span>
-          <strong class="text-base font-bold text-main tabular-nums">${fmtSleepHM(calcSleepMinutes())}</strong>
-          <span class="text-[10px] text-muted block truncate">Qualidade: ${h.sleepQuality || 0}/5 ★</span>
+        <button type="button" onclick="openHealthDetailModal('sleep')" class="text-left p-2.5 rounded-xl surface-soft hover:opacity-90 transition space-y-0.5">
+          <span class="text-[10.5px] uppercase tracking-wider text-muted font-semibold block">Sono</span>
+          <strong class="text-base font-extrabold text-main tabular-nums">${fmtSleepHM(calcSleepMinutes())}</strong>
+          <span class="text-[11px] text-muted block truncate">Qualidade: ${h.sleepQuality || 0}/5 ★</span>
         </button>
-        <button type="button" onclick="switchHealthSub('planner')" class="text-left p-3 rounded-xl surface-soft hover:opacity-90 transition space-y-0.5">
-          <span class="text-[10px] uppercase tracking-wider text-muted font-semibold block">Treinos</span>
-          <strong class="text-base font-bold text-emerald-400 tabular-nums">${wDone}/${workoutGoal}</strong>
-          <span class="text-[10px] text-muted block truncate">na semana</span>
+        <button type="button" onclick="switchHealthSub('planner')" class="text-left p-2.5 rounded-xl surface-soft hover:opacity-90 transition space-y-0.5">
+          <span class="text-[10.5px] uppercase tracking-wider text-muted font-semibold block">Treinos</span>
+          <strong class="text-base font-extrabold text-emerald-400 tabular-nums">${wDone}/${workoutGoal}</strong>
+          <span class="text-[11px] text-muted block truncate">na semana</span>
         </button>
-        <button type="button" onclick="openHealthDetailModal('selfcare')" class="text-left p-3 rounded-xl surface-soft hover:opacity-90 transition space-y-0.5">
-          <span class="text-[10px] uppercase tracking-wider text-muted font-semibold block">Autocuidado</span>
-          <strong class="text-base font-bold text-main tabular-nums">${scDone}/${h.selfcare.length}</strong>
-          <span class="text-[10px] text-muted block truncate">${scPct}% concluído</span>
+        <button type="button" onclick="openHealthDetailModal('selfcare')" class="text-left p-2.5 rounded-xl surface-soft hover:opacity-90 transition space-y-0.5">
+          <span class="text-[10.5px] uppercase tracking-wider text-muted font-semibold block">Autocuidado</span>
+          <strong class="text-base font-extrabold text-main tabular-nums">${scDone}/${h.selfcare.length}</strong>
+          <span class="text-[11px] text-muted block truncate">${scPct}% concluído</span>
         </button>
-        <button type="button" onclick="switchHealthSub('body')" class="text-left p-3 rounded-xl surface-soft hover:opacity-90 transition space-y-0.5">
-          <span class="text-[10px] uppercase tracking-wider text-muted font-semibold block">Peso</span>
-          <strong class="text-base font-bold text-main tabular-nums">${weightKg ? `${weightKg} kg` : '--'}</strong>
-          <span class="text-[10px] text-muted block truncate">${weightDelta !== null ? `Δ ${weightDelta > 0 ? '+' : ''}${weightDelta.toFixed(1)} kg` : `Meta: ${weightGoal} kg`}</span>
+        <button type="button" onclick="switchHealthSub('body')" class="text-left p-2.5 rounded-xl surface-soft hover:opacity-90 transition space-y-0.5">
+          <span class="text-[10.5px] uppercase tracking-wider text-muted font-semibold block">Peso</span>
+          <strong class="text-base font-extrabold text-main tabular-nums">${weightKg ? `${weightKg} kg` : '--'}</strong>
+          <span class="text-[11px] text-muted block truncate">${weightDelta !== null ? `Δ ${weightDelta > 0 ? '+' : ''}${weightDelta.toFixed(1)} kg` : `Meta: ${weightGoal} kg`}</span>
         </button>
-        <div class="p-3 rounded-xl surface-soft space-y-1">
-          <span class="text-[10px] uppercase tracking-wider text-muted font-semibold block">Humor</span>
+        <div class="p-2.5 rounded-xl surface-soft space-y-0.5">
+          <span class="text-[10.5px] uppercase tracking-wider text-muted font-semibold block">Humor</span>
           <select onchange="setQuickMoodHealth(this.value)" class="w-full bg-transparent text-xs font-bold text-main focus:outline-none cursor-pointer">
             ${['', 'Ótimo', 'Bem', 'Equilibrada', 'Cansada', 'Estressada'].map(m => `<option value="${m}" class="bg-[#161a1e] text-white" ${h.mood === m ? 'selected' : ''}>${m || 'Selecionar...'}</option>`).join('')}
           </select>
-          <span class="text-[10px] text-muted block truncate">${moodVal}</span>
+          <span class="text-[11px] text-muted block truncate">${moodVal}</span>
         </div>
       `;
     }
