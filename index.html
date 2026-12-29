@@ -1606,6 +1606,10 @@
             <button type="button" onclick="openHealthDetailModal('reminders')" class="px-3 py-1.5 rounded-full surface-soft text-[11px] font-semibold text-muted hover:text-accent flex items-center gap-1.5" title="Configurar lembretes de saúde">
               <i data-lucide="bell-ring" class="w-3.5 h-3.5 text-accent"></i> <span class="hidden sm:inline">Lembretes</span>
             </button>
+            <button type="button" onclick="openHealthDetailModal('appleHealth')" id="appleHealthConnectBtn" class="px-3 py-1.5 rounded-full surface-soft text-[11px] font-semibold text-muted hover:text-rose-300 flex items-center gap-1.5" title="Conectar e puxar registros do Apple Saúde">
+              <i data-lucide="heart-pulse" class="w-3.5 h-3.5 text-rose-400"></i> <span class="hidden sm:inline">Apple Saúde</span>
+              <span id="appleHealthStatusDot" class="hidden w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            </button>
           </div>
         </div>
 
@@ -11630,6 +11634,18 @@
         lastFired: {}
       };
     }
+    if (!h.appleHealth || typeof h.appleHealth !== 'object') {
+      h.appleHealth = {
+        connected: false,
+        lastSync: '',
+        importedKeys: [],
+        stats: { water: 0, sleep: 0, workouts: 0, body: 0, cycle: 0 },
+        syncScope: { water: true, sleep: true, workouts: true, body: true, cycle: true }
+      };
+    }
+    if (!Array.isArray(h.appleHealth.importedKeys)) h.appleHealth.importedKeys = [];
+    if (!h.appleHealth.syncScope) h.appleHealth.syncScope = { water: true, sleep: true, workouts: true, body: true, cycle: true };
+    if (!h.appleHealth.stats) h.appleHealth.stats = { water: 0, sleep: 0, workouts: 0, body: 0, cycle: 0 };
     if (!state.prefs || typeof state.prefs !== 'object') state.prefs = {};
     if (!state.prefs.healthCollapsedCards || typeof state.prefs.healthCollapsedCards !== 'object') {
       state.prefs.healthCollapsedCards = {};
@@ -13157,6 +13173,9 @@
     }
     setTxt('hCardSummary-h-tips', `${tips.length} insight(s) atualizado(s)`);
 
+    const ahDot = document.getElementById('appleHealthStatusDot');
+    if (ahDot) ahDot.classList.toggle('hidden', !h.appleHealth?.connected);
+
     applyHealthCollapsedCards();
     if (window.lucide) lucide.createIcons();
   }
@@ -13447,9 +13466,525 @@
           </div>
         </form>
       `;
+    } else if (currentHealthDetailType === 'appleHealth') {
+      const ah = h.appleHealth;
+      const sc = ah.syncScope || { water: true, sleep: true, workouts: true, body: true, cycle: true };
+      const syncBaseUrl = `${window.location.origin}${window.location.pathname}#apple-health=`;
+      titleEl.textContent = 'Conectar Apple Saúde';
+      subEl.textContent = 'Importe registros do iPhone/Apple Watch localmente (100% privado e sem duplicar).';
+      bodyEl.innerHTML = `
+        <div class="p-3.5 rounded-2xl surface-soft flex flex-wrap items-center justify-between gap-2.5 border" style="border-color: ${ah.connected ? 'rgba(52,211,153,0.35)' : 'var(--border-card)'};">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center shrink-0">
+              <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <strong class="text-xs text-main">Apple Saúde (iOS)</strong>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${ah.connected ? 'bg-emerald-500/20 text-emerald-300' : 'surface-soft text-muted'}">${ah.connected ? 'Conectado' : 'Aguardando sincronização'}</span>
+              </div>
+              <p class="text-[10.5px] text-muted">${ah.lastSync ? `Última sincronização: ${ah.lastSync}` : 'Nenhum arquivo ou atalho sincronizado ainda.'}</p>
+            </div>
+          </div>
+          ${ah.connected ? `<button type="button" onclick="disconnectAppleHealth()" class="px-2.5 py-1 rounded-full surface-soft text-[10.5px] text-rose-300 hover:opacity-85">Desconectar</button>` : ''}
+        </div>
+
+        <div class="p-3 rounded-xl surface-soft space-y-2">
+          <span class="text-[10.5px] font-bold text-main block">Categorias para puxar do Apple Saúde</span>
+          <div class="flex flex-wrap gap-2 text-[11px]">
+            ${[
+              ['water', 'Hidratação'],
+              ['sleep', 'Sono'],
+              ['workouts', 'Treinos'],
+              ['body', 'Peso & Medidas'],
+              ['cycle', 'Ciclo Menstrual']
+            ].map(([k, lbl]) => `
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full surface-soft cursor-pointer">
+                <input type="checkbox" ${sc[k] ? 'checked' : ''} onchange="toggleAppleHealthScope('${k}', this.checked)" style="accent-color: var(--accent);"/>
+                <span class="text-main">${lbl}</span>
+              </label>
+            `).join('')}
+          </div>
+          ${ah.connected ? `
+            <div class="flex flex-wrap gap-2 pt-1 text-[10px] text-muted">
+              <span>Importados: <strong class="text-main">${ah.stats.water || 0}</strong> água</span>
+              <span>• <strong class="text-main">${ah.stats.sleep || 0}</strong> sono</span>
+              <span>• <strong class="text-main">${ah.stats.workouts || 0}</strong> treinos</span>
+              <span>• <strong class="text-main">${ah.stats.body || 0}</strong> medidas</span>
+              <span>• <strong class="text-main">${ah.stats.cycle || 0}</strong> ciclos</span>
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- Opção 1: Arquivo exportado do Apple Saúde -->
+        <div class="p-3.5 rounded-xl surface-soft space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <strong class="text-xs text-main">1. Importar arquivo do Apple Saúde (.xml, .zip ou .json)</strong>
+          </div>
+          <p class="text-[10.5px] text-muted leading-relaxed">
+            No iPhone, abra <strong>Saúde → sua foto → Exportar todos os dados de saúde</strong> (gera <code>exportar.zip</code> / <code>export.xml</code>), ou use um arquivo <code>.json</code> do app <em>Health Auto Export</em>. Tudo é lido localmente no seu aparelho.
+          </p>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="appleHealthFileInput" type="file" accept=".xml,.zip,.json,.csv" onchange="handleAppleHealthFileUpload(event)"
+              class="flex-1 text-[11px] text-muted file:mr-2 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-[11px] file:font-semibold file:bg-accent-soft file:text-accent cursor-pointer"/>
+          </div>
+          <p id="appleHealthImportStatus" class="text-[11px] text-accent hidden"></p>
+        </div>
+
+        <!-- Opção 2: Atalho automático do iOS (Apple Shortcuts) -->
+        <div class="p-3.5 rounded-xl surface-soft space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <strong class="text-xs text-main">2. Sincronização automática via Atalho do iPhone</strong>
+            <button type="button" onclick="copyAppleHealthShortcutUrl()" class="px-2.5 py-1 rounded-full surface-soft text-[10.5px] font-semibold text-accent hover:opacity-85">Copiar link de sync</button>
+          </div>
+          <p class="text-[10.5px] text-muted leading-relaxed">
+            No app <strong>Atalhos (Shortcuts)</strong> do iPhone, leia seus dados do Apple Saúde e abra a URL <code>${syncBaseUrl}{JSON}</code> (ou cole o JSON abaixo para puxar agora):
+          </p>
+          <textarea id="appleHealthJsonInput" rows="3" placeholder='Ex.: {"date":"2026-12-29","waterMl":1800,"sleepMinutes":465,"weightKg":61.4,"workouts":[{"title":"Corrida","duration":35}]}'
+            class="w-full surface-soft rounded-xl px-3 py-2 text-[11px] font-mono text-main resize-none focus:outline-none"></textarea>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="importAppleHealthPastedJson()" class="px-3.5 py-1.5 rounded-full btn-accent text-xs font-bold">Puxar registros agora</button>
+          </div>
+        </div>
+      `;
     }
     if (window.lucide) lucide.createIcons();
   }
+
+  // ---- MOTOR DE CONEXÃO E IMPORTAÇÃO APPLE SAÚDE ----
+  function toggleAppleHealthScope(key, checked) {
+    const h = ensureHealthState();
+    h.appleHealth.syncScope[key] = !!checked;
+    saveState();
+  }
+
+  function disconnectAppleHealth() {
+    const h = ensureHealthState();
+    h.appleHealth.connected = false;
+    h.appleHealth.lastSync = '';
+    saveState();
+    renderHealth();
+    renderHealthDetailModal();
+    showToast('Conexão com Apple Saúde desconectada (seus registros salvos foram mantidos).');
+  }
+
+  function copyAppleHealthShortcutUrl() {
+    const url = `${window.location.origin}${window.location.pathname}#apple-health=`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => showToast('Link de sincronização copiado!'));
+    } else {
+      showToast(`Use o link: ${url}`);
+    }
+  }
+
+  function translateAppleWorkoutType(raw) {
+    const k = String(raw || '').replace('HKWorkoutActivityType', '');
+    const map = {
+      TraditionalStrengthTraining: 'Musculação',
+      FunctionalStrengthTraining: 'Funcional',
+      Running: 'Corrida',
+      Walking: 'Caminhada',
+      Cycling: 'Ciclismo',
+      Pilates: 'Pilates',
+      Yoga: 'Yoga',
+      Swimming: 'Natação',
+      HighIntensityIntervalTraining: 'HIIT',
+      Dance: 'Dança',
+      CoreTraining: 'Core',
+      Elliptical: 'Elíptico'
+    };
+    return map[k] || k || 'Treino Apple Saúde';
+  }
+
+  function applyAppleHealthRecords(payload) {
+    const h = ensureHealthState();
+    const ah = h.appleHealth;
+    const sc = ah.syncScope || { water: true, sleep: true, workouts: true, body: true, cycle: true };
+    const seen = new Set(ah.importedKeys || []);
+    const counts = { water: 0, sleep: 0, workouts: 0, body: 0, cycle: 0, skipped: 0 };
+    const todayIso = toIsoDateLocal(new Date());
+    state.dailyLogs = state.dailyLogs || {};
+
+    // 1. Hidratação (por data)
+    if (sc.water && Array.isArray(payload.waterByDate)) {
+      payload.waterByDate.forEach(item => {
+        const date = item.date;
+        const ml = Math.round(Number(item.ml) || 0);
+        if (!date || ml <= 0) return;
+        const key = `ah_water_${date}_${ml}`;
+        if (seen.has(key)) { counts.skipped++; return; }
+        seen.add(key);
+        state.dailyLogs[date] = Object.assign({}, state.dailyLogs[date] || { date }, {
+          waterMl: Math.max(Number(state.dailyLogs[date]?.waterMl) || 0, ml)
+        });
+        if (date === todayIso) {
+          h.waterMl = Math.max(Number(h.waterMl) || 0, ml);
+          h.waterLogs.unshift({ id: uid(), date, time: 'Apple', ml });
+        }
+        counts.water++;
+      });
+    }
+
+    // 2. Sono (por noite)
+    if (sc.sleep && Array.isArray(payload.sleepByDate)) {
+      payload.sleepByDate.forEach(item => {
+        const date = item.date;
+        const minutes = Math.round(Number(item.minutes) || 0);
+        if (!date || minutes < 30) return;
+        const key = `ah_sleep_${date}_${minutes}`;
+        if (seen.has(key)) { counts.skipped++; return; }
+        seen.add(key);
+        const idx = h.sleepHistory.findIndex(x => x.date === date);
+        const entry = {
+          date,
+          start: item.start || h.sleepStart || '23:00',
+          end: item.end || h.sleepEnd || '07:00',
+          minutes,
+          quality: Number(item.quality) || (minutes >= 450 ? 4 : 3),
+          note: 'Sincronizado via Apple Saúde'
+        };
+        if (idx >= 0) h.sleepHistory[idx] = entry;
+        else h.sleepHistory.push(entry);
+        if (date === todayIso) {
+          if (item.start) h.sleepStart = item.start;
+          if (item.end) h.sleepEnd = item.end;
+          h.sleepLoggedToday = true;
+        }
+        counts.sleep++;
+      });
+    }
+
+    // 3. Treinos (deduplicados)
+    if (sc.workouts && Array.isArray(payload.workouts)) {
+      payload.workouts.forEach(w => {
+        const date = w.date || todayIso;
+        const title = String(w.title || 'Treino Apple Saúde').trim();
+        const duration = Math.max(1, Math.round(Number(w.duration) || 30));
+        const dedupKey = `ah_wk_${date}_${title.toLowerCase()}_${duration}`;
+        if (seen.has(dedupKey)) { counts.skipped++; return; }
+        const ok = logWorkoutHistoryEntry({
+          date,
+          title,
+          modality: w.modality || title,
+          duration,
+          source: 'Apple Saúde',
+          notes: w.notes || 'Importado do Apple Saúde',
+          dedupKey
+        });
+        seen.add(dedupKey);
+        if (ok) counts.workouts++;
+        else counts.skipped++;
+      });
+    }
+
+    // 4. Medidas corporais (sem sobrescrever registros antigos)
+    if (sc.body && Array.isArray(payload.bodyByDate)) {
+      payload.bodyByDate.sort((a, b) => a.date.localeCompare(b.date)).forEach(b => {
+        const date = b.date || todayIso;
+        const wKg = Number(b.weightKg) || 0;
+        const fat = Number(b.bodyFat) || 0;
+        const waist = Number(b.waistCm) || 0;
+        const hCm = Number(b.heightCm) || 0;
+        if (!wKg && !fat && !waist && !hCm) return;
+        const key = `ah_body_${date}_${wKg}_${fat}_${waist}`;
+        if (seen.has(key)) { counts.skipped++; return; }
+        seen.add(key);
+        if (wKg > 0) h.weightKg = Number(wKg.toFixed(1));
+        if (hCm > 0) h.heightCm = Math.round(hCm);
+        if (fat > 0) h.bodyFat = Number(fat.toFixed(1));
+        if (waist > 0) h.waistCm = Number(waist.toFixed(1));
+        const label = date.slice(5).split('-').reverse().join('/');
+        h.bodyAssessments.push({
+          id: uid(),
+          date,
+          label,
+          weightKg: wKg || h.weightKg || 0,
+          heightCm: hCm || h.heightCm || 0,
+          bodyFat: fat || h.bodyFat || 0,
+          waistCm: waist || h.waistCm || 0,
+          hipCm: h.hipCm || 0,
+          bmi: calcBmiInfo(wKg || h.weightKg, hCm || h.heightCm).value,
+          customMeasures: {}
+        });
+        h.progressHistory.push({
+          label,
+          workouts: countWeeklyWorkoutsDone(h),
+          weight: wKg || h.weightKg || 0,
+          fat: fat || h.bodyFat || 0
+        });
+        counts.body++;
+      });
+    }
+
+    // 5. Ciclo Menstrual (agrupado em períodos)
+    if (sc.cycle && Array.isArray(payload.cyclePeriods)) {
+      payload.cyclePeriods.forEach(p => {
+        if (!p.start) return;
+        const key = `ah_cycle_${p.start}`;
+        if (seen.has(key) || h.cycle.periods.some(x => x.start === p.start)) { counts.skipped++; return; }
+        seen.add(key);
+        h.cycle.periods.push({ id: uid(), start: p.start, end: p.end || '' });
+        counts.cycle++;
+      });
+    }
+
+    const totalNew = counts.water + counts.sleep + counts.workouts + counts.body + counts.cycle;
+    ah.connected = true;
+    ah.lastSync = new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    ah.importedKeys = Array.from(seen).slice(-2000);
+    ah.stats = {
+      water: (ah.stats.water || 0) + counts.water,
+      sleep: (ah.stats.sleep || 0) + counts.sleep,
+      workouts: (ah.stats.workouts || 0) + counts.workouts,
+      body: (ah.stats.body || 0) + counts.body,
+      cycle: (ah.stats.cycle || 0) + counts.cycle
+    };
+
+    saveState();
+    renderHealth();
+    renderHealthPlanner();
+    renderHealthBody();
+    renderHealthCycle();
+    renderHomeExtras();
+    if (currentHealthDetailType === 'appleHealth') renderHealthDetailModal();
+    return { counts, totalNew };
+  }
+
+  function parseAppleHealthXmlText(xmlText) {
+    const waterMap = {};
+    const sleepMap = {};
+    const bodyMap = {};
+    const workouts = [];
+    const menstrualDates = new Set();
+
+    const getAttr = (tag, name) => {
+      const m = tag.match(new RegExp(`${name}="([^"]*)"`));
+      return m ? m[1] : '';
+    };
+    const toIso = (s) => (s || '').slice(0, 10);
+
+    // 1. Records (<Record .../>)
+    const recRegex = /<Record\s+[^>]+>/g;
+    let m;
+    while ((m = recRegex.exec(xmlText)) !== null) {
+      const tag = m[0];
+      const type = getAttr(tag, 'type');
+      const start = getAttr(tag, 'startDate');
+      const end = getAttr(tag, 'endDate');
+      const val = Number(getAttr(tag, 'value'));
+      const unit = getAttr(tag, 'unit').toLowerCase();
+      const date = toIso(end || start);
+      if (!date) continue;
+
+      if (type === 'HKQuantityTypeIdentifierDietaryWater' && Number.isFinite(val)) {
+        let ml = val;
+        if (unit === 'l') ml = val * 1000;
+        else if (unit.includes('oz')) ml = val * 29.5735;
+        waterMap[date] = (waterMap[date] || 0) + ml;
+      } else if (type === 'HKCategoryTypeIdentifierSleepAnalysis') {
+        const rawVal = getAttr(tag, 'value');
+        if (rawVal.includes('Awake') || rawVal.includes('InBed')) continue;
+        const t1 = new Date(start.replace(' ', 'T'));
+        const t2 = new Date(end.replace(' ', 'T'));
+        const mins = Math.round((t2 - t1) / 60000);
+        if (mins > 0 && mins < 960) {
+          sleepMap[date] = (sleepMap[date] || 0) + mins;
+        }
+      } else if (type === 'HKQuantityTypeIdentifierBodyMass' && Number.isFinite(val)) {
+        const kg = unit === 'lb' ? val * 0.453592 : val;
+        bodyMap[date] = Object.assign(bodyMap[date] || { date }, { weightKg: kg });
+      } else if (type === 'HKQuantityTypeIdentifierHeight' && Number.isFinite(val)) {
+        const cm = unit === 'm' ? val * 100 : (unit === 'in' ? val * 2.54 : val);
+        bodyMap[date] = Object.assign(bodyMap[date] || { date }, { heightCm: cm });
+      } else if (type === 'HKQuantityTypeIdentifierBodyFatPercentage' && Number.isFinite(val)) {
+        const pct = val <= 1 ? val * 100 : val;
+        bodyMap[date] = Object.assign(bodyMap[date] || { date }, { bodyFat: pct });
+      } else if (type === 'HKQuantityTypeIdentifierWaistCircumference' && Number.isFinite(val)) {
+        const cm = unit === 'in' ? val * 2.54 : val;
+        bodyMap[date] = Object.assign(bodyMap[date] || { date }, { waistCm: cm });
+      } else if (type === 'HKCategoryTypeIdentifierMenstrualFlow') {
+        menstrualDates.add(date);
+      }
+    }
+
+    // 2. Workouts (<Workout ...>)
+    const wkRegex = /<Workout\s+[^>]+>/g;
+    while ((m = wkRegex.exec(xmlText)) !== null) {
+      const tag = m[0];
+      const act = getAttr(tag, 'workoutActivityType');
+      const dur = Number(getAttr(tag, 'duration')) || 30;
+      const start = getAttr(tag, 'startDate');
+      const date = toIso(start);
+      if (!date) continue;
+      const label = translateAppleWorkoutType(act);
+      workouts.push({ date, title: label, modality: label, duration: Math.round(dur) });
+    }
+
+    // Agrupa datas menstruais consecutivas em períodos
+    const sortedM = Array.from(menstrualDates).sort();
+    const cyclePeriods = [];
+    sortedM.forEach(d => {
+      const last = cyclePeriods[cyclePeriods.length - 1];
+      if (!last) { cyclePeriods.push({ start: d, end: d }); return; }
+      const diff = Math.round((new Date(d + 'T12:00:00') - new Date((last.end || last.start) + 'T12:00:00')) / 86400000);
+      if (diff <= 2) last.end = d;
+      else cyclePeriods.push({ start: d, end: d });
+    });
+
+    return {
+      waterByDate: Object.entries(waterMap).map(([date, ml]) => ({ date, ml })),
+      sleepByDate: Object.entries(sleepMap).map(([date, minutes]) => ({ date, minutes })),
+      workouts,
+      bodyByDate: Object.values(bodyMap),
+      cyclePeriods
+    };
+  }
+
+  function normalizeAppleHealthJsonPayload(obj) {
+    const todayIso = toIsoDateLocal(new Date());
+    const out = { waterByDate: [], sleepByDate: [], workouts: [], bodyByDate: [], cyclePeriods: [] };
+    if (!obj || typeof obj !== 'object') return out;
+
+    // Formato Health Auto Export ({ data: { metrics: [...], workouts: [...] } })
+    if (obj.data && (Array.isArray(obj.data.metrics) || Array.isArray(obj.data.workouts))) {
+      (obj.data.metrics || []).forEach(metric => {
+        const name = String(metric.name || '').toLowerCase();
+        (metric.data || []).forEach(pt => {
+          const date = String(pt.date || todayIso).slice(0, 10);
+          const qty = Number(pt.qty ?? pt.value ?? pt.asleep ?? 0);
+          if (name.includes('water') && qty > 0) out.waterByDate.push({ date, ml: qty < 20 ? qty * 1000 : qty });
+          else if (name.includes('sleep') && qty > 0) out.sleepByDate.push({ date, minutes: qty < 24 ? qty * 60 : qty });
+          else if (name.includes('weight') || name.includes('body_mass')) out.bodyByDate.push({ date, weightKg: qty });
+          else if (name.includes('body_fat')) out.bodyByDate.push({ date, bodyFat: qty <= 1 ? qty * 100 : qty });
+        });
+      });
+      (obj.data.workouts || []).forEach(w => {
+        out.workouts.push({
+          date: String(w.start || w.date || todayIso).slice(0, 10),
+          title: w.name || 'Treino Apple Saúde',
+          modality: w.name || 'Apple Saúde',
+          duration: Math.round((Number(w.duration) || 1800) / (Number(w.duration) > 300 ? 60 : 1))
+        });
+      });
+      return out;
+    }
+
+    // Formato simplificado do Atalho do iOS (Apple Shortcuts)
+    const date = String(obj.date || todayIso).slice(0, 10);
+    if (Number(obj.waterMl) > 0) out.waterByDate.push({ date, ml: Number(obj.waterMl) });
+    if (Number(obj.sleepMinutes) > 0) out.sleepByDate.push({ date, minutes: Number(obj.sleepMinutes), start: obj.sleepStart, end: obj.sleepEnd });
+    if (Number(obj.weightKg) > 0 || Number(obj.bodyFat) > 0 || Number(obj.waistCm) > 0) {
+      out.bodyByDate.push({ date, weightKg: Number(obj.weightKg) || 0, bodyFat: Number(obj.bodyFat) || 0, waistCm: Number(obj.waistCm) || 0, heightCm: Number(obj.heightCm) || 0 });
+    }
+    if (Array.isArray(obj.workouts)) {
+      obj.workouts.forEach(w => out.workouts.push({
+        date: String(w.date || date).slice(0, 10),
+        title: w.title || w.name || 'Treino Apple Saúde',
+        modality: w.modality || w.title || 'Apple Saúde',
+        duration: Number(w.duration) || 40
+      }));
+    }
+    if (Array.isArray(obj.cyclePeriods)) out.cyclePeriods = obj.cyclePeriods;
+    return out;
+  }
+
+  async function extractExportXmlFromZip(arrayBuffer) {
+    const view = new DataView(arrayBuffer);
+    const bytes = new Uint8Array(arrayBuffer);
+    const dec = new TextDecoder('utf-8');
+    let offset = 0;
+    while (offset + 30 < bytes.length) {
+      if (view.getUint32(offset, true) !== 0x04034b50) break;
+      const compression = view.getUint16(offset + 8, true);
+      const compSize = view.getUint32(offset + 18, true);
+      const nameLen = view.getUint16(offset + 26, true);
+      const extraLen = view.getUint16(offset + 28, true);
+      const name = dec.decode(bytes.subarray(offset + 30, offset + 30 + nameLen));
+      const dataStart = offset + 30 + nameLen + extraLen;
+      const dataEnd = dataStart + compSize;
+      if (name.toLowerCase().endsWith('export.xml') || name.toLowerCase().endsWith('.xml')) {
+        const slice = bytes.subarray(dataStart, dataEnd);
+        if (compression === 0) return dec.decode(slice);
+        if (compression === 8 && typeof DecompressionStream !== 'undefined') {
+          const ds = new DecompressionStream('deflate-raw');
+          const stream = new Blob([slice]).stream().pipeThrough(ds);
+          return await new Response(stream).text();
+        }
+      }
+      offset = dataEnd;
+    }
+    throw new Error('Não foi possível localizar export.xml dentro do ZIP. Extraia o arquivo export.xml e envie diretamente.');
+  }
+
+  async function handleAppleHealthFileUpload(e) {
+    const file = e.target?.files?.[0];
+    if (!file) return;
+    const statusEl = document.getElementById('appleHealthImportStatus');
+    const setSt = (msg) => { if (statusEl) { statusEl.textContent = msg; statusEl.classList.remove('hidden'); } };
+    try {
+      setSt(`Lendo ${file.name}...`);
+      const lower = file.name.toLowerCase();
+      let normalized;
+      if (lower.endsWith('.zip')) {
+        const buf = await file.arrayBuffer();
+        const xmlText = await extractExportXmlFromZip(buf);
+        normalized = parseAppleHealthXmlText(xmlText);
+      } else if (lower.endsWith('.xml')) {
+        const text = await file.text();
+        normalized = parseAppleHealthXmlText(text);
+      } else if (lower.endsWith('.json')) {
+        const json = JSON.parse(await file.text());
+        normalized = normalizeAppleHealthJsonPayload(json);
+      } else {
+        const text = await file.text();
+        const lines = text.split(/\r?\n/).filter(Boolean);
+        normalized = { waterByDate: [], sleepByDate: [], workouts: [], bodyByDate: [], cyclePeriods: [] };
+        lines.forEach(line => {
+          const [d, metric, val] = line.split(/[;,]/).map(x => x.trim());
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(d || '')) return;
+          const n = Number(val);
+          if (!Number.isFinite(n) || n <= 0) return;
+          const ml = (metric || '').toLowerCase();
+          if (ml.includes('agua') || ml.includes('water')) normalized.waterByDate.push({ date: d, ml: n < 20 ? n * 1000 : n });
+          else if (ml.includes('sono') || ml.includes('sleep')) normalized.sleepByDate.push({ date: d, minutes: n < 24 ? n * 60 : n });
+          else if (ml.includes('peso') || ml.includes('weight')) normalized.bodyByDate.push({ date: d, weightKg: n });
+          else if (ml.includes('treino') || ml.includes('workout')) normalized.workouts.push({ date: d, title: metric, duration: n });
+        });
+      }
+      const res = applyAppleHealthRecords(normalized);
+      showToast(`Apple Saúde sincronizado! ${res.totalNew} novo(s) registro(s)${res.counts.skipped ? ` • ${res.counts.skipped} duplicado(s) ignorado(s)` : ''}.`);
+    } catch (err) {
+      setSt(`Erro ao ler arquivo: ${err.message || err}`);
+      showToast('Não foi possível ler este arquivo do Apple Saúde.');
+    }
+  }
+
+  function importAppleHealthPastedJson() {
+    const raw = (document.getElementById('appleHealthJsonInput')?.value || '').trim();
+    if (!raw) { showToast('Cole um JSON do Atalho do iPhone ou Health Auto Export.'); return; }
+    try {
+      const obj = JSON.parse(raw);
+      const res = applyAppleHealthRecords(normalizeAppleHealthJsonPayload(obj));
+      showToast(`Apple Saúde: ${res.totalNew} registro(s) importado(s)${res.counts.skipped ? ` (${res.counts.skipped} duplicado(s) ignorado(s))` : ''}!`);
+    } catch (_) {
+      showToast('JSON inválido. Confira o formato antes de importar.');
+    }
+  }
+
+  function checkAppleHealthHashSync() {
+    const hash = window.location.hash || '';
+    if (!hash.startsWith('#apple-health=')) return;
+    try {
+      const raw = decodeURIComponent(hash.slice('#apple-health='.length));
+      const obj = JSON.parse(raw);
+      const res = applyAppleHealthRecords(normalizeAppleHealthJsonPayload(obj));
+      history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+      switchTab('health');
+      showToast(`Apple Saúde sincronizado via Atalho: ${res.totalNew} registro(s)!`);
+    } catch (_) {}
+  }
+  window.addEventListener('hashchange', checkAppleHealthHashSync);
+  setTimeout(checkAppleHealthHashSync, 500);
 
   function saveHealthReminders(e) {
     e.preventDefault();
