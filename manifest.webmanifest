@@ -1,17 +1,18 @@
 {
-  "name": "Plano Básico — Organização Pessoal",
-  "short_name": "Plano Básico",
-  "description": "Sua rotina, estudos, finanças e metas em um só lugar.",
-  "start_url": "./Plano%20Basico%20Gemini.html",
-  "scope": "./",
+  "id": "/",
+  "name": "Básico Bem Feito — Minimal Planner",
+  "short_name": "Básico Bem Feito",
+  "description": "Seu planner inteligente de estudos, rotina, saúde, finanças e metas.",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#171B20",
-  "theme_color": "#171B20",
+  "background_color": "#F6F4F0",
+  "theme_color": "#F6F4F0",
   "lang": "pt-BR",
   "icons": [
     {
-      "src": "./Screenshot%20at%20Dec%2029%2003-11-38.png",
+      "src": "/Screenshot%20at%20Dec%2029%2003-11-38.png",
       "sizes": "529x531",
       "type": "image/png",
       "purpose": "any maskable"

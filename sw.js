@@ -1,8 +1,8 @@
 /* Plano Básico — Service Worker para PWA e Notificações em Segundo Plano */
-const CACHE_NAME = 'plano-basico-pwa-v1';
+const CACHE_NAME = 'basico-bem-feito-pwa-v2';
 const REMINDERS_CACHE_URL = './__plano_basico_reminders__.json';
-const ICON_URL = './Screenshot%20at%20Dec%2029%2003-11-38.png';
-const APP_URL = './Plano%20Basico%20Gemini.html';
+const ICON_URL = '/Screenshot%20at%20Dec%2029%2003-11-38.png';
+const APP_URL = '/';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

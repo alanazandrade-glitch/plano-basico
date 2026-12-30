@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/Plano%20Basico%20Gemini.html",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/Plano Basico Gemini.html",
+      "destination": "/index.html"
+    }
+  ]
+}
