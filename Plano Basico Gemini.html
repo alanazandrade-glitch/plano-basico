@@ -2534,368 +2534,290 @@
 
       <!-- ÁREA 4: SAÚDE E FITNESS -->
       <main id="view-health" class="hidden space-y-4">
-        <!-- Cabeçalho Padronizado: Título + Texto e logo abaixo Abas e Ações -->
+        <!-- Cabeçalho Padronizado: 4 Abas Exclusivas (Visão Geral | Treinos | Medidas | Ciclo) + Filtros -->
         <section class="pt-1 pb-3.5 border-b space-y-3" style="border-color: var(--border-card);">
-          <div class="space-y-1">
-            <span class="text-[10px] uppercase tracking-[0.16em] text-muted font-semibold block">Corpo & Bem-estar</span>
-            <h2 class="text-2xl sm:text-[26px] font-extrabold text-main tracking-tight leading-tight">Saúde e Fitness</h2>
-            <p class="text-xs sm:text-[13px] text-muted leading-relaxed">Acompanhe hidratação, sono, treinos semanais, medidas corporais, ciclo e evolução.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="flex items-center gap-1 surface-soft p-1 rounded-full overflow-x-auto max-w-full">
-              <button type="button" onclick="switchHealthSub('overview')" id="hsub-overview" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap btn-accent">Visão Geral</button>
-              <button type="button" onclick="switchHealthSub('planner')" id="hsub-planner" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap text-muted hover:text-main">Treinos</button>
-              <button type="button" onclick="switchHealthSub('body')" id="hsub-body" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap text-muted hover:text-main">Medidas</button>
-              <button type="button" onclick="switchHealthSub('cycle')" id="hsub-cycle" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap text-muted hover:text-main">Ciclo</button>
-              <button type="button" onclick="switchHealthSub('progress')" id="hsub-progress" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap text-muted hover:text-main">Progresso</button>
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1">
+              <span class="text-[10px] uppercase tracking-[0.16em] text-muted font-semibold block">Corpo &amp; Bem-estar</span>
+              <h2 id="healthSectionMainTitle" class="text-2xl sm:text-[26px] font-extrabold text-main tracking-tight leading-tight">Saúde e Fitness</h2>
+              <p id="healthSectionMainSub" class="text-xs sm:text-[13px] text-muted leading-relaxed">Acompanhe seu progresso, mantenha a consistência e evolua com equilíbrio.</p>
             </div>
-            <button type="button" onclick="toggleAllHealthCards()" id="healthToggleAllBtn" class="px-3 py-1.5 rounded-full surface-soft text-[11px] font-semibold text-muted hover:text-main flex items-center gap-1.5" title="Minimizar ou expandir todos os cards desta aba">
-              <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Minimizar todos</span>
-            </button>
-            <button type="button" onclick="openHealthDetailModal('reminders')" class="px-3 py-1.5 rounded-full surface-soft text-[11px] font-semibold text-muted hover:text-main flex items-center gap-1.5" title="Configurar lembretes de saúde">
-              <i data-lucide="bell-ring" class="w-3.5 h-3.5 text-accent"></i> <span class="hidden sm:inline">Lembretes</span>
-            </button>
-            <button type="button" onclick="openHealthDetailModal('appleHealth')" id="appleHealthConnectBtn" class="px-3 py-1.5 rounded-full surface-soft text-[11px] font-semibold text-muted hover:text-main flex items-center gap-1.5" title="Conectar e puxar registros do Apple Saúde">
-              <i data-lucide="heart-pulse" class="w-3.5 h-3.5 text-main"></i> <span class="hidden sm:inline">Apple Saúde</span>
-              <span id="appleHealthStatusDot" class="hidden w-1.5 h-1.5 rounded-full bg-accent"></span>
-            </button>
-            <button type="button" onclick="openHealthDetailModal('resetHealth')" class="px-3 py-1.5 rounded-full surface-soft text-[11px] font-semibold text-muted hover:text-main flex items-center gap-1.5" title="Zerar registros de Saúde">
-              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Zerar</span>
-            </button>
+            <!-- Seletor Mensal / Anual (exibido na Visão Geral) -->
+            <div id="healthOverviewPeriodControls" class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex items-center gap-1 surface-soft p-1 rounded-full">
+                <button type="button" id="hOvModeMonth" onclick="setHealthOverviewMode('month')" class="px-3 py-1 rounded-full text-xs font-semibold btn-accent transition cursor-pointer flex items-center gap-1.5">
+                  <i data-lucide="calendar" class="w-3.5 h-3.5"></i> Mensal
+                </button>
+                <button type="button" id="hOvModeYear" onclick="setHealthOverviewMode('year')" class="px-3 py-1 rounded-full text-xs font-semibold text-muted hover:text-main transition cursor-pointer flex items-center gap-1.5">
+                  <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i> Anual
+                </button>
+              </div>
+              <div class="inline-flex items-center gap-1 glass-card px-2 py-1 rounded-full">
+                <button type="button" onclick="shiftHealthOverviewPeriod(-1)" class="w-6 h-6 rounded-full surface-soft flex items-center justify-center text-muted hover:text-main cursor-pointer" title="Período anterior">
+                  <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                </button>
+                <span id="healthOvPeriodLabel" class="text-xs font-semibold text-main min-w-[115px] text-center capitalize">Dezembro 2026</span>
+                <button type="button" onclick="shiftHealthOverviewPeriod(1)" class="w-6 h-6 rounded-full surface-soft flex items-center justify-center text-muted hover:text-main cursor-pointer" title="Próximo período">
+                  <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <!-- Somente 4 abas: Visão Geral | Treinos | Medidas | Ciclo -->
+            <div class="flex items-center gap-1 surface-soft p-1 rounded-full overflow-x-auto max-w-full">
+              <button type="button" onclick="switchHealthSub('overview')" id="hsub-overview" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap btn-accent cursor-pointer">Visão Geral</button>
+              <button type="button" onclick="switchHealthSub('planner')" id="hsub-planner" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap text-muted hover:text-main cursor-pointer">Treinos</button>
+              <button type="button" onclick="switchHealthSub('body')" id="hsub-body" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap text-muted hover:text-main cursor-pointer">Medidas</button>
+              <button type="button" onclick="switchHealthSub('cycle')" id="hsub-cycle" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap text-muted hover:text-main cursor-pointer">Ciclo</button>
+            </div>
+
+            <div class="relative flex items-center gap-1.5">
+              <button type="button" onclick="openHealthDetailModal('appleHealth')" id="appleHealthConnectBtn" class="px-3 py-1.5 rounded-full surface-soft text-[11px] font-semibold text-muted hover:text-main flex items-center gap-1.5 cursor-pointer" title="Conectar e puxar registros do Apple Saúde">
+                <i data-lucide="heart-pulse" class="w-3.5 h-3.5 text-accent"></i> <span class="hidden sm:inline">Apple Saúde</span>
+                <span id="appleHealthStatusDot" class="hidden w-1.5 h-1.5 rounded-full bg-accent"></span>
+              </button>
+              <button type="button" onclick="toggleQuickForm('healthMoreMenu')" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center text-muted hover:text-main cursor-pointer" title="Mais opções de Saúde" aria-label="Mais opções de Saúde">
+                <i data-lucide="more-vertical" class="w-4 h-4"></i>
+              </button>
+              <div id="healthMoreMenu" class="hidden absolute right-0 top-10 w-56 glass-card p-1.5 space-y-0.5 shadow-xl z-40">
+                <button type="button" onclick="toggleQuickForm('healthMoreMenu'); openHealthStudyModal();" class="w-full px-3 py-2 rounded-xl text-left text-xs font-medium text-main hover:bg-black/5 flex items-center gap-2 cursor-pointer">
+                  <i data-lucide="brain-circuit" class="w-3.5 h-3.5 text-accent"></i> Saúde × Estudos (IA)
+                </button>
+                <button type="button" onclick="toggleQuickForm('healthMoreMenu'); openHealthDetailModal('reminders');" class="w-full px-3 py-2 rounded-xl text-left text-xs font-medium text-main hover:bg-black/5 flex items-center gap-2 cursor-pointer">
+                  <i data-lucide="bell-ring" class="w-3.5 h-3.5 text-muted"></i> Lembretes de Saúde
+                </button>
+                <button type="button" onclick="toggleQuickForm('healthMoreMenu'); openHealthDetailModal('selfcare');" class="w-full px-3 py-2 rounded-xl text-left text-xs font-medium text-main hover:bg-black/5 flex items-center gap-2 cursor-pointer">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-muted"></i> Gerenciar hábitos
+                </button>
+                <div class="my-1 border-t" style="border-color: var(--border-card);"></div>
+                <button type="button" onclick="toggleQuickForm('healthMoreMenu'); openHealthDetailModal('resetHealth');" class="w-full px-3 py-2 rounded-xl text-left text-xs font-medium text-rose-400 hover:bg-black/5 flex items-center gap-2 cursor-pointer">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Zerar dados de Saúde
+                </button>
+              </div>
+            </div>
           </div>
         </section>
 
         <!-- =======================================================
-             ABA 1: VISÃO GERAL — PAINEL DE SAÚDE
+             ABA 1: VISÃO GERAL — PAINEL DE DESEMPENHO (100% ANALÍTICO)
              ======================================================= -->
-        <div id="health-panel-overview" class="space-y-3">
-          <!-- 1. Resumo Compacto dos Indicadores -->
-          <section class="glass-card p-3 space-y-2" data-health-card="h-summary">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="text-xs uppercase tracking-wider text-muted font-bold flex items-center gap-1.5">
-                  <i data-lucide="activity" class="w-3.5 h-3.5 text-accent"></i> Painel de Saúde
-                </span>
-                <span id="hCardSummary-h-summary" class="hidden text-xs text-muted truncate"></span>
-              </div>
-              <button type="button" onclick="togglePersistentHealthCard('h-summary')" id="hMinBtn-h-summary" class="p-1 rounded-lg surface-soft text-muted hover:text-main" title="Minimizar/Expandir">
-                <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
-              </button>
-            </div>
-            <div id="hCardBody-h-summary" class="space-y-2">
-              <div id="healthOverviewKpis" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2"></div>
-              <div id="healthWeeklyGoalsStrip" class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1.5 border-t" style="border-color: var(--border-card);"></div>
-            </div>
-          </section>
+        <div id="health-panel-overview" class="space-y-3.5">
+          <!-- 1. Cinco Indicadores Principais com Anel Circular -->
+          <section id="healthAnalyticsKpis" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></section>
 
-          <!-- 1B. Avaliador Inteligente: Saúde × Desempenho nos Estudos -->
-          <section id="healthStudyBalanceCard" class="glass-card p-3.5 space-y-2.5" data-health-card="h-study-balance">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="text-xs uppercase tracking-wider text-muted font-bold flex items-center gap-1.5">
-                  <i data-lucide="brain-circuit" class="w-3.5 h-3.5 text-accent"></i> Saúde × Desempenho nos Estudos (IA)
-                </span>
-                <span id="healthStudyScorePill" class="px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-accent-soft text-accent tabular-nums">Equilíbrio: --%</span>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="openHealthStudyModal()" class="px-2.5 py-1 rounded-full surface-soft text-[10.5px] font-semibold text-main hover:border-accent border border-transparent">Análise detalhada</button>
-                <button type="button" onclick="togglePersistentHealthCard('h-study-balance')" id="hMinBtn-h-study-balance" class="p-1 rounded-lg surface-soft text-muted hover:text-main" title="Minimizar/Expandir">
-                  <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
-            </div>
-            <div id="hCardBody-h-study-balance" class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
-              <div class="lg:col-span-4 space-y-1.5">
-                <div class="flex items-center justify-between text-xs">
-                  <span class="text-muted font-medium">Índice de equilíbrio</span>
-                  <strong id="healthStudyScoreValue" class="text-main tabular-nums">--/100</strong>
-                </div>
-                <div class="h-2 rounded-full bg-black/15 overflow-hidden">
-                  <div id="healthStudyScoreBar" class="h-full rounded-full bg-accent transition-all duration-300" style="width: 0%;"></div>
-                </div>
-                <p id="healthStudySummaryText" class="text-[11px] text-muted leading-snug">Analisando sono, água, treinos, hábitos, humor e sua carga real de estudos...</p>
-              </div>
-              <div id="healthStudyInsightsGrid" class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
-            </div>
-          </section>
-
-          <!-- 2. Grid 2x2 Uniforme: Hidratação, Sono, Treinos e Hábitos de Autocuidado -->
-          <div class="grid grid-cols-1 xl:grid-cols-2 gap-3 items-stretch">
-            <!-- Card ÁGUA -->
-            <section class="glass-card p-3.5 flex flex-col justify-between gap-2" data-health-card="h-water">
+          <!-- 2. Progresso Geral do Período + Evolução por Área (Gráfico de Linhas) -->
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+            <div class="lg:col-span-5 glass-card p-4 sm:p-5 flex flex-col justify-between gap-4">
               <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="text-xs uppercase tracking-wider text-muted font-bold flex items-center gap-1.5">
-                    <i data-lucide="glass-water" class="w-3.5 h-3.5 text-accent"></i> Hidratação
-                  </span>
-                  <span id="waterStatusBadge" class="px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-accent-soft text-accent">Em andamento</span>
-                  <span id="hCardSummary-h-water" class="hidden text-xs text-muted truncate"></span>
-                </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" onclick="editHealthGoal('waterGoal')" class="text-xs text-muted hover:text-accent flex items-center gap-1">
-                    Meta: <span id="waterGoalLabel" class="font-semibold text-main">2.5 L</span> <i data-lucide="pencil" class="w-3 h-3"></i>
-                  </button>
-                  <button type="button" onclick="togglePersistentHealthCard('h-water')" id="hMinBtn-h-water" class="p-1 rounded-lg surface-soft text-muted hover:text-main" title="Minimizar/Expandir">
-                    <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
-                  </button>
-                </div>
-              </div>
-
-              <div id="hCardBody-h-water" class="flex-1 flex flex-col justify-between gap-2">
-                <div class="flex items-center gap-3">
-                  <div class="relative w-8 h-12 rounded-b-lg rounded-t-sm border surface-soft overflow-hidden shrink-0" style="border-color: var(--border-card);">
-                    <div id="waterGlassFill" class="absolute bottom-0 left-0 right-0 bg-accent transition-all duration-500" style="height: 0%; opacity: 0.88;"></div>
-                  </div>
-                  <div class="flex-1 min-w-0 space-y-1.5">
-                    <div class="flex items-baseline justify-between gap-2">
-                      <div class="flex items-baseline gap-2">
-                        <span id="waterValueText" class="text-xl font-extrabold text-main tabular-nums">0 L</span>
-                        <span id="waterRemainingText" class="text-xs text-muted tabular-nums">Faltam 2.50 L</span>
-                      </div>
-                      <span id="waterSubText" class="text-xs font-semibold text-accent tabular-nums">0% • 0 reg.</span>
-                    </div>
-                    <div class="h-1.5 rounded-full bg-black/25 overflow-hidden">
-                      <div id="waterProgressBarFill" class="h-full bg-accent rounded-full transition-all duration-300" style="width: 0%"></div>
-                    </div>
-                    <div id="waterCupsGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-1" aria-label="Copinhos de água do dia"></div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted">
-                      <span id="waterAvgText">Média 7d: -- L/dia</span>
-                      <span id="waterLastText">Último: --</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="flex flex-wrap items-center justify-between gap-1.5 pt-2 border-t" style="border-color: var(--border-card);">
-                  <div class="flex flex-wrap gap-1.5">
-                    <button type="button" onclick="addWater(150)" class="px-2.5 py-1 rounded-full surface-soft hover:opacity-80 text-xs font-medium">+150 ml</button>
-                    <button type="button" onclick="addWater(250)" class="px-2.5 py-1 rounded-full surface-soft hover:opacity-80 text-xs font-medium">+250 ml</button>
-                    <button type="button" onclick="addWater(500)" class="px-2.5 py-1 rounded-full btn-accent text-xs">+500 ml</button>
-                  </div>
-                  <div class="flex items-center gap-1">
-                    <button type="button" onclick="undoWater()" class="px-2.5 py-1 rounded-full surface-soft text-muted hover:text-main text-xs flex items-center gap-1" title="Desfazer último registro">
-                      <i data-lucide="undo-2" class="w-3 h-3"></i> Desfazer
-                    </button>
-                    <button type="button" onclick="openHealthDetailModal('water')" class="px-2.5 py-1 rounded-full surface-soft text-accent hover:opacity-85 text-xs font-semibold flex items-center gap-1" title="Ver histórico, editar e configurar lembretes">
-                      <i data-lucide="history" class="w-3 h-3"></i> Histórico
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <!-- Card SONO -->
-            <section class="glass-card p-3.5 flex flex-col justify-between gap-2" data-health-card="h-sleep">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="text-xs uppercase tracking-wider text-muted font-bold flex items-center gap-1.5">
-                    <i data-lucide="moon" class="w-3.5 h-3.5 text-accent"></i> Sono e Descanso
-                  </span>
-                  <span id="hCardSummary-h-sleep" class="hidden text-xs text-muted truncate"></span>
-                </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" onclick="editHealthGoal('sleepGoal')" class="text-xs text-muted hover:text-accent flex items-center gap-1">
-                    Meta: <span id="sleepGoalLabel" class="font-semibold text-main">8h</span>/noite <i data-lucide="pencil" class="w-3 h-3"></i>
-                  </button>
-                  <button type="button" onclick="togglePersistentHealthCard('h-sleep')" id="hMinBtn-h-sleep" class="p-1 rounded-lg surface-soft text-muted hover:text-main" title="Minimizar/Expandir">
-                    <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
-                  </button>
-                </div>
-              </div>
-
-              <div id="hCardBody-h-sleep" class="flex-1 flex flex-col justify-between gap-2">
-                <div class="flex items-center gap-3">
-                  <div class="relative w-16 h-16 shrink-0">
-                    <svg class="w-16 h-16" viewBox="0 0 100 100">
-                      <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(128,128,128,0.2)" stroke-width="9"/>
-                      <circle id="sleepRing" class="ring-circle" cx="50" cy="50" r="42" fill="none" stroke="var(--accent)" stroke-width="9"
-                        stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="30"/>
-                    </svg>
-                    <div class="absolute inset-0 flex items-center justify-center">
-                      <span id="sleepHoursText" class="text-sm font-extrabold text-main tabular-nums">7:45</span>
-                    </div>
-                  </div>
-                  <div class="flex-1 space-y-1.5">
-                    <div class="grid grid-cols-2 gap-2">
-                      <div>
-                        <label class="text-[11px] text-muted block mb-0.5">Dormiu</label>
-                        <input id="sleepStart" type="time" value="23:00" onchange="updateSleep()"
-                          class="w-full surface-soft rounded-xl px-2 py-1 text-xs"/>
-                      </div>
-                      <div>
-                        <label class="text-[11px] text-muted block mb-0.5">Acordou</label>
-                        <input id="sleepEnd" type="time" value="06:45" onchange="updateSleep()"
-                          class="w-full surface-soft rounded-xl px-2 py-1 text-xs"/>
-                      </div>
-                    </div>
-                    <input id="sleepNoteInput" type="text" placeholder="Observações do sono..." onchange="updateSleep()"
-                      class="w-full surface-soft rounded-xl px-2.5 py-1 text-xs text-main focus:outline-none"/>
-                  </div>
-                </div>
-
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t" style="border-color: var(--border-card);">
-                  <div class="flex items-center gap-1.5">
-                    <span class="text-xs text-muted">Qualidade:</span>
-                    <div id="sleepQualityBtns" class="flex gap-0.5"></div>
-                  </div>
-                  <div class="flex items-center gap-2 text-xs text-muted">
-                    <span>7d: <strong id="sleepAvg7d" class="text-main">--</strong></span>
-                    <span>• 30d: <strong id="sleepAvg30d" class="text-main">--</strong></span>
-                    <button type="button" onclick="openHealthDetailModal('sleep')" class="px-2 py-0.5 rounded-full surface-soft text-accent font-semibold hover:opacity-85">Evolução</button>
-                  </div>
-                </div>
-                <div class="px-2.5 py-1.5 rounded-xl surface-soft flex items-center gap-2">
-                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-accent shrink-0"></i>
-                  <p id="sleepSmartTip" class="text-xs text-main leading-snug truncate">Registre seu sono para ver orientações personalizadas.</p>
-                </div>
-              </div>
-            </section>
-
-            <!-- Card TREINOS -->
-            <section id="workoutPlannerCard" class="glass-card p-3 flex flex-col justify-between gap-1.5" data-health-card="h-workouts">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="text-xs uppercase tracking-wider text-muted font-bold flex items-center gap-1.5">
-                    <i data-lucide="dumbbell" class="w-3.5 h-3.5 text-emerald-400"></i> Treinos da Semana
-                  </span>
-                  <span id="hCardSummary-h-workouts" class="hidden text-xs text-muted truncate"></span>
-                </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" onclick="editHealthGoal('workoutGoal')" class="text-xs text-muted hover:text-accent flex items-center gap-1">
-                    Meta: <span id="workoutGoalLabel" class="font-semibold text-main">4x</span>/sem <i data-lucide="pencil" class="w-3 h-3"></i>
-                  </button>
-                  <button type="button" onclick="togglePersistentHealthCard('h-workouts')" id="hMinBtn-h-workouts" class="p-1 rounded-lg surface-soft text-muted hover:text-main" title="Minimizar/Expandir">
-                    <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
-                  </button>
-                </div>
-              </div>
-              <div id="hCardBody-h-workouts" class="flex-1 flex flex-col justify-between gap-2">
-                <div class="flex items-baseline justify-between gap-2">
-                  <div class="text-xs text-muted"><strong id="workoutCount" class="text-lg text-main tabular-nums">0</strong> de <span id="workoutGoalText">4</span> nesta semana</div>
-                  <button type="button" onclick="switchHealthSub('planner')" class="text-xs text-accent font-semibold hover:underline">Planejamento completo →</button>
-                </div>
-                <div id="workoutDaysGrid" class="grid grid-cols-7 gap-1 text-center"></div>
-                <div class="flex flex-wrap gap-1.5 pt-1 border-t" style="border-color: var(--border-card);">
-                  <button type="button" onclick="quickLogWorkout()" class="flex-1 py-1 px-2.5 rounded-full surface-soft hover:bg-accent-soft text-main text-xs font-semibold transition">
-                    Concluir próximo
-                  </button>
-                  <button type="button" onclick="openHealthDetailModal('workoutExtra')" class="px-2.5 py-1 rounded-full surface-soft text-accent text-xs font-semibold hover:opacity-85">
-                    + Treino extra
-                  </button>
-                  <a href="https://www.hevyapp.com/" target="_blank" rel="noopener noreferrer"
-                    class="px-2.5 py-1 rounded-full btn-accent text-xs font-semibold flex items-center justify-center gap-1 shrink-0"
-                    title="Abrir o app Hevy">
-                    <i data-lucide="external-link" class="w-3 h-3"></i> Hevy
-                  </a>
-                </div>
-              </div>
-            </section>
-
-            <!-- Card HÁBITOS DE AUTOCUIDADO (quadradinhos lado a lado compactos com texto maior) -->
-            <section class="glass-card p-3 flex flex-col justify-between gap-1.5" data-health-card="h-selfcare">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2 min-w-0">
-                  <h3 class="text-xs uppercase tracking-wider text-muted font-bold flex items-center gap-1.5">
-                    <i data-lucide="heart" class="w-3.5 h-3.5 text-emerald-400"></i> Hábitos de Autocuidado
-                  </h3>
-                  <span id="selfcarePctBadge" class="px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-accent-soft text-accent tabular-nums">0%</span>
-                  <span id="hCardSummary-h-selfcare" class="hidden text-xs text-muted truncate"></span>
-                </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" onclick="openHealthDetailModal('selfcare')" class="text-xs text-accent font-semibold hover:underline">Histórico</button>
-                  <button type="button" onclick="togglePersistentHealthCard('h-selfcare')" id="hMinBtn-h-selfcare" class="p-1 rounded-lg surface-soft text-muted hover:text-main" title="Minimizar/Expandir">
-                    <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
-                  </button>
-                </div>
-              </div>
-              <div id="hCardBody-h-selfcare" class="flex-1 flex flex-col justify-between gap-1.5">
-                <div id="selfcareList" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 max-h-28 overflow-y-auto pr-0.5"></div>
-                <form onsubmit="addSelfcare(event)" class="flex flex-wrap sm:flex-nowrap gap-1.5 pt-1 border-t" style="border-color: var(--border-card);">
-                  <input id="newSelfcareInput" type="text" placeholder="Novo hábito (ex.: Skincare, pausa...)"
-                    class="flex-1 min-w-[140px] surface-soft rounded-xl px-2.5 py-1.5 text-xs focus:outline-none"/>
-                  <div class="flex items-center gap-1.5 shrink-0 w-full sm:w-auto">
-                    <select id="newSelfcareFreq" class="flex-1 sm:flex-none surface-soft rounded-xl px-2 py-1.5 text-xs text-main focus:outline-none">
-                      <option value="daily">Diário</option>
-                      <option value="weekly">Semanal</option>
-                    </select>
-                    <button type="submit" class="px-3 py-1.5 rounded-xl btn-accent text-xs font-bold shrink-0">+</button>
-                  </div>
-                </form>
-              </div>
-            </section>
-          </div>
-
-          <!-- 3. Dicas & Assistente Inteligente -->
-          <section class="glass-card p-3 space-y-2" data-health-card="h-tips">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <h3 class="text-xs uppercase tracking-wider text-muted font-bold flex items-center gap-1.5">
-                  <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-accent"></i> Dicas & Assistente Inteligente
+                <h3 id="healthOvOverallTitle" class="text-xs sm:text-sm font-bold text-main flex items-center gap-2">
+                  <i data-lucide="target" class="w-4 h-4 text-accent"></i> Progresso geral do mês
                 </h3>
-                <span id="hCardSummary-h-tips" class="hidden text-xs text-muted truncate"></span>
+                <span id="healthOvDaysLoggedBadge" class="text-[10.5px] text-muted tabular-nums">0 dias registrados</span>
               </div>
-              <button type="button" onclick="togglePersistentHealthCard('h-tips')" id="hMinBtn-h-tips" class="p-1.5 rounded-lg surface-soft text-muted hover:text-main" title="Minimizar/Expandir">
-                <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
-              </button>
+              <div class="flex flex-wrap items-center gap-3">
+                <strong id="healthOvOverallPct" class="text-3xl sm:text-4xl font-extrabold text-main tabular-nums leading-none">—</strong>
+                <span id="healthOvDeltaBadge" class="px-2.5 py-1 rounded-full surface-soft text-[11px] font-semibold text-muted">Sem base anterior</span>
+              </div>
+              <div class="space-y-1.5">
+                <div class="h-2.5 rounded-full overflow-hidden" style="background: var(--surface-soft);">
+                  <div id="healthOvOverallBar" class="h-full bg-accent rounded-full transition-all duration-500" style="width: 0%;"></div>
+                </div>
+                <p class="text-[10.5px] text-muted">Dias sem registro não penalizam seu desempenho. Registre água, sono e hábitos em <strong>Hoje</strong>.</p>
+              </div>
             </div>
-            <div id="hCardBody-h-tips" class="space-y-2">
-              <div id="healthSmartTips" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2"></div>
-              <p class="text-[10px] text-muted">Sugestões automáticas baseadas apenas nos seus registros pessoais. Não substituem orientação médica ou profissional.</p>
+
+            <div class="lg:col-span-7 glass-card p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-xs sm:text-sm font-bold text-main flex items-center gap-2">
+                  <i data-lucide="trending-up" class="w-4 h-4 text-accent"></i> Evolução por área
+                </h3>
+                <span id="healthOvLineChartSub" class="text-[10.5px] text-muted">Semanas do mês</span>
+              </div>
+              <div id="healthOvLineChart" class="w-full"></div>
             </div>
           </section>
+
+          <!-- 3. Consistência Mensal/Anual (Calendário Visual) + Desempenho Comparativo por Área -->
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+            <div class="lg:col-span-6 glass-card p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 id="healthOvConsistencyTitle" class="text-xs sm:text-sm font-bold text-main flex items-center gap-2">
+                  <i data-lucide="calendar-check" class="w-4 h-4 text-accent"></i> Consistência mensal
+                </h3>
+                <span id="healthOvSelectedDayInfo" class="text-[10.5px] text-muted truncate">Toque em um dia para inspecionar</span>
+              </div>
+              <div id="healthOvConsistencyBody" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center"></div>
+            </div>
+
+            <div class="lg:col-span-6 glass-card p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-xs sm:text-sm font-bold text-main flex items-center gap-2">
+                  <i data-lucide="bar-chart-2" class="w-4 h-4 text-accent"></i> Desempenho por área
+                </h3>
+                <span class="text-[10.5px] text-muted">Comparativo do período</span>
+              </div>
+              <div id="healthOvCategoryBars" class="grid grid-cols-5 gap-2 sm:gap-3 items-end pt-2"></div>
+            </div>
+          </section>
+
+          <!-- 4. Evolução e Metas (Peso, Medidas, Sono, Hidratação, Treinos) -->
+          <section class="glass-card p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xs sm:text-sm font-bold text-main flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4 text-accent"></i> Evolução e metas
+              </h3>
+              <button type="button" onclick="openHealthStudyModal()" class="text-[11px] font-semibold text-accent hover:underline cursor-pointer">
+                Saúde × Estudos (IA) →
+              </button>
+            </div>
+            <div id="healthOvGoalsSparklines" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
+          </section>
+
+          <!-- Compatibilidade legada oculta para não quebrar handlers existentes -->
+          <div class="hidden" aria-hidden="true">
+            <div id="healthOverviewKpis"></div>
+            <div id="healthWeeklyGoalsStrip"></div>
+            <div id="healthSmartTips"></div>
+            <span id="waterValueText">0 L</span>
+            <span id="waterGoalLabel">2.5 L</span>
+            <span id="waterRemainingText"></span>
+            <span id="waterSubText"></span>
+            <span id="waterAvgText"></span>
+            <span id="waterLastText"></span>
+            <span id="waterStatusBadge"></span>
+            <div id="waterCupsGrid"></div>
+            <div id="waterProgressBarFill"></div>
+            <span id="sleepHoursText">--:--</span>
+            <span id="sleepGoalLabel">8h</span>
+            <input id="sleepStart" type="time" value="23:00"/>
+            <input id="sleepEnd" type="time" value="06:45"/>
+            <input id="sleepNoteInput" type="text"/>
+            <div id="sleepQualityBtns"></div>
+            <div id="workoutDaysGrid"></div>
+            <div id="selfcareList"></div>
+            <span id="selfcarePctBadge">0%</span>
+            <span id="workoutCount">0</span>
+            <span id="workoutGoalText">4</span>
+            <span id="workoutGoalLabel">4x</span>
+            <span id="healthStudyScorePill"></span>
+          </div>
         </div>
 
         <!-- =======================================================
-             ABA 2: TREINOS E ATIVIDADE FÍSICA
+             ABA 2: TREINOS — PLANEJAMENTO SEMANAL INTELIGENTE
              ======================================================= -->
         <div id="health-panel-planner" class="hidden space-y-4">
-          <section class="glass-card p-4 space-y-3" data-health-card="h-plan-days">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <h3 class="text-xs uppercase tracking-wider font-bold text-main flex items-center gap-1.5">
-                  <i data-lucide="calendar-range" class="w-4 h-4 text-emerald-400"></i> Planejamento Semanal (7 dias)
-                </h3>
-                <span id="hCardSummary-h-plan-days" class="hidden text-[11px] text-muted truncate"></span>
+          <!-- Barra de Controles: Semana | Mês | Lista + Navegação + Ações -->
+          <section class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex items-center gap-1 surface-soft p-1 rounded-full">
+                <button type="button" id="wViewBtn-week" onclick="setWorkoutViewMode('week')" class="px-3 py-1.5 rounded-full text-xs font-semibold btn-accent transition cursor-pointer flex items-center gap-1.5">
+                  <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i> Semana
+                </button>
+                <button type="button" id="wViewBtn-month" onclick="setWorkoutViewMode('month')" class="px-3 py-1.5 rounded-full text-xs font-semibold text-muted hover:text-main transition cursor-pointer flex items-center gap-1.5">
+                  <i data-lucide="calendar" class="w-3.5 h-3.5"></i> Mês
+                </button>
+                <button type="button" id="wViewBtn-list" onclick="setWorkoutViewMode('list')" class="px-3 py-1.5 rounded-full text-xs font-semibold text-muted hover:text-main transition cursor-pointer flex items-center gap-1.5">
+                  <i data-lucide="list" class="w-3.5 h-3.5"></i> Lista
+                </button>
               </div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <button type="button" onclick="openHealthDetailModal('workoutExtra')" class="px-3 py-1.5 rounded-full btn-accent text-[11px] font-semibold flex items-center gap-1">
-                  <i data-lucide="plus" class="w-3 h-3"></i> Treino extra / Hevy
+
+              <div class="inline-flex items-center gap-1 glass-card px-2 py-1 rounded-full">
+                <button type="button" onclick="shiftWorkoutWeekOffset(-1)" class="w-6 h-6 rounded-full surface-soft flex items-center justify-center text-muted hover:text-main cursor-pointer" title="Semana anterior">
+                  <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
                 </button>
-                <button type="button" onclick="resetWeeklyWorkoutChecks()" class="px-3 py-1.5 rounded-full surface-soft text-[11px] font-semibold text-main hover:opacity-80">
-                  Nova semana
-                </button>
-                <button type="button" onclick="togglePersistentHealthCard('h-plan-days')" id="hMinBtn-h-plan-days" class="p-1.5 rounded-lg surface-soft text-muted hover:text-main" title="Minimizar/Expandir">
-                  <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
+                <span id="workoutWeekRangeLabel" class="text-xs font-semibold text-main min-w-[130px] text-center tabular-nums">Semana atual</span>
+                <button type="button" onclick="shiftWorkoutWeekOffset(1)" class="w-6 h-6 rounded-full surface-soft flex items-center justify-center text-muted hover:text-main cursor-pointer" title="Próxima semana">
+                  <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
                 </button>
               </div>
             </div>
-            <div id="hCardBody-h-plan-days" class="space-y-3">
-              <p class="text-[11px] text-muted">Clique em qualquer dia para organizar exercícios, séries, repetições, cargas e observações em janela dedicada.</p>
-              <div id="workoutPlanner7Days" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-2.5"></div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="openHealthDetailModal('workoutExtra')" class="px-3.5 py-1.5 rounded-full btn-accent text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Novo treino
+              </button>
+              <button type="button" onclick="openWorkoutTemplatesModal()" class="px-3 py-1.5 rounded-full surface-soft hover:border-accent border border-transparent text-xs font-semibold text-main flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="layers" class="w-3.5 h-3.5 text-accent"></i> Modelos
+              </button>
+              <button type="button" onclick="toggleQuickForm('workoutHistoryDrawer')" class="px-3 py-1.5 rounded-full surface-soft hover:border-accent border border-transparent text-xs font-semibold text-main flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="history" class="w-3.5 h-3.5 text-muted"></i> Histórico
+              </button>
             </div>
           </section>
 
-          <section class="glass-card p-4 space-y-3" data-health-card="h-workout-hist">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <h3 class="text-xs uppercase tracking-wider font-bold text-main flex items-center gap-1.5">
-                  <i data-lucide="history" class="w-4 h-4 text-accent"></i> Histórico de Treinos Realizados
-                </h3>
-                <span id="hCardSummary-h-workout-hist" class="hidden text-[11px] text-muted truncate"></span>
+          <!-- Card Principal do Planejamento Semanal / Mensal / Lista -->
+          <section class="glass-card p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 id="workoutPlanViewTitle" class="text-xs sm:text-sm font-bold text-main flex items-center gap-2">
+                <i data-lucide="calendar-range" class="w-4 h-4 text-accent"></i> Planejamento semanal
+              </h3>
+              <div id="workoutWeekSummaryPills" class="flex flex-wrap items-center gap-2 text-[11px] text-muted"></div>
+            </div>
+            <!-- 7 Cards Horizontais (Seg → Dom) ou Mês ou Lista -->
+            <div id="workoutPlanner7Days" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
+          </section>
+
+          <!-- Detalhes do Dia Selecionado (8 cols) + Indicadores Semanais & Próxima Semana (4 cols) -->
+          <section class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+            <!-- Esquerda: Detalhes completos do treino selecionado -->
+            <div id="workoutSelectedDayPanel" class="xl:col-span-8 glass-card p-4 sm:p-5 space-y-4"></div>
+
+            <!-- Direita: Progresso + Grupos Musculares + Próxima Semana -->
+            <div class="xl:col-span-4 space-y-3.5">
+              <div class="glass-card p-4 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="text-xs font-bold text-main flex items-center gap-1.5">
+                    <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-accent"></i> Progresso da semana
+                  </h4>
+                  <strong id="workoutWeekProgRatio" class="text-xs font-extrabold text-main tabular-nums">0/0</strong>
+                </div>
+                <div class="h-2 rounded-full overflow-hidden" style="background: var(--surface-soft);">
+                  <div id="workoutWeekProgBar" class="h-full bg-accent rounded-full transition-all duration-300" style="width: 0%;"></div>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-muted">
+                  <span id="workoutWeekProgPct">0% concluído</span>
+                  <span id="workoutWeekTotalTime" class="tabular-nums">0 min totais</span>
+                </div>
               </div>
+
+              <div class="glass-card p-4 space-y-2.5">
+                <h4 class="text-xs font-bold text-main flex items-center gap-1.5">
+                  <i data-lucide="activity" class="w-3.5 h-3.5 text-accent"></i> Grupos musculares da semana
+                </h4>
+                <div id="workoutMuscleGroupsGrid" class="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-3 gap-2"></div>
+              </div>
+
+              <div class="glass-card p-4 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="text-xs font-bold text-main flex items-center gap-1.5">
+                    <i data-lucide="calendar-arrow-up" class="w-3.5 h-3.5 text-accent"></i> Próxima semana
+                  </h4>
+                  <button type="button" onclick="shiftWorkoutWeekOffset(1)" id="workoutNextWeekRangeBtn" class="text-[11px] font-semibold text-accent hover:underline cursor-pointer">Ver →</button>
+                </div>
+                <div id="workoutNextWeekPreview" class="grid grid-cols-7 gap-1"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Histórico de Treinos Realizados (recolhível sob o botão Histórico) -->
+          <section id="workoutHistoryDrawer" class="hidden glass-card p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xs uppercase tracking-wider font-bold text-main flex items-center gap-1.5">
+                <i data-lucide="history" class="w-4 h-4 text-accent"></i> Histórico de Treinos Realizados
+              </h3>
               <div class="flex items-center gap-2">
-                <button type="button" onclick="clearHealthSection('workouts')" class="px-2.5 py-1 rounded-full surface-soft text-[10.5px] font-semibold text-muted hover:text-rose-300">Zerar histórico</button>
+                <button type="button" onclick="resetWeeklyWorkoutChecks()" class="px-2.5 py-1 rounded-full surface-soft text-[11px] font-semibold text-main hover:opacity-80 cursor-pointer">Nova semana</button>
                 <a href="https://www.hevyapp.com/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full surface-soft text-[11px] font-semibold text-accent flex items-center gap-1">
-                  <i data-lucide="external-link" class="w-3 h-3"></i> Abrir Hevy
+                  <i data-lucide="external-link" class="w-3 h-3"></i> Hevy
                 </a>
-                <button type="button" onclick="togglePersistentHealthCard('h-workout-hist')" id="hMinBtn-h-workout-hist" class="p-1.5 rounded-lg surface-soft text-muted hover:text-main" title="Minimizar/Expandir">
-                  <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
-                </button>
+                <button type="button" onclick="clearHealthSection('workouts')" class="px-2.5 py-1 rounded-full surface-soft text-[11px] font-semibold text-rose-400 cursor-pointer">Zerar</button>
               </div>
             </div>
-            <div id="hCardBody-h-workout-hist" class="space-y-3">
-              <div id="workoutModalityStats" class="flex flex-wrap gap-1.5"></div>
-              <div id="workoutHistoryList" class="space-y-1.5 max-h-60 overflow-y-auto pr-0.5"></div>
-            </div>
+            <div id="workoutModalityStats" class="flex flex-wrap gap-1.5"></div>
+            <div id="workoutHistoryList" class="space-y-1.5 max-h-64 overflow-y-auto pr-0.5"></div>
           </section>
         </div>
 
@@ -3047,125 +2969,97 @@
         </div>
 
         <!-- =======================================================
-             ABA 4: CICLO MENSTRUAL (PRIVADO E EDITÁVEL)
+             ABA 4: CICLO MENSTRUAL — ACOMPANHAMENTO INTELIGENTE
              ======================================================= -->
         <div id="health-panel-cycle" class="hidden space-y-4">
-          <section class="glass-card p-4 space-y-3" data-health-card="h-cycle-summary">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <h3 class="text-xs uppercase tracking-wider font-bold text-main flex items-center gap-1.5">
-                  <i data-lucide="calendar-heart" class="w-4 h-4 text-rose-400"></i> Acompanhamento do Ciclo Menstrual
-                </h3>
-                <span class="px-2 py-0.5 rounded-full surface-soft text-[10px] text-muted">Privado • Estimativas editáveis</span>
-                <span id="hCardSummary-h-cycle-summary" class="hidden text-[11px] text-muted truncate"></span>
-              </div>
-              <div class="flex items-center gap-1.5 self-end sm:self-auto">
-                <button type="button" onclick="toggleHealthCycleEnabled(false)" class="px-2.5 py-1 rounded-full surface-soft text-[10.5px] font-semibold text-muted hover:text-rose-300" title="Ocultar a aba Ciclo Menstrual (você pode reativar quando quiser)">
-                  Ocultar aba
-                </button>
-                <button type="button" onclick="togglePersistentHealthCard('h-cycle-summary')" id="hMinBtn-h-cycle-summary" class="p-1.5 rounded-lg surface-soft text-muted hover:text-main" title="Minimizar/Expandir">
-                  <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
-                </button>
+          <!-- Ações do Ciclo -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full surface-soft text-[10.5px] text-muted font-medium">Privado • Previsões são estimativas editáveis</span>
+              <div class="inline-flex items-center gap-1.5 text-xs text-muted">
+                <label for="cycleManualLen">Ciclo médio:</label>
+                <input id="cycleManualLen" type="number" min="20" max="45" value="28" onchange="updateCycleManualLength(this.value)"
+                  class="w-14 surface-soft rounded-lg px-2 py-1 text-xs font-bold text-main text-center"/>
+                <span>dias</span>
               </div>
             </div>
-            <div id="hCardBody-h-cycle-summary" class="space-y-3">
-              <div id="cycleSummaryCards" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
-              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--border-card);">
-                <div class="flex flex-wrap gap-2">
-                  <button type="button" onclick="cycleQuickStartToday()" class="px-3.5 py-1.5 rounded-full btn-accent text-xs font-semibold">Registrar início hoje</button>
-                  <button type="button" onclick="cycleQuickEndToday()" class="px-3.5 py-1.5 rounded-full surface-soft text-main text-xs font-semibold hover:opacity-85">Registrar término hoje</button>
-                </div>
-                <div class="flex items-center gap-2 text-xs text-muted">
-                  <label for="cycleManualLen">Duração média estimada (dias):</label>
-                  <input id="cycleManualLen" type="number" min="20" max="45" value="28" onchange="updateCycleManualLength(this.value)"
-                    class="w-16 surface-soft rounded-lg px-2 py-1 text-xs font-bold text-main text-center"/>
-                </div>
-              </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="cycleQuickStartToday()" class="px-3.5 py-1.5 rounded-full btn-accent text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Registrar início hoje
+              </button>
+              <button type="button" onclick="cycleQuickEndToday()" class="px-3 py-1.5 rounded-full surface-soft hover:border-accent border border-transparent text-xs font-semibold text-main cursor-pointer">
+                Registrar término
+              </button>
+              <button type="button" onclick="toggleHealthCycleEnabled(false)" class="px-2.5 py-1.5 rounded-full surface-soft text-[11px] font-semibold text-muted hover:text-rose-400 cursor-pointer" title="Ocultar a aba Ciclo">
+                Ocultar aba
+              </button>
             </div>
-          </section>
+          </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
-            <!-- Calendário Interativo -->
-            <section class="glass-card p-4 lg:col-span-7 space-y-3" data-health-card="h-cycle-cal">
+          <!-- 1. Cinco Cards de Indicadores do Ciclo -->
+          <section id="cycleSummaryCards" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></section>
+
+          <!-- 2. Calendário Menstrual + Painel Fase Atual + Registros do Dia -->
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+            <!-- Calendário Mensal Amplo -->
+            <div class="lg:col-span-4 glass-card p-4 space-y-3 flex flex-col justify-between">
               <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <button type="button" onclick="shiftCycleMonth(-1)" class="p-1.5 rounded-lg surface-soft text-muted hover:text-main"><i data-lucide="chevron-left" class="w-3.5 h-3.5"></i></button>
-                  <h4 id="cycleMonthLabel" class="text-xs font-bold text-main capitalize min-w-[130px] text-center">Mês</h4>
-                  <button type="button" onclick="shiftCycleMonth(1)" class="p-1.5 rounded-lg surface-soft text-muted hover:text-main"><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i></button>
-                </div>
-                <button type="button" onclick="togglePersistentHealthCard('h-cycle-cal')" id="hMinBtn-h-cycle-cal" class="p-1.5 rounded-lg surface-soft text-muted hover:text-main" title="Minimizar/Expandir">
-                  <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
-                </button>
+                <button type="button" onclick="shiftCycleMonth(-1)" class="w-7 h-7 rounded-full surface-soft flex items-center justify-center text-muted hover:text-main cursor-pointer"><i data-lucide="chevron-left" class="w-3.5 h-3.5"></i></button>
+                <h4 id="cycleMonthLabel" class="text-xs sm:text-sm font-bold text-main capitalize">Mês</h4>
+                <button type="button" onclick="shiftCycleMonth(1)" class="w-7 h-7 rounded-full surface-soft flex items-center justify-center text-muted hover:text-main cursor-pointer"><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i></button>
               </div>
-              <div id="hCardBody-h-cycle-cal" class="space-y-3">
+              <div class="space-y-2">
                 <div class="grid grid-cols-7 gap-1 text-center text-[10px] text-muted font-semibold">
                   <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
                 </div>
-                <div id="cycleCalendarGrid" class="grid grid-cols-7 gap-1.5"></div>
-                <div class="flex flex-wrap gap-3 text-[10px] text-muted pt-1">
-                  <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span> Menstruação</span>
-                  <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-dashed border-rose-400"></span> Próxima (estimativa)</span>
-                  <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400/70"></span> Ovulação estimada</span>
-                  <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span> Sintoma/Nota</span>
-                </div>
+                <div id="cycleCalendarGrid" class="grid grid-cols-7 gap-1"></div>
               </div>
-            </section>
-
-            <!-- Editor do Dia Selecionado + Histórico -->
-            <section class="glass-card p-4 lg:col-span-5 space-y-3" data-health-card="h-cycle-hist">
-              <div class="flex items-center justify-between gap-2">
-                <h4 class="text-xs font-bold text-main flex items-center gap-1.5">
-                  <i data-lucide="notebook-pen" class="w-3.5 h-3.5 text-rose-400"></i> Dia & Histórico Mensal
-                </h4>
-                <button type="button" onclick="togglePersistentHealthCard('h-cycle-hist')" id="hMinBtn-h-cycle-hist" class="p-1.5 rounded-lg surface-soft text-muted hover:text-main" title="Minimizar/Expandir">
-                  <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
-              <div id="hCardBody-h-cycle-hist" class="space-y-3">
-                <div id="cycleDayEditor" class="p-3 rounded-xl surface-soft space-y-2.5"></div>
-                <div class="space-y-1.5">
-                  <span class="text-[10px] uppercase tracking-wider font-bold text-muted block">Ciclos registrados</span>
-                  <div id="cycleHistoryList" class="space-y-1.5 max-h-40 overflow-y-auto pr-0.5"></div>
-                </div>
-              </div>
-            </section>
-          </div>
-        </div>
-
-        <!-- =======================================================
-             ABA 5: PROGRESSO E HISTÓRICO DE SAÚDE (SEMANA / MÊS / ANO)
-             ======================================================= -->
-        <div id="health-panel-progress" class="hidden space-y-4">
-          <section class="glass-card p-4 space-y-3.5" data-health-card="h-prog-main">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <h3 class="text-xs uppercase tracking-wider font-bold text-main flex items-center gap-1.5">
-                  <i data-lucide="trending-up" class="w-4 h-4 text-emerald-400"></i> Evolução & Histórico de Saúde
-                </h3>
-                <span id="hCardSummary-h-prog-main" class="hidden text-[11px] text-muted truncate"></span>
-              </div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <div id="healthProgPeriodBtns" class="flex gap-1 surface-soft p-0.5 rounded-full">
-                  <button type="button" onclick="setHealthProgressPeriod('week')" data-hp="week" class="px-3 py-1 rounded-full text-[11px] font-semibold btn-accent">Semana</button>
-                  <button type="button" onclick="setHealthProgressPeriod('month')" data-hp="month" class="px-3 py-1 rounded-full text-[11px] font-semibold text-muted">Mês</button>
-                  <button type="button" onclick="setHealthProgressPeriod('year')" data-hp="year" class="px-3 py-1 rounded-full text-[11px] font-semibold text-muted">Ano</button>
-                </div>
-                <button type="button" onclick="togglePersistentHealthCard('h-prog-main')" id="hMinBtn-h-prog-main" class="p-1.5 rounded-lg surface-soft text-muted hover:text-main" title="Minimizar/Expandir">
-                  <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
-                </button>
+              <div class="flex flex-wrap gap-2.5 text-[10px] text-muted pt-2 border-t" style="border-color: var(--border-card);">
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span> Menstruação</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-purple-400/50"></span> Fase fértil</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span> Ovulação</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-current"></span> Hoje</span>
               </div>
             </div>
 
-            <div id="hCardBody-h-prog-main" class="space-y-3.5">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-[10.5px] text-muted mr-1">Exibir gráficos:</span>
-                <div id="healthProgMetricToggles" class="flex flex-wrap gap-1.5"></div>
-              </div>
-              <div id="healthProgressChartsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5"></div>
+            <!-- Fase Atual + Recomendações -->
+            <div id="cyclePhasePanel" class="lg:col-span-4 glass-card p-4 space-y-3 flex flex-col justify-between"></div>
+
+            <!-- Registros Diários (Sintomas, Humor, Observações) -->
+            <div class="lg:col-span-4 glass-card p-4 space-y-3">
+              <div id="cycleDayEditor" class="space-y-3"></div>
             </div>
           </section>
+
+          <!-- 3. Histórico & Regularidade + Últimos Ciclos -->
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+            <div id="cycleRegularityCard" class="lg:col-span-7 glass-card p-4 space-y-3"></div>
+            <div class="lg:col-span-5 glass-card p-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-xs font-bold text-main flex items-center gap-1.5">
+                  <i data-lucide="calendar-clock" class="w-3.5 h-3.5 text-accent"></i> Últimos ciclos
+                </h4>
+                <span id="cycleHistoryCountBadge" class="text-[10.5px] text-muted">0 registrados</span>
+              </div>
+              <div id="cycleHistoryList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-40 overflow-y-auto pr-0.5"></div>
+            </div>
+          </section>
+
+          <!-- 4. Linha do Tempo Visual das Fases do Ciclo -->
+          <section id="cycleTimelineCard" class="glass-card p-4 space-y-2.5"></section>
         </div>
       </main>
+
+      <!-- MODAL: MODELOS E DUPLICAÇÃO DE TREINOS -->
+      <div id="workoutTemplatesModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('workoutTemplatesModal')">
+        <div class="glass-card w-full max-w-lg max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+          <div class="px-5 py-3.5 border-b flex items-center justify-between gap-2" style="border-color: var(--border-card);">
+            <h3 class="text-sm font-bold text-main flex items-center gap-2"><i data-lucide="layers" class="w-4 h-4 text-accent"></i> Modelos de Treino Reutilizáveis</h3>
+            <button type="button" onclick="closeModal('workoutTemplatesModal')" class="w-7 h-7 rounded-full surface-soft flex items-center justify-center text-muted hover:text-main cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div id="workoutTemplatesBody" class="p-4 overflow-y-auto space-y-3 text-xs"></div>
+        </div>
+      </div>
 
       <!-- ÁREA 5: METAS E OBJETIVOS -->
       <main id="view-goals" class="hidden space-y-4">
@@ -8817,8 +8711,12 @@
       const homeWaterBarEl = document.getElementById('homeWaterBar');
       const homeWaterCupsEl = document.getElementById('homeWaterCups');
       if (homeWaterPctEl) homeWaterPctEl.textContent = `${waterPct}%`;
-      if (homeWaterValEl) homeWaterValEl.textContent = `${(waterMl / 1000).toFixed(1)}`;
-      if (homeWaterGoalEl) homeWaterGoalEl.textContent = `${(waterGoal / 1000).toFixed(1)} L`;
+      const fmtWaterL = (ml) => {
+        const s = (Math.max(0, Number(ml) || 0) / 1000).toFixed(2).replace(/\.?0+$/, '');
+        return s || '0';
+      };
+      if (homeWaterValEl) homeWaterValEl.textContent = fmtWaterL(waterMl);
+      if (homeWaterGoalEl) homeWaterGoalEl.textContent = `${fmtWaterL(waterGoal)} L`;
       if (homeWaterBarEl) homeWaterBarEl.style.width = `${waterPct}%`;
       if (homeWaterCupsEl) homeWaterCupsEl.innerHTML = buildWaterCupsHtml(waterMl, waterGoal, 5);
 
@@ -10116,13 +10014,13 @@
       state.habits.forEach(h => {
         const matchSc = state.health.selfcare.find(s => s.id === h.id || String(s.title || '').trim().toLowerCase() === String(h.label || '').trim().toLowerCase());
         const doneDates = Object.assign({}, matchSc?.doneDates || {}, h.doneDates || {});
-        if (h.done || matchSc?.done) doneDates[todayIso] = true;
+        const doneToday = Boolean(doneDates[todayIso]);
         addMerged({
           id: h.id || matchSc?.id || uid(),
           label: h.label || matchSc?.title || 'Hábito',
           icon: h.icon || matchSc?.icon || '',
           freq: matchSc?.freq || h.freq || 'daily',
-          done: !!doneDates[todayIso],
+          done: doneToday,
           doneDates
         });
       });
@@ -16165,24 +16063,37 @@
   function switchHealthSub(sub) {
     const h = ensureHealthState();
     if (sub === 'cycle' && !h.cycleEnabled) sub = 'overview';
-    if (sub === 'selfcare') sub = 'overview';
+    if (sub === 'selfcare' || sub === 'progress') sub = 'overview';
     currentHealthSub = sub || 'overview';
-    ['overview', 'planner', 'body', 'cycle', 'progress'].forEach(s => {
+    ['overview', 'planner', 'body', 'cycle'].forEach(s => {
       const panel = document.getElementById(`health-panel-${s}`);
       const btn = document.getElementById(`hsub-${s}`);
       if (panel) panel.classList.toggle('hidden', s !== currentHealthSub);
       if (btn) {
         btn.className = s === currentHealthSub
-          ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap btn-accent'
-          : 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap text-muted hover:text-main';
+          ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap btn-accent cursor-pointer'
+          : 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap text-muted hover:text-main cursor-pointer';
       }
     });
+    const ovCtrl = document.getElementById('healthOverviewPeriodControls');
+    if (ovCtrl) ovCtrl.classList.toggle('hidden', currentHealthSub !== 'overview');
+    const titleMap = {
+      overview: ['Saúde e Fitness', 'Acompanhe seu progresso, mantenha a consistência e evolua com equilíbrio.'],
+      planner: ['Treinos', 'Planeje, execute e acompanhe seus treinos semanais com organização e evolução.'],
+      body: ['Medidas e Perfil Corporal', 'Registre peso, circunferências e acompanhe sua evolução corporal com clareza.'],
+      cycle: ['Ciclo Menstrual', 'Acompanhe seu ciclo, registre sintomas, analise padrões e cuide do seu bem-estar em cada fase.']
+    };
+    const [tTitle, tSub] = titleMap[currentHealthSub] || titleMap.overview;
+    const hT = document.getElementById('healthSectionMainTitle');
+    const hS = document.getElementById('healthSectionMainSub');
+    if (hT) hT.textContent = tTitle;
+    if (hS) hS.textContent = tSub;
+
     applyHealthCycleVisibility();
     if (currentHealthSub === 'overview') renderHealth();
     else if (currentHealthSub === 'planner') renderHealthPlanner();
     else if (currentHealthSub === 'body') renderHealthBody();
     else if (currentHealthSub === 'cycle') renderHealthCycle();
-    else if (currentHealthSub === 'progress') renderHealthProgressTab();
     applyHealthCollapsedCards();
     if (window.lucide) lucide.createIcons();
   }
@@ -16209,7 +16120,8 @@
     syncTodayWaterLog(h);
     saveState();
     renderHealth();
-    renderHomeExtras();
+    if (typeof renderHome === 'function') renderHome();
+    else renderHomeExtras();
     if (currentHealthDetailType === 'water') renderHealthDetailModal();
     if (window.lucide) lucide.createIcons();
     showToast(`+${amount} ml de água registrados!`);
@@ -16415,7 +16327,8 @@
     });
     saveState();
     renderHealth();
-    renderHomeExtras();
+    if (typeof renderHome === 'function') renderHome();
+    else renderHomeExtras();
   }
 
   function setSleepQuality(q) {
@@ -16471,13 +16384,19 @@
     tipEl.textContent = tip;
   }
 
+  function getTodayLoggedSleepMinutes(hObj) {
+    const h = hObj || ensureHealthState();
+    return h.sleepLoggedToday ? calcSleepMinutes(h.sleepStart, h.sleepEnd) : 0;
+  }
+
   function calcSleepUI() {
     const h = ensureHealthState();
-    const mins = calcSleepMinutes();
+    const logged = !!h.sleepLoggedToday;
+    const mins = getTodayLoggedSleepMinutes(h);
     const goalMins = Math.max(60, (Number(h.sleepGoal) || 8) * 60);
     const txt = document.getElementById('sleepHoursText');
     const ring = document.getElementById('sleepRing');
-    if (txt) txt.textContent = fmtSleepHM(mins);
+    if (txt) txt.textContent = logged ? fmtSleepHM(mins) : '--:--';
     if (ring) ring.style.strokeDashoffset = 263.89 * (1 - Math.min(1, mins / goalMins));
   }
 
@@ -16541,7 +16460,8 @@
     saveState();
     renderHealth();
     renderHealthPlanner();
-    renderHomeExtras();
+    if (typeof renderHome === 'function') renderHome();
+    else renderHomeExtras();
     if (window.lucide) lucide.createIcons();
   }
 
@@ -16570,7 +16490,8 @@
     saveState();
     renderHealthPlanner();
     renderHealth();
-    renderHomeExtras();
+    if (typeof renderHome === 'function') renderHome();
+    else renderHomeExtras();
     showToast(`Treino de ${item.day} salvo${item.time && item.time !== 'Livre' ? ` às ${item.time}h` : ''}!`);
     closeModal('healthDetailModal');
   }
@@ -17486,7 +17407,9 @@
     const sAvg30 = getSleepPeriodAvg(30);
     setTxt('sleepAvg7d', sAvg7 ? fmtSleepHM(sAvg7.minutes) : '--');
     setTxt('sleepAvg30d', sAvg30 ? fmtSleepHM(sAvg30.minutes) : '--');
-    setTxt('hCardSummary-h-sleep', `${fmtSleepHM(calcSleepMinutes())} • Qualidade ${h.sleepQuality || 0}/5`);
+    const loggedSleepMins = getTodayLoggedSleepMinutes(h);
+    const loggedSleepStr = h.sleepLoggedToday ? fmtSleepHM(loggedSleepMins) : '--:--';
+    setTxt('hCardSummary-h-sleep', `${loggedSleepStr} • Qualidade ${h.sleepQuality || 0}/5`);
 
     const qBtns = document.getElementById('sleepQualityBtns');
     if (qBtns) {
@@ -17583,7 +17506,7 @@
         </button>
         <button type="button" onclick="openHealthDetailModal('sleep')" class="text-left p-2.5 rounded-xl surface-soft hover:opacity-90 transition space-y-0.5">
           <span class="text-[10.5px] uppercase tracking-wider text-muted font-semibold block">Sono</span>
-          <strong class="text-base font-extrabold text-main tabular-nums">${fmtSleepHM(calcSleepMinutes())}</strong>
+          <strong class="text-base font-extrabold text-main tabular-nums">${loggedSleepStr}</strong>
           <span class="text-[11px] text-muted block truncate">Qualidade: ${h.sleepQuality || 0}/5 ★</span>
         </button>
         <button type="button" onclick="switchHealthSub('planner')" class="text-left p-2.5 rounded-xl surface-soft hover:opacity-90 transition space-y-0.5">
@@ -17612,7 +17535,7 @@
     }
 
     const wkPct = Math.min(100, Math.round((wDone / Math.max(1, workoutGoal)) * 100));
-    const sleepPct = Math.min(100, Math.round((calcSleepMinutes() / (sleepGoal * 60)) * 100));
+    const sleepPct = Math.min(100, Math.round((loggedSleepMins / (sleepGoal * 60)) * 100));
     const stripEl = document.getElementById('healthWeeklyGoalsStrip');
     if (stripEl) {
       stripEl.innerHTML = `
@@ -17630,7 +17553,7 @@
         </div>
       `;
     }
-    setTxt('hCardSummary-h-summary', `Água ${waterPct}% • Sono ${fmtSleepHM(calcSleepMinutes())} • Treinos ${wDone}/${workoutGoal}`);
+    setTxt('hCardSummary-h-summary', `Água ${waterPct}% • Sono ${loggedSleepStr} • Treinos ${wDone}/${workoutGoal}`);
 
     // Dicas & Assistente Inteligente (dados reais, sem diagnóstico médico)
     const tips = [];
@@ -18164,6 +18087,7 @@
     }
     if (section === 'selfcare' || section === 'all') {
       h.selfcare = [];
+      state.habits = [];
     }
     if (section === 'body' || section === 'all') {
       h.bodyAssessments = [];
@@ -18192,7 +18116,8 @@
     renderHealthBody();
     renderHealthCycle();
     renderHealthProgressTab();
-    renderHomeExtras();
+    if (typeof renderHome === 'function') renderHome();
+    else renderHomeExtras();
     if (window.lucide) lucide.createIcons();
     showToast(`Registros zerados (${section === 'all' ? 'Saúde completa' : section})!`);
   }
@@ -23295,6 +23220,1270 @@
         showToast('Nenhum item válido para aplicar.');
       }
     }
+
+    // =========================================================================
+    // REESTRUTURAÇÃO COMPLETA — SAÚDE E FITNESS (VISÃO GERAL, TREINOS, CICLO)
+    // =========================================================================
+    let healthOvMode = 'month'; // 'month' | 'year'
+    let healthOvDate = new Date();
+    let workoutViewMode = 'week'; // 'week' | 'month' | 'list'
+    let workoutWeekOffset = 0;
+    let selectedWorkoutDayIdx = (new Date().getDay() + 6) % 7; // 0=Seg..6=Dom
+    let selectedCycleDayIso = toIsoDateLocal(new Date());
+
+    function setHealthOverviewMode(mode) {
+      healthOvMode = mode === 'year' ? 'year' : 'month';
+      const bM = document.getElementById('hOvModeMonth');
+      const bY = document.getElementById('hOvModeYear');
+      if (bM) bM.className = healthOvMode === 'month'
+        ? 'px-3 py-1 rounded-full text-xs font-semibold btn-accent transition cursor-pointer flex items-center gap-1.5'
+        : 'px-3 py-1 rounded-full text-xs font-semibold text-muted hover:text-main transition cursor-pointer flex items-center gap-1.5';
+      if (bY) bY.className = healthOvMode === 'year'
+        ? 'px-3 py-1 rounded-full text-xs font-semibold btn-accent transition cursor-pointer flex items-center gap-1.5'
+        : 'px-3 py-1 rounded-full text-xs font-semibold text-muted hover:text-main transition cursor-pointer flex items-center gap-1.5';
+      renderHealthAnalyticsOverview();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function shiftHealthOverviewPeriod(delta) {
+      const d = new Date(healthOvDate);
+      if (healthOvMode === 'year') d.setFullYear(d.getFullYear() + delta);
+      else d.setMonth(d.getMonth() + delta);
+      healthOvDate = d;
+      renderHealthAnalyticsOverview();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function getHealthDaySnapshot(iso, h) {
+      const todayIso = toIsoDateLocal(new Date());
+      const logs = state.dailyLogs || {};
+      const dl = logs[iso] || {};
+      const waterGoal = Math.max(500, Number(h.waterGoal) || 2500);
+      const sleepGoalMin = Math.max(60, (Number(h.sleepGoal) || 8) * 60);
+
+      // Água
+      let waterMl = 0;
+      if (iso === todayIso) waterMl = Math.max(0, Number(h.waterMl) || 0);
+      else {
+        const dayWaterLogs = (h.waterLogs || []).filter(x => x.date === iso).reduce((a, x) => a + (Number(x.ml) || 0), 0);
+        waterMl = Math.max(dayWaterLogs, Number(dl.waterMl) || 0);
+      }
+      const waterPct = waterMl > 0 ? Math.min(100, Math.round((waterMl / waterGoal) * 100)) : null;
+
+      // Sono
+      let sleepMin = 0, sleepQ = 0;
+      if (iso === todayIso && h.sleepLoggedToday) {
+        sleepMin = calcSleepMinutes(h.sleepStart, h.sleepEnd);
+        sleepQ = Number(h.sleepQuality) || 0;
+      } else {
+        const sh = (h.sleepHistory || []).find(x => x.date === iso);
+        if (sh) { sleepMin = Number(sh.minutes) || 0; sleepQ = Number(sh.quality) || 0; }
+        else if (Number(dl.sleepMinutes) > 0) { sleepMin = Number(dl.sleepMinutes); sleepQ = Number(dl.sleepQuality) || 0; }
+      }
+      const sleepPct = sleepMin > 0 ? Math.min(100, Math.round((sleepMin / sleepGoalMin) * 100)) : null;
+
+      // Hábitos & Autocuidado
+      const habits = Array.isArray(state.habits) ? state.habits : [];
+      const selfcare = Array.isArray(h.selfcare) ? h.selfcare : [];
+      const habitsDone = habits.filter(x => x.doneDates && x.doneDates[iso]).length;
+      const scDone = selfcare.filter(x => x.doneDates && x.doneDates[iso]).length;
+      const habitsPct = habits.length && habitsDone > 0 ? Math.round((habitsDone / habits.length) * 100) : (habits.length && iso === todayIso && habits.some(x => x.done) ? Math.round((habits.filter(x => x.done).length / habits.length) * 100) : null);
+      const scPct = selfcare.length && scDone > 0 ? Math.round((scDone / selfcare.length) * 100) : (selfcare.length && iso === todayIso && selfcare.some(x => x.done) ? Math.round((selfcare.filter(x => x.done).length / selfcare.length) * 100) : null);
+
+      // Treino
+      const hadWorkout = (h.workoutHistory || []).some(w => w.date === iso)
+        || (iso === todayIso && Boolean(h.workoutPlan?.[(new Date().getDay() + 6) % 7]?.done));
+
+      const scores = [waterPct, sleepPct, habitsPct, scPct, hadWorkout ? 100 : null].filter(v => v !== null);
+      const overall = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null;
+      return { iso, waterMl, waterPct, sleepMin, sleepQ, sleepPct, habitsDone, habitsTot: habits.length, habitsPct, scDone, scTot: selfcare.length, scPct, hadWorkout, overall };
+    }
+
+    function computeHealthPeriodStats(mode, refDate, h) {
+      const year = refDate.getFullYear();
+      const month = refDate.getMonth();
+      const todayIso = toIsoDateLocal(new Date());
+      const days = [];
+      if (mode === 'month') {
+        const lastDay = new Date(year, month + 1, 0).getDate();
+        for (let d = 1; d <= lastDay; d++) {
+          const iso = toIsoDateLocal(new Date(year, month, d));
+          if (iso <= todayIso) days.push(getHealthDaySnapshot(iso, h));
+        }
+      } else {
+        for (let m = 0; m < 12; m++) {
+          const lastDay = new Date(year, m + 1, 0).getDate();
+          for (let d = 1; d <= lastDay; d++) {
+            const iso = toIsoDateLocal(new Date(year, m, d));
+            if (iso <= todayIso) days.push(getHealthDaySnapshot(iso, h));
+          }
+        }
+      }
+
+      const avgOrNull = (arr) => arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : null;
+      const waterDays = days.filter(d => d.waterPct !== null);
+      const sleepDays = days.filter(d => d.sleepPct !== null);
+      const habitDays = days.filter(d => d.habitsPct !== null);
+      const scDays = days.filter(d => d.scPct !== null);
+      const workoutDays = days.filter(d => d.hadWorkout);
+      const activeDays = days.filter(d => d.overall !== null);
+
+      const wkGoalPerWeek = Math.max(1, Number(h.workoutGoal) || 4);
+      const expectedWorkouts = mode === 'month'
+        ? Math.max(1, Math.round((Math.max(7, days.length) / 7) * wkGoalPerWeek))
+        : Math.max(1, Math.round((Math.max(7, days.length) / 7) * wkGoalPerWeek));
+      const workoutPct = workoutDays.length ? Math.min(100, Math.round((workoutDays.length / expectedWorkouts) * 100)) : null;
+
+      const waterPct = avgOrNull(waterDays.map(d => d.waterPct));
+      const waterAvgMl = waterDays.length ? Math.round(waterDays.reduce((a, d) => a + d.waterMl, 0) / waterDays.length) : 0;
+      const sleepPct = avgOrNull(sleepDays.map(d => d.sleepPct));
+      const sleepAvgMin = sleepDays.length ? Math.round(sleepDays.reduce((a, d) => a + d.sleepMin, 0) / sleepDays.length) : 0;
+      const habitsPct = avgOrNull(habitDays.map(d => d.habitsPct));
+      const habitsDoneSum = habitDays.reduce((a, d) => a + d.habitsDone, 0);
+      const habitsTotSum = habitDays.reduce((a, d) => a + d.habitsTot, 0);
+      const scPct = avgOrNull(scDays.map(d => d.scPct));
+      const scDoneSum = scDays.reduce((a, d) => a + d.scDone, 0);
+      const scTotSum = scDays.reduce((a, d) => a + d.scTot, 0);
+
+      const areaScores = [workoutPct, waterPct, sleepPct, habitsPct, scPct].filter(v => v !== null);
+      const overallPct = areaScores.length ? Math.round(areaScores.reduce((a, b) => a + b, 0) / areaScores.length) : null;
+
+      return {
+        days, activeDays, overallPct,
+        workoutPct, workoutsDone: workoutDays.length, expectedWorkouts,
+        waterPct, waterAvgMl,
+        sleepPct, sleepAvgMin,
+        habitsPct, habitsDoneSum, habitsTotSum,
+        scPct, scDoneSum, scTotSum
+      };
+    }
+
+    function selectHealthConsistencyDay(iso) {
+      const el = document.getElementById('healthOvSelectedDayInfo');
+      if (!el) return;
+      const h = ensureHealthState();
+      const s = getHealthDaySnapshot(iso, h);
+      const dt = new Date(iso + 'T00:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
+      if (s.overall === null) {
+        el.textContent = `${dt}: sem registros`;
+        return;
+      }
+      const parts = [];
+      if (s.waterMl > 0) parts.push(`Água ${(s.waterMl / 1000).toFixed(2).replace(/\.?0+$/, '')}L`);
+      if (s.sleepMin > 0) parts.push(`Sono ${fmtSleepHM(s.sleepMin)}`);
+      if (s.hadWorkout) parts.push('Treino ✓');
+      if (s.habitsDone > 0) parts.push(`Hábitos ${s.habitsDone}/${s.habitsTot}`);
+      el.textContent = `${dt}: ${parts.join(' • ') || `${s.overall}%`}`;
+    }
+
+    function renderHealthAnalyticsOverview() {
+      const kpiWrap = document.getElementById('healthAnalyticsKpis');
+      if (!kpiWrap) return;
+      const h = ensureHealthState();
+      const ref = healthOvDate || new Date();
+      const stats = computeHealthPeriodStats(healthOvMode, ref, h);
+
+      // Período anterior para comparação real
+      const prevDate = new Date(ref);
+      if (healthOvMode === 'year') prevDate.setFullYear(prevDate.getFullYear() - 1);
+      else prevDate.setMonth(prevDate.getMonth() - 1);
+      const prevStats = computeHealthPeriodStats(healthOvMode, prevDate, h);
+
+      // Labels do cabeçalho
+      const lbl = document.getElementById('healthOvPeriodLabel');
+      if (lbl) {
+        lbl.textContent = healthOvMode === 'year'
+          ? String(ref.getFullYear())
+          : ref.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+      }
+      const titleEl = document.getElementById('healthOvOverallTitle');
+      if (titleEl) {
+        titleEl.innerHTML = `<i data-lucide="target" class="w-4 h-4 text-accent"></i> Progresso geral ${healthOvMode === 'year' ? 'do ano' : 'do mês'}`;
+      }
+      const consTitle = document.getElementById('healthOvConsistencyTitle');
+      if (consTitle) {
+        consTitle.innerHTML = `<i data-lucide="calendar-check" class="w-4 h-4 text-accent"></i> ${healthOvMode === 'year' ? 'Consistência anual' : 'Consistência mensal'}`;
+      }
+      const lineSub = document.getElementById('healthOvLineChartSub');
+      if (lineSub) lineSub.textContent = healthOvMode === 'year' ? 'Meses do ano (Jan–Dez)' : 'Semanas do mês';
+
+      // 1. Cinco KPI Ring Cards
+      const kpiCards = [
+        { label: 'Treinos', icon: 'dumbbell', pct: stats.workoutPct, sub: stats.workoutsDone ? `${stats.workoutsDone} de ${stats.expectedWorkouts} treinos` : 'Não registrado', onClick: "switchHealthSub('planner')" },
+        { label: 'Hidratação', icon: 'droplets', pct: stats.waterPct, sub: stats.waterAvgMl ? `${(stats.waterAvgMl / 1000).toFixed(2).replace(/\.?0+$/, '')} L / dia (média)` : 'Não registrado', onClick: "openHealthDetailModal('water')" },
+        { label: 'Sono', icon: 'moon', pct: stats.sleepPct, sub: stats.sleepAvgMin ? `${fmtSleepHM(stats.sleepAvgMin)} (média)` : 'Não registrado', onClick: "openHealthDetailModal('sleep')" },
+        { label: 'Hábitos', icon: 'check-circle-2', pct: stats.habitsPct, sub: stats.habitsTotSum ? `${stats.habitsDoneSum} de ${stats.habitsTotSum} ações` : 'Não registrado', onClick: "openHealthDetailModal('selfcare')" },
+        { label: 'Autocuidado', icon: 'sparkles', pct: stats.scPct, sub: stats.scTotSum ? `${stats.scDoneSum} de ${stats.scTotSum} registros` : 'Não registrado', onClick: "openHealthDetailModal('selfcare')" }
+      ];
+      kpiWrap.innerHTML = kpiCards.map(c => {
+        const val = c.pct !== null ? `${c.pct}%` : '—';
+        const dash = 113.1 - (113.1 * (c.pct || 0)) / 100;
+        return `
+          <button type="button" onclick="${c.onClick}" class="glass-card p-3.5 text-left flex items-center justify-between gap-2 hover:border-accent border border-transparent transition cursor-pointer">
+            <div class="min-w-0 space-y-1">
+              <span class="text-[11px] font-semibold text-muted flex items-center gap-1.5">
+                <i data-lucide="${c.icon}" class="w-3.5 h-3.5 text-accent shrink-0"></i>
+                <span class="truncate">${c.label}</span>
+              </span>
+              <strong class="text-xl sm:text-2xl font-extrabold text-main tabular-nums leading-none block">${val}</strong>
+              <span class="text-[10.5px] text-muted block truncate">${c.sub}</span>
+            </div>
+            <div class="relative w-12 h-12 shrink-0 flex items-center justify-center">
+              <svg class="w-12 h-12 -rotate-90" viewBox="0 0 44 44" aria-hidden="true">
+                <circle cx="22" cy="22" r="18" fill="none" stroke="var(--surface-soft)" stroke-width="4"></circle>
+                <circle cx="22" cy="22" r="18" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"
+                  stroke-dasharray="113.1" stroke-dashoffset="${dash.toFixed(1)}"></circle>
+              </svg>
+              <i data-lucide="${c.icon}" class="w-4 h-4 text-muted absolute"></i>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // 2. Progresso Geral
+      const ovPctEl = document.getElementById('healthOvOverallPct');
+      const ovBarEl = document.getElementById('healthOvOverallBar');
+      const ovDaysEl = document.getElementById('healthOvDaysLoggedBadge');
+      const ovDeltaEl = document.getElementById('healthOvDeltaBadge');
+      if (ovPctEl) ovPctEl.textContent = stats.overallPct !== null ? `${stats.overallPct}%` : '—';
+      if (ovBarEl) ovBarEl.style.width = `${stats.overallPct || 0}%`;
+      if (ovDaysEl) ovDaysEl.textContent = `${stats.activeDays.length} ${stats.activeDays.length === 1 ? 'dia registrado' : 'dias registrados'}`;
+      if (ovDeltaEl) {
+        if (stats.overallPct !== null && prevStats.overallPct !== null) {
+          const diff = stats.overallPct - prevStats.overallPct;
+          ovDeltaEl.textContent = `${diff >= 0 ? '↑ +' : '↓ '}${diff}% vs. ${healthOvMode === 'year' ? 'ano anterior' : 'mês anterior'}`;
+        } else if (stats.overallPct !== null) {
+          ovDeltaEl.textContent = `${stats.activeDays.length} dia(s) com dados reais`;
+        } else {
+          ovDeltaEl.textContent = 'Aguardando registros em Hoje';
+        }
+      }
+
+      // 3. Evolução por Área (SVG Multi-line)
+      const lineEl = document.getElementById('healthOvLineChart');
+      if (lineEl) {
+        const buckets = [];
+        if (healthOvMode === 'month') {
+          for (let w = 0; w < 5; w++) {
+            const slice = stats.days.filter(d => {
+              const dayNum = parseInt(d.iso.slice(8, 10), 10);
+              return dayNum >= w * 7 + 1 && dayNum <= (w + 1) * 7;
+            });
+            const avg = (fn) => {
+              const vs = slice.map(fn).filter(v => v !== null);
+              return vs.length ? Math.round(vs.reduce((a, b) => a + b, 0) / vs.length) : null;
+            };
+            buckets.push({
+              label: `Sem ${w + 1}`,
+              water: avg(d => d.waterPct),
+              sleep: avg(d => d.sleepPct),
+              habits: avg(d => d.habitsPct),
+              workout: slice.length ? (slice.some(d => d.hadWorkout) ? Math.min(100, Math.round((slice.filter(d => d.hadWorkout).length / Math.max(1, h.workoutGoal || 4)) * 100)) : null) : null
+            });
+          }
+        } else {
+          const monthsShort = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+          for (let m = 0; m < 12; m++) {
+            const mm = String(m + 1).padStart(2, '0');
+            const slice = stats.days.filter(d => d.iso.slice(5, 7) === mm);
+            const avg = (fn) => {
+              const vs = slice.map(fn).filter(v => v !== null);
+              return vs.length ? Math.round(vs.reduce((a, b) => a + b, 0) / vs.length) : null;
+            };
+            buckets.push({
+              label: monthsShort[m],
+              water: avg(d => d.waterPct),
+              sleep: avg(d => d.sleepPct),
+              habits: avg(d => d.habitsPct),
+              workout: slice.some(d => d.hadWorkout) ? Math.min(100, Math.round((slice.filter(d => d.hadWorkout).length / Math.max(1, (h.workoutGoal || 4) * 4)) * 100)) : null
+            });
+          }
+        }
+
+        const series = [
+          { key: 'workout', name: 'Treinos', color: 'var(--accent)', val: stats.workoutPct },
+          { key: 'water', name: 'Hidratação', color: '#60a5fa', val: stats.waterPct },
+          { key: 'sleep', name: 'Sono', color: '#a78bfa', val: stats.sleepPct },
+          { key: 'habits', name: 'Hábitos', color: '#34d399', val: stats.habitsPct }
+        ];
+        const hasAnyPoint = buckets.some(b => series.some(s => b[s.key] !== null));
+        if (!hasAnyPoint) {
+          lineEl.innerHTML = `<div class="h-32 rounded-xl surface-soft flex items-center justify-center text-xs text-muted px-4 text-center">Registre água, sono, hábitos ou treinos para visualizar a curva de evolução do período.</div>`;
+        } else {
+          const W = 420, H = 132, padL = 28, padR = 12, padT = 10, padB = 22;
+          const stepX = buckets.length > 1 ? (W - padL - padR) / (buckets.length - 1) : 0;
+          const yOf = (v) => padT + (H - padT - padB) * (1 - Math.min(100, Math.max(0, v)) / 100);
+          const gridLines = [0, 50, 100].map(v => `
+            <line x1="${padL}" y1="${yOf(v)}" x2="${W - padR}" y2="${yOf(v)}" stroke="var(--border-card)" stroke-dasharray="2 3"/>
+            <text x="${padL - 5}" y="${yOf(v) + 3}" text-anchor="end" fill="var(--text-muted)" font-size="8.5">${v}%</text>
+          `).join('');
+          const xLabels = buckets.map((b, i) => `
+            <text x="${padL + i * stepX}" y="${H - 5}" text-anchor="middle" fill="var(--text-muted)" font-size="8.5">${b.label}</text>
+          `).join('');
+          const paths = series.map(s => {
+            const pts = buckets.map((b, i) => b[s.key] !== null ? { x: padL + i * stepX, y: yOf(b[s.key]) } : null).filter(Boolean);
+            if (!pts.length) return '';
+            const dAttr = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+            const dots = pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.8" fill="${s.color}"/>`).join('');
+            return `<path d="${dAttr}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>${dots}`;
+          }).join('');
+          lineEl.innerHTML = `
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+              <div class="sm:col-span-9">
+                <svg viewBox="0 0 ${W} ${H}" class="w-full h-36 overflow-visible">${gridLines}${xLabels}${paths}</svg>
+              </div>
+              <div class="sm:col-span-3 flex sm:flex-col flex-wrap gap-2 text-[11px]">
+                ${series.map(s => `
+                  <div class="flex items-center justify-between gap-2 min-w-[90px]">
+                    <span class="flex items-center gap-1.5 text-muted truncate"><span class="w-2 h-2 rounded-full shrink-0" style="background:${s.color};"></span>${s.name}</span>
+                    <strong class="text-main tabular-nums">${s.val !== null ? s.val + '%' : '—'}</strong>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      // 4. Consistência Mensal / Anual (Heatmap visual)
+      const consBody = document.getElementById('healthOvConsistencyBody');
+      if (consBody) {
+        const year = ref.getFullYear();
+        const month = ref.getMonth();
+        const totalPeriodDays = Math.max(1, stats.days.length);
+        const consistPct = Math.round((stats.activeDays.length / totalPeriodDays) * 100);
+        let gridHtml = '';
+        if (healthOvMode === 'month') {
+          const lastDay = new Date(year, month + 1, 0).getDate();
+          const firstDow = (new Date(year, month, 1).getDay() + 6) % 7; // Seg=0
+          const cells = [];
+          for (let i = 0; i < firstDow; i++) cells.push('<div></div>');
+          for (let d = 1; d <= lastDay; d++) {
+            const iso = toIsoDateLocal(new Date(year, month, d));
+            const snap = getHealthDaySnapshot(iso, h);
+            const op = snap.overall === null ? 0.14 : (snap.overall >= 75 ? 0.95 : (snap.overall >= 40 ? 0.6 : 0.35));
+            const bg = snap.overall === null ? 'var(--surface-soft)' : 'var(--accent)';
+            cells.push(`
+              <button type="button" onclick="selectHealthConsistencyDay('${iso}')" title="${d}/${month + 1}: ${snap.overall !== null ? snap.overall + '%' : 'Não registrado'}"
+                class="h-6 rounded-md text-[9.5px] font-semibold tabular-nums flex items-center justify-center transition hover:scale-105 cursor-pointer"
+                style="background: ${bg}; opacity: ${snap.overall === null ? 1 : op}; color: ${snap.overall !== null && snap.overall >= 60 ? 'var(--accent-text)' : 'var(--text-muted)'};">
+                ${d}
+              </button>
+            `);
+          }
+          gridHtml = `
+            <div class="sm:col-span-8 space-y-1">
+              <div class="grid grid-cols-7 gap-1 text-center text-[9px] text-muted font-semibold">
+                <span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span>
+              </div>
+              <div class="grid grid-cols-7 gap-1">${cells.join('')}</div>
+            </div>
+          `;
+        } else {
+          const monthsShort = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+          const mCells = monthsShort.map((mName, mIdx) => {
+            const mm = String(mIdx + 1).padStart(2, '0');
+            const mDays = stats.activeDays.filter(d => d.iso.slice(5, 7) === mm);
+            const avg = mDays.length ? Math.round(mDays.reduce((a, x) => a + x.overall, 0) / mDays.length) : null;
+            return `
+              <div class="p-2 rounded-xl surface-soft text-center space-y-0.5">
+                <span class="text-[10px] text-muted block">${mName}</span>
+                <strong class="text-xs font-bold ${avg !== null ? 'text-accent' : 'text-muted'} tabular-nums">${avg !== null ? avg + '%' : '—'}</strong>
+              </div>
+            `;
+          }).join('');
+          gridHtml = `<div class="sm:col-span-8 grid grid-cols-4 gap-1.5">${mCells}</div>`;
+        }
+        consBody.innerHTML = `
+          ${gridHtml}
+          <div class="sm:col-span-4 space-y-2">
+            <div class="p-3 rounded-2xl surface-soft">
+              <strong class="text-lg font-extrabold text-main tabular-nums block leading-tight">${stats.activeDays.length} dias</strong>
+              <span class="text-[10.5px] text-muted">de consistência registrada</span>
+            </div>
+            <div class="p-3 rounded-2xl surface-soft">
+              <strong class="text-lg font-extrabold text-accent tabular-nums block leading-tight">${consistPct}%</strong>
+              <span class="text-[10.5px] text-muted">dos dias acompanhados</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // 5. Desempenho por Área (5 Barras Verticais)
+      const barsEl = document.getElementById('healthOvCategoryBars');
+      if (barsEl) {
+        const bars = [
+          { label: 'Treinos', icon: 'dumbbell', pct: stats.workoutPct },
+          { label: 'Hidratação', icon: 'droplets', pct: stats.waterPct },
+          { label: 'Sono', icon: 'moon', pct: stats.sleepPct },
+          { label: 'Hábitos', icon: 'check-circle-2', pct: stats.habitsPct },
+          { label: 'Autocuid.', icon: 'sparkles', pct: stats.scPct }
+        ];
+        barsEl.innerHTML = bars.map((b, i) => {
+          const hPx = b.pct !== null ? Math.max(12, Math.round((b.pct / 100) * 100)) : 8;
+          const opacity = b.pct !== null ? (0.95 - i * 0.12) : 0.2;
+          return `
+            <div class="flex flex-col items-center gap-1.5">
+              <span class="text-[11px] font-bold text-main tabular-nums">${b.pct !== null ? b.pct + '%' : '—'}</span>
+              <div class="w-full h-24 rounded-xl surface-soft flex items-end overflow-hidden p-1">
+                <div class="w-full rounded-lg transition-all duration-500" style="height:${hPx}%; background: var(--accent); opacity: ${opacity};"></div>
+              </div>
+              <i data-lucide="${b.icon}" class="w-3.5 h-3.5 text-muted"></i>
+              <span class="text-[10px] text-muted font-medium truncate w-full text-center">${b.label}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 6. Evolução e Metas (5 mini cards)
+      const goalsEl = document.getElementById('healthOvGoalsSparklines');
+      if (goalsEl) {
+        const assessments = h.bodyAssessments || [];
+        const latestW = Number(h.weightKg) || (assessments.length ? Number(assessments[assessments.length - 1].weightKg) : 0);
+        const deltaW = assessments.length >= 2 ? Number(assessments[assessments.length - 1].weightKg) - Number(assessments[0].weightKg) : null;
+        const latestWaist = Number(h.waistCm) || (assessments.length ? Number(assessments[assessments.length - 1].waistCm) : 0);
+        const deltaWaist = assessments.length >= 2 && assessments[0].waistCm && assessments[assessments.length - 1].waistCm
+          ? Number(assessments[assessments.length - 1].waistCm) - Number(assessments[0].waistCm) : null;
+
+        goalsEl.innerHTML = `
+          <button type="button" onclick="switchHealthSub('body')" class="p-3 rounded-2xl surface-soft text-left space-y-1 hover:border-accent border border-transparent transition cursor-pointer">
+            <span class="text-[10.5px] text-muted flex items-center gap-1.5"><i data-lucide="scale" class="w-3.5 h-3.5 text-accent"></i> Peso</span>
+            <strong class="text-base font-extrabold text-main tabular-nums block">${latestW ? latestW.toFixed(1).replace('.', ',') + ' kg' : '—'}</strong>
+            <span class="text-[10px] text-muted block">${deltaW !== null ? `${deltaW > 0 ? '+' : ''}${deltaW.toFixed(1)} kg no histórico` : `Meta: ${h.weightGoal || 62} kg`}</span>
+          </button>
+          <button type="button" onclick="switchHealthSub('body')" class="p-3 rounded-2xl surface-soft text-left space-y-1 hover:border-accent border border-transparent transition cursor-pointer">
+            <span class="text-[10.5px] text-muted flex items-center gap-1.5"><i data-lucide="ruler" class="w-3.5 h-3.5 text-accent"></i> Medidas (cintura)</span>
+            <strong class="text-base font-extrabold text-main tabular-nums block">${latestWaist ? latestWaist + ' cm' : '—'}</strong>
+            <span class="text-[10px] text-muted block">${deltaWaist !== null ? `${deltaWaist > 0 ? '+' : ''}${deltaWaist.toFixed(1)} cm` : 'Registrar em Medidas'}</span>
+          </button>
+          <button type="button" onclick="openHealthDetailModal('sleep')" class="p-3 rounded-2xl surface-soft text-left space-y-1 hover:border-accent border border-transparent transition cursor-pointer">
+            <span class="text-[10.5px] text-muted flex items-center gap-1.5"><i data-lucide="moon" class="w-3.5 h-3.5 text-accent"></i> Sono (média)</span>
+            <strong class="text-base font-extrabold text-main tabular-nums block">${stats.sleepAvgMin ? fmtSleepHM(stats.sleepAvgMin) : '—'}</strong>
+            <span class="text-[10px] text-muted block">Meta: ${h.sleepGoal || 8}h / noite</span>
+          </button>
+          <button type="button" onclick="openHealthDetailModal('water')" class="p-3 rounded-2xl surface-soft text-left space-y-1 hover:border-accent border border-transparent transition cursor-pointer">
+            <span class="text-[10.5px] text-muted flex items-center gap-1.5"><i data-lucide="droplets" class="w-3.5 h-3.5 text-accent"></i> Hidratação (média)</span>
+            <strong class="text-base font-extrabold text-main tabular-nums block">${stats.waterAvgMl ? (stats.waterAvgMl / 1000).toFixed(2).replace(/\.?0+$/, '') + ' L / dia' : '—'}</strong>
+            <span class="text-[10px] text-muted block">Meta: ${((h.waterGoal || 2500) / 1000).toFixed(1)} L / dia</span>
+          </button>
+          <button type="button" onclick="switchHealthSub('planner')" class="p-3 rounded-2xl surface-soft text-left space-y-1.5 hover:border-accent border border-transparent transition cursor-pointer">
+            <span class="text-[10.5px] text-muted flex items-center gap-1.5"><i data-lucide="dumbbell" class="w-3.5 h-3.5 text-accent"></i> Treinos (${healthOvMode === 'year' ? 'ano' : 'mês'})</span>
+            <strong class="text-base font-extrabold text-main tabular-nums block">${stats.workoutsDone} / ${stats.expectedWorkouts}</strong>
+            <div class="h-1.5 rounded-full overflow-hidden" style="background: var(--border-card);">
+              <div class="h-full bg-accent rounded-full" style="width:${stats.workoutPct || 0}%;"></div>
+            </div>
+          </button>
+        `;
+      }
+    }
+
+    // Hook renderHealth() para sempre atualizar o novo Dashboard Analítico
+    (function hookHealthAnalyticsIntoRenderHealth() {
+      if (typeof renderHealth === 'function') {
+        const origRenderHealth = renderHealth;
+        window.renderHealth = function() {
+          origRenderHealth.apply(this, arguments);
+          renderHealthAnalyticsOverview();
+          if (window.lucide) lucide.createIcons();
+        };
+      }
+    })();
+
+    // ---- ABA 2: TREINOS INTELIGENTES (SEMANA / MÊS / LISTA + ETAPAS + MODELOS) ----
+    function setWorkoutViewMode(mode) {
+      workoutViewMode = ['week', 'month', 'list'].includes(mode) ? mode : 'week';
+      ['week', 'month', 'list'].forEach(m => {
+        const b = document.getElementById(`wViewBtn-${m}`);
+        if (!b) return;
+        b.className = m === workoutViewMode
+          ? 'px-3 py-1.5 rounded-full text-xs font-semibold btn-accent transition cursor-pointer flex items-center gap-1.5'
+          : 'px-3 py-1.5 rounded-full text-xs font-semibold text-muted hover:text-main transition cursor-pointer flex items-center gap-1.5';
+      });
+      renderHealthPlanner();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function shiftWorkoutWeekOffset(delta) {
+      workoutWeekOffset += delta;
+      renderHealthPlanner();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function selectWorkoutDay(idx) {
+      selectedWorkoutDayIdx = Math.max(0, Math.min(6, Number(idx) || 0));
+      renderHealthPlanner();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function getWorkoutWeekDates(offsetWeeks = 0) {
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      const dow = (now.getDay() + 6) % 7; // Seg=0
+      const monday = new Date(now);
+      monday.setDate(now.getDate() - dow + offsetWeeks * 7);
+      return Array.from({ length: 7 }, (_, i) => {
+        const d = new Date(monday);
+        d.setDate(monday.getDate() + i);
+        return { date: d, iso: toIsoDateLocal(d), ddmm: `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}` };
+      });
+    }
+
+    function ensureWorkoutStages(item) {
+      if (!item.stages || typeof item.stages !== 'object') {
+        item.stages = { warmup: false, main: false, stretch: false };
+      }
+      return item.stages;
+    }
+
+    function toggleWorkoutStageDone(dayIdx, stageKey) {
+      const h = ensureHealthState();
+      const item = h.workoutPlan[dayIdx];
+      if (!item) return;
+      const st = ensureWorkoutStages(item);
+      st[stageKey] = !st[stageKey];
+      saveState();
+      renderHealthPlanner();
+    }
+
+    function toggleWorkoutExerciseDone(dayIdx, exIdx) {
+      const h = ensureHealthState();
+      const item = h.workoutPlan[dayIdx];
+      if (!item || !Array.isArray(item.exercises) || !item.exercises[exIdx]) return;
+      item.exercises[exIdx].done = !item.exercises[exIdx].done;
+      saveState();
+      renderHealthPlanner();
+    }
+
+    function markWorkoutDayAsRest(dayIdx) {
+      const h = ensureHealthState();
+      const item = h.workoutPlan[dayIdx];
+      if (!item) return;
+      item.isRest = !item.isRest;
+      if (item.isRest) { item.title = 'Descanso'; item.duration = 0; }
+      else if (item.title === 'Descanso') { item.title = 'Treino'; item.duration = 60; }
+      saveState();
+      renderHealthPlanner();
+      if (typeof renderHome === 'function') renderHome();
+      showToast(item.isRest ? `${item.day} marcado como dia de descanso.` : `${item.day} reativado para treino.`);
+    }
+
+    function duplicateWorkoutToDay(fromIdx) {
+      const h = ensureHealthState();
+      const src = h.workoutPlan[fromIdx];
+      if (!src) return;
+      const dayNames = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+      const targetStr = prompt(`Duplicar "${src.title || src.day}" para qual dia? (Seg, Ter, Qua, Qui, Sex, Sáb, Dom):`, dayNames[(fromIdx + 1) % 7]);
+      if (!targetStr) return;
+      const tIdx = dayNames.findIndex(d => d.toLowerCase().startsWith(targetStr.trim().toLowerCase().slice(0, 3)));
+      if (tIdx < 0) return showToast('Dia não reconhecido.');
+      const dst = h.workoutPlan[tIdx];
+      dst.title = src.title;
+      dst.modality = src.modality;
+      dst.duration = src.duration;
+      dst.time = src.time;
+      dst.isRest = !!src.isRest;
+      dst.note = src.note || '';
+      dst.exercises = (src.exercises || []).map(ex => Object.assign({}, ex, { id: uid(), done: false }));
+      dst.stages = { warmup: false, main: false, stretch: false };
+      saveState();
+      selectedWorkoutDayIdx = tIdx;
+      renderHealthPlanner();
+      if (typeof renderHome === 'function') renderHome();
+      showToast(`Treino duplicado para ${dst.day}!`);
+    }
+
+    function saveWorkoutAsTemplate(dayIdx) {
+      const h = ensureHealthState();
+      const src = h.workoutPlan[dayIdx];
+      if (!src) return;
+      if (!Array.isArray(h.workoutTemplates)) h.workoutTemplates = [];
+      const tplName = prompt('Nome do modelo reutilizável:', src.title || `Modelo ${src.day}`);
+      if (!tplName || !tplName.trim()) return;
+      h.workoutTemplates.unshift({
+        id: uid(),
+        name: tplName.trim(),
+        modality: src.modality || 'Musculação',
+        duration: Number(src.duration) || 60,
+        time: src.time || '18:30',
+        note: src.note || '',
+        exercises: (src.exercises || []).map(ex => ({ name: ex.name, sets: ex.sets, reps: ex.reps, load: ex.load, note: ex.note || '' }))
+      });
+      saveState();
+      showToast(`Modelo "${tplName.trim()}" salvo!`);
+    }
+
+    function openWorkoutTemplatesModal() {
+      const h = ensureHealthState();
+      if (!Array.isArray(h.workoutTemplates)) h.workoutTemplates = [];
+      const body = document.getElementById('workoutTemplatesBody');
+      if (!body) return;
+      const daysOpts = h.workoutPlan.map((p, i) => `<option value="${i}">${p.day}</option>`).join('');
+      body.innerHTML = `
+        <div class="flex items-center justify-between gap-2 pb-2 border-b" style="border-color: var(--border-card);">
+          <span class="text-muted">Aplique um modelo salvo a qualquer dia da semana.</span>
+          <button type="button" onclick="saveWorkoutAsTemplate(selectedWorkoutDayIdx); openWorkoutTemplatesModal();" class="px-3 py-1 rounded-full btn-accent text-[11px] font-semibold shrink-0 cursor-pointer">+ Salvar dia atual</button>
+        </div>
+        ${h.workoutTemplates.length ? h.workoutTemplates.map(tpl => `
+          <div class="p-3 rounded-xl surface-soft space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <strong class="text-main block">${escapeHtml(tpl.name)}</strong>
+                <span class="text-[10.5px] text-muted">${escapeHtml(tpl.modality)} • ${tpl.duration} min • ${(tpl.exercises || []).length} exercícios</span>
+              </div>
+              <button type="button" onclick="deleteWorkoutTemplate('${tpl.id}')" class="text-muted hover:text-rose-400 cursor-pointer" title="Excluir modelo">×</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <select id="tplDaySel-${tpl.id}" class="flex-1 glass-card rounded-lg px-2 py-1 text-[11px]">${daysOpts}</select>
+              <button type="button" onclick="applyWorkoutTemplate('${tpl.id}', Number(document.getElementById('tplDaySel-${tpl.id}').value))" class="px-3 py-1 rounded-lg btn-accent text-[11px] font-semibold cursor-pointer">Aplicar</button>
+            </div>
+          </div>
+        `).join('') : '<p class="text-center text-muted py-6">Nenhum modelo salvo ainda. Clique em "+ Salvar dia atual" para criar seu primeiro modelo reutilizável.</p>'}
+      `;
+      openModal('workoutTemplatesModal');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function applyWorkoutTemplate(tplId, dayIdx) {
+      const h = ensureHealthState();
+      const tpl = (h.workoutTemplates || []).find(t => t.id === tplId);
+      const dst = h.workoutPlan[dayIdx];
+      if (!tpl || !dst) return;
+      dst.title = tpl.name;
+      dst.modality = tpl.modality;
+      dst.duration = tpl.duration;
+      dst.time = tpl.time;
+      dst.isRest = false;
+      dst.note = tpl.note || '';
+      dst.exercises = (tpl.exercises || []).map(ex => Object.assign({}, ex, { id: uid(), done: false }));
+      dst.stages = { warmup: false, main: false, stretch: false };
+      saveState();
+      selectedWorkoutDayIdx = dayIdx;
+      closeModal('workoutTemplatesModal');
+      renderHealthPlanner();
+      if (typeof renderHome === 'function') renderHome();
+      showToast(`Modelo "${tpl.name}" aplicado em ${dst.day}!`);
+    }
+
+    function deleteWorkoutTemplate(tplId) {
+      const h = ensureHealthState();
+      h.workoutTemplates = (h.workoutTemplates || []).filter(t => t.id !== tplId);
+      saveState();
+      openWorkoutTemplatesModal();
+    }
+
+    function startWorkoutSession(dayIdx) {
+      const h = ensureHealthState();
+      const item = h.workoutPlan[dayIdx];
+      if (!item) return;
+      const st = ensureWorkoutStages(item);
+      if (!st.warmup) st.warmup = true;
+      saveState();
+      renderHealthPlanner();
+      showToast(`Treino iniciado: ${item.title || item.day}! Aquecimento marcado.`);
+    }
+
+    window.renderHealthPlanner = function renderHealthPlanner() {
+      const h = ensureHealthState();
+      const weekDates = getWorkoutWeekDates(workoutWeekOffset);
+      const nextWeekDates = getWorkoutWeekDates(workoutWeekOffset + 1);
+      const todayIso = toIsoDateLocal(new Date());
+      const todayIdx = (new Date().getDay() + 6) % 7;
+
+      const rangeEl = document.getElementById('workoutWeekRangeLabel');
+      if (rangeEl) {
+        const sLbl = weekDates[0].date.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
+        const eLbl = weekDates[6].date.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
+        rangeEl.textContent = `${sLbl} – ${eLbl}`;
+      }
+
+      const activePlans = h.workoutPlan.filter(p => !p.isRest);
+      const donePlans = activePlans.filter((p, i) => Boolean(p.done || h.workouts[h.workoutPlan.indexOf(p)]));
+      const totalMins = activePlans.reduce((a, p) => a + (Number(p.duration) || 0), 0);
+      const sumPills = document.getElementById('workoutWeekSummaryPills');
+      if (sumPills) {
+        sumPills.innerHTML = `
+          <span class="px-2.5 py-1 rounded-full surface-soft font-semibold text-main">${activePlans.length} treinos</span>
+          <span class="px-2.5 py-1 rounded-full surface-soft tabular-nums">${totalMins} min</span>
+          <span class="px-2.5 py-1 rounded-full surface-soft tabular-nums">${donePlans.length}/${activePlans.length} feitos</span>
+        `;
+      }
+
+      const gridEl = document.getElementById('workoutPlanner7Days');
+      const viewTitle = document.getElementById('workoutPlanViewTitle');
+      if (gridEl) {
+        const getStatusInfo = (p, idx) => {
+          const done = Boolean(p.done || h.workouts[idx]);
+          if (p.isRest) return { label: 'Descanso', dot: 'text-muted', badge: 'surface-soft text-muted' };
+          if (done) return { label: 'Concluído', dot: 'text-emerald-400', badge: 'bg-emerald-500/15 text-emerald-400' };
+          const iso = weekDates[idx].iso;
+          if (iso < todayIso) return { label: 'Não realizado', dot: 'text-rose-400', badge: 'bg-rose-500/15 text-rose-400' };
+          if (iso === todayIso) return { label: 'Pendente', dot: 'text-amber-400', badge: 'bg-amber-500/15 text-amber-400' };
+          return { label: 'Planejado', dot: 'text-muted', badge: 'surface-soft text-muted' };
+        };
+
+        if (workoutViewMode === 'week') {
+          if (viewTitle) viewTitle.innerHTML = '<i data-lucide="calendar-range" class="w-4 h-4 text-accent"></i> Planejamento semanal';
+          gridEl.className = 'grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5';
+          gridEl.innerHTML = h.workoutPlan.map((p, idx) => {
+            const done = Boolean(p.done || h.workouts[idx]);
+            const sel = idx === selectedWorkoutDayIdx;
+            const st = getStatusInfo(p, idx);
+            const exCount = (p.exercises || []).length;
+            return `
+              <div onclick="selectWorkoutDay(${idx})" role="button" tabindex="0"
+                class="p-3 rounded-2xl flex flex-col justify-between gap-2.5 cursor-pointer transition border ${sel ? 'border-accent shadow-sm' : 'border-transparent hover:border-accent/50'} surface-soft">
+                <div class="flex items-start justify-between gap-1">
+                  <div>
+                    <strong class="text-xs font-bold text-main block leading-tight">${p.day}</strong>
+                    <span class="text-[10px] text-muted tabular-nums">${weekDates[idx].ddmm}</span>
+                  </div>
+                  <span class="px-1.5 py-0.5 rounded-full text-[9px] font-semibold ${st.badge}">${st.label}</span>
+                </div>
+                <div class="space-y-1 text-center py-1">
+                  <span class="w-8 h-8 mx-auto rounded-xl glass-card flex items-center justify-center text-accent">
+                    <i data-lucide="${p.isRest ? 'coffee' : 'dumbbell'}" class="w-4 h-4"></i>
+                  </span>
+                  <strong class="text-xs font-bold text-main block leading-snug line-clamp-2">${escapeHtml(p.title || (p.isRest ? 'Descanso' : 'Treino'))}</strong>
+                  <span class="text-[10px] text-muted block">${p.isRest ? 'Recuperação' : `${p.duration || 60} min${p.time && p.time !== 'Livre' ? ' • ' + p.time : ''}`}</span>
+                  ${!p.isRest && exCount ? `<span class="text-[9.5px] text-muted block">${exCount} exercício(s)</span>` : ''}
+                </div>
+                <div class="flex justify-center" onclick="event.stopPropagation()">
+                  ${p.isRest
+                    ? '<span class="w-5 h-5 rounded-full border border-dashed flex items-center justify-center text-[9px] text-muted" style="border-color: var(--border-card);">—</span>'
+                    : `<button type="button" onclick="toggleWorkoutPlanDone(${idx})" title="${done ? 'Desmarcar' : 'Concluir treino'}"
+                        class="w-6 h-6 rounded-full flex items-center justify-center transition cursor-pointer ${done ? 'btn-accent' : 'glass-card text-muted hover:text-main'}">
+                        <i data-lucide="check" class="w-3 h-3"></i>
+                      </button>`}
+                </div>
+              </div>
+            `;
+          }).join('');
+        } else if (workoutViewMode === 'list') {
+          if (viewTitle) viewTitle.innerHTML = '<i data-lucide="list" class="w-4 h-4 text-accent"></i> Lista semanal de treinos';
+          gridEl.className = 'space-y-2';
+          gridEl.innerHTML = h.workoutPlan.map((p, idx) => {
+            const done = Boolean(p.done || h.workouts[idx]);
+            const st = getStatusInfo(p, idx);
+            return `
+              <div onclick="selectWorkoutDay(${idx})" class="p-3 rounded-xl surface-soft flex flex-wrap items-center justify-between gap-2 cursor-pointer border ${idx === selectedWorkoutDayIdx ? 'border-accent' : 'border-transparent'}">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="text-xs font-bold text-main w-14 shrink-0">${p.day} <span class="text-muted font-normal">${weekDates[idx].ddmm}</span></span>
+                  <strong class="text-xs font-bold text-main truncate">${escapeHtml(p.title || 'Descanso')}</strong>
+                  <span class="text-[11px] text-muted hidden sm:inline">${p.isRest ? '' : `${p.modality || 'Musculação'} • ${p.duration || 60} min • ${(p.exercises || []).length} ex.`}</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${st.badge}">${st.label}</span>
+                  <button type="button" onclick="openHealthDetailModal('workoutDay', ${idx})" class="px-2.5 py-1 rounded-full glass-card text-[10.5px] font-semibold text-main cursor-pointer">Editar</button>
+                  ${!p.isRest ? `<button type="button" onclick="toggleWorkoutPlanDone(${idx})" class="w-7 h-7 rounded-full flex items-center justify-center cursor-pointer ${done ? 'btn-accent' : 'glass-card text-muted'}"><i data-lucide="check" class="w-3.5 h-3.5"></i></button>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('');
+        } else {
+          // Visão Mensal
+          const ref = weekDates[0].date;
+          const y = ref.getFullYear(), m = ref.getMonth();
+          const lastD = new Date(y, m + 1, 0).getDate();
+          const firstDow = (new Date(y, m, 1).getDay() + 6) % 7;
+          if (viewTitle) viewTitle.innerHTML = `<i data-lucide="calendar" class="w-4 h-4 text-accent"></i> Calendário mensal — ${ref.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}`;
+          gridEl.className = 'grid grid-cols-7 gap-1.5';
+          const cells = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'].map(d => `<div class="text-center text-[10px] font-bold text-muted pb-1">${d}</div>`);
+          for (let i = 0; i < firstDow; i++) cells.push('<div></div>');
+          for (let d = 1; d <= lastD; d++) {
+            const dt = new Date(y, m, d);
+            const iso = toIsoDateLocal(dt);
+            const dIdx = (dt.getDay() + 6) % 7;
+            const plan = h.workoutPlan[dIdx];
+            const did = (h.workoutHistory || []).some(w => w.date === iso) || (iso === todayIso && plan?.done);
+            cells.push(`
+              <button type="button" onclick="selectWorkoutDay(${dIdx})" class="p-2 rounded-xl text-left surface-soft border ${iso === todayIso ? 'border-accent' : 'border-transparent'} min-h-[58px] flex flex-col justify-between cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10.5px] font-bold ${iso === todayIso ? 'text-accent' : 'text-main'}">${d}</span>
+                  ${did ? '<span class="w-2 h-2 rounded-full bg-emerald-400"></span>' : ''}
+                </div>
+                <span class="text-[9.5px] text-muted truncate">${escapeHtml(plan?.isRest ? 'Descanso' : (plan?.title || 'Treino'))}</span>
+              </button>
+            `);
+          }
+          gridEl.innerHTML = cells.join('');
+        }
+      }
+
+      // Painel Detalhado do Dia Selecionado
+      const detailEl = document.getElementById('workoutSelectedDayPanel');
+      const selItem = h.workoutPlan[selectedWorkoutDayIdx] || h.workoutPlan[todayIdx];
+      if (detailEl && selItem) {
+        const done = Boolean(selItem.done || h.workouts[selectedWorkoutDayIdx]);
+        const stages = ensureWorkoutStages(selItem);
+        const exercises = Array.isArray(selItem.exercises) ? selItem.exercises : [];
+        const dayFullMap = { Seg: 'Segunda-feira', Ter: 'Terça-feira', Qua: 'Quarta-feira', Qui: 'Quinta-feira', Sex: 'Sexta-feira', 'Sáb': 'Sábado', Dom: 'Domingo' };
+        detailEl.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="min-w-0">
+              <h3 class="text-sm sm:text-base font-bold text-main flex items-center gap-2 truncate">
+                <i data-lucide="${selItem.isRest ? 'coffee' : 'dumbbell'}" class="w-4 h-4 text-accent shrink-0"></i>
+                <span class="truncate">${dayFullMap[selItem.day] || selItem.day} — ${escapeHtml(selItem.title || (selItem.isRest ? 'Descanso' : 'Treino'))}</span>
+              </h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="openHealthDetailModal('workoutDay', ${selectedWorkoutDayIdx})" class="px-3 py-1 rounded-full surface-soft hover:border-accent border border-transparent text-xs font-semibold text-main flex items-center gap-1 cursor-pointer">
+                <i data-lucide="pencil" class="w-3 h-3"></i> Editar
+              </button>
+              <button type="button" onclick="duplicateWorkoutToDay(${selectedWorkoutDayIdx})" class="px-2.5 py-1 rounded-full surface-soft hover:border-accent border border-transparent text-[11px] font-semibold text-muted hover:text-main cursor-pointer" title="Duplicar para outro dia">Duplicar</button>
+              <button type="button" onclick="saveWorkoutAsTemplate(${selectedWorkoutDayIdx})" class="px-2.5 py-1 rounded-full surface-soft hover:border-accent border border-transparent text-[11px] font-semibold text-muted hover:text-main cursor-pointer" title="Salvar como modelo">Modelo</button>
+              <button type="button" onclick="markWorkoutDayAsRest(${selectedWorkoutDayIdx})" class="px-2.5 py-1 rounded-full surface-soft hover:border-accent border border-transparent text-[11px] font-semibold text-muted hover:text-main cursor-pointer">${selItem.isRest ? 'Ativar treino' : 'Descanso'}</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 text-[11px]">
+            <span class="px-2.5 py-1 rounded-full surface-soft text-main font-medium">${selItem.duration || 0} min</span>
+            <span class="px-2.5 py-1 rounded-full surface-soft text-main font-medium">${exercises.length} exercício(s)</span>
+            <span class="px-2.5 py-1 rounded-full surface-soft text-accent font-semibold">${escapeHtml(selItem.modality || 'Musculação')}</span>
+            ${selItem.time && selItem.time !== 'Livre' ? `<span class="px-2.5 py-1 rounded-full surface-soft text-muted tabular-nums">${selItem.time}h</span>` : ''}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+            <!-- Exercícios -->
+            <div class="lg:col-span-7 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-main">Exercícios</span>
+                <button type="button" onclick="openHealthDetailModal('workoutDay', ${selectedWorkoutDayIdx})" class="text-[11px] font-semibold text-accent hover:underline cursor-pointer">+ Gerenciar exercícios</button>
+              </div>
+              <div class="space-y-1.5">
+                ${exercises.length ? exercises.map((ex, eIdx) => `
+                  <div class="px-3 py-2 rounded-xl surface-soft flex items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-2 min-w-0 flex-1">
+                      <span class="w-5 h-5 rounded-full glass-card text-[10px] font-bold text-muted flex items-center justify-center shrink-0">${eIdx + 1}</span>
+                      <span class="font-semibold truncate ${ex.done ? 'line-through text-muted' : 'text-main'}">${escapeHtml(ex.name)}</span>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="px-2 py-0.5 rounded-md glass-card text-[10px] font-semibold text-muted tabular-nums">${escapeHtml(ex.sets || '3')} × ${escapeHtml(ex.reps || '12')}</span>
+                      ${ex.load ? `<span class="px-2 py-0.5 rounded-md glass-card text-[10px] font-semibold text-main tabular-nums">${escapeHtml(ex.load)}</span>` : ''}
+                      <input type="checkbox" ${ex.done ? 'checked' : ''} onchange="toggleWorkoutExerciseDone(${selectedWorkoutDayIdx}, ${eIdx})" class="w-4 h-4 cursor-pointer" style="accent-color: var(--accent);"/>
+                    </div>
+                  </div>
+                `).join('') : `<p class="text-xs text-muted p-3 rounded-xl surface-soft">${selItem.isRest ? 'Dia dedicado à recuperação ativa ou descanso total.' : 'Nenhum exercício cadastrado ainda. Clique em "Editar" para montar sua ficha.'}</p>`}
+              </div>
+            </div>
+
+            <!-- Observações + Etapas do Treino -->
+            <div class="lg:col-span-5 space-y-3">
+              <div class="p-3 rounded-2xl surface-soft space-y-1">
+                <span class="text-[11px] font-bold text-main flex items-center gap-1.5"><i data-lucide="file-text" class="w-3.5 h-3.5 text-accent"></i> Observações</span>
+                <p class="text-[11px] text-muted leading-relaxed">${escapeHtml(selItem.note || 'Clique em Editar para registrar descanso entre séries, cadência ou observações.')}</p>
+              </div>
+              <div class="p-3 rounded-2xl surface-soft space-y-2">
+                <span class="text-[11px] font-bold text-main flex items-center gap-1.5"><i data-lucide="list-checks" class="w-3.5 h-3.5 text-accent"></i> Etapas do treino</span>
+                ${[
+                  { k: 'warmup', label: 'Aquecimento (5–10 min)' },
+                  { k: 'main', label: 'Exercícios principais' },
+                  { k: 'stretch', label: 'Alongamento e finalização' }
+                ].map(st => `
+                  <label class="flex items-center gap-2 text-xs cursor-pointer">
+                    <input type="checkbox" ${stages[st.k] ? 'checked' : ''} onchange="toggleWorkoutStageDone(${selectedWorkoutDayIdx}, '${st.k}')" class="w-3.5 h-3.5 cursor-pointer" style="accent-color: var(--accent);"/>
+                    <span class="${stages[st.k] ? 'line-through text-muted' : 'text-main'}">${st.label}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t" style="border-color: var(--border-card);">
+            <button type="button" onclick="startWorkoutSession(${selectedWorkoutDayIdx})" class="px-4 py-2 rounded-full btn-accent text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i> Iniciar treino
+            </button>
+            <button type="button" onclick="toggleWorkoutPlanDone(${selectedWorkoutDayIdx})" class="px-4 py-2 rounded-full surface-soft hover:border-accent border border-transparent text-xs font-semibold text-main flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> ${done ? 'Concluído ✓' : 'Marcar como concluído'}
+            </button>
+            <button type="button" onclick="openHealthDetailModal('workoutExtra')" class="px-3.5 py-2 rounded-full surface-soft hover:border-accent border border-transparent text-xs font-semibold text-muted hover:text-main flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="timer" class="w-3.5 h-3.5"></i> Registrar desempenho
+            </button>
+          </div>
+        `;
+      }
+
+      // Direita 1: Progresso da semana
+      const progPct = activePlans.length ? Math.round((donePlans.length / activePlans.length) * 100) : 0;
+      const setT = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      setT('workoutWeekProgRatio', `${donePlans.length}/${activePlans.length}`);
+      setT('workoutWeekProgPct', `${progPct}% concluído`);
+      setT('workoutWeekTotalTime', `${totalMins} min planejados`);
+      const progBar = document.getElementById('workoutWeekProgBar');
+      if (progBar) progBar.style.width = `${progPct}%`;
+
+      // Direita 2: Grupos Musculares / Modalidades da Semana
+      const mgEl = document.getElementById('workoutMuscleGroupsGrid');
+      if (mgEl) {
+        const groups = {};
+        const detect = (txt) => {
+          const s = String(txt || '').toLowerCase();
+          const map = [
+            ['Pernas', /perna|quadr|posteri|leg|agach/],
+            ['Glúteos', /gl[úu]t|hip|eleva/],
+            ['Costas', /costa|dors|puxad|remad/],
+            ['Peito', /peit|supin/],
+            ['Ombros', /ombr|deltoid/],
+            ['Braços', /b[íi]ceps|tr[íi]ceps|bra[çc]/],
+            ['Cardio', /cardio|corrid|bike|muay|luta|hiit|caminh/]
+          ];
+          let matched = false;
+          map.forEach(([name, re]) => { if (re.test(s)) { groups[name] = (groups[name] || 0) + 1; matched = true; } });
+          if (!matched && s.trim() && !s.includes('descanso')) groups['Geral'] = (groups['Geral'] || 0) + 1;
+        };
+        activePlans.forEach(p => detect(`${p.title} ${p.modality}`));
+        const entries = Object.entries(groups);
+        mgEl.innerHTML = entries.length ? entries.map(([g, n]) => `
+          <div class="p-2 rounded-xl surface-soft text-center">
+            <strong class="text-[11px] font-bold text-main block truncate">${g}</strong>
+            <span class="text-[10px] font-semibold text-accent tabular-nums">${n}x</span>
+          </div>
+        `).join('') : '<p class="col-span-full text-[11px] text-muted text-center py-2">Cadastre treinos na semana para mapear grupos musculares.</p>';
+      }
+
+      // Direita 3: Prévia da Próxima Semana
+      const nextEl = document.getElementById('workoutNextWeekPreview');
+      if (nextEl) {
+        nextEl.innerHTML = h.workoutPlan.map((p, idx) => `
+          <div class="p-1.5 rounded-xl surface-soft text-center space-y-1">
+            <span class="text-[9px] font-bold text-muted block">${p.day}</span>
+            <span class="text-[9px] text-main tabular-nums block">${nextWeekDates[idx].ddmm.slice(0, 2)}</span>
+            <i data-lucide="${p.isRest ? 'coffee' : 'dumbbell'}" class="w-3 h-3 mx-auto ${p.isRest ? 'text-muted opacity-50' : 'text-accent'}"></i>
+          </div>
+        `).join('');
+      }
+
+      // Histórico (recolhível)
+      const histEl = document.getElementById('workoutHistoryList');
+      const modEl = document.getElementById('workoutModalityStats');
+      if (modEl) {
+        const counts = {};
+        (h.workoutHistory || []).forEach(x => { counts[x.modality || 'Outro'] = (counts[x.modality || 'Outro'] || 0) + 1; });
+        modEl.innerHTML = Object.entries(counts).map(([m, c]) => `<span class="px-2.5 py-1 rounded-full surface-soft text-[10.5px] font-semibold text-main">${escapeHtml(m)}: ${c}</span>`).join('');
+      }
+      if (histEl) {
+        const hist = h.workoutHistory || [];
+        histEl.innerHTML = hist.length ? hist.slice(0, 15).map(w => `
+          <div class="px-3 py-2 rounded-xl surface-soft flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <strong class="text-main truncate block">${escapeHtml(w.title)}</strong>
+              <span class="text-[10.5px] text-muted">${w.date} • ${escapeHtml(w.modality || 'Treino')} • ${w.duration || 45} min</span>
+            </div>
+            <button type="button" onclick="deleteWorkoutHistoryEntry('${w.id}')" class="text-muted hover:text-rose-400 cursor-pointer shrink-0">×</button>
+          </div>
+        `).join('') : '<p class="text-xs text-muted text-center py-3">Nenhum treino registrado no histórico ainda.</p>';
+      }
+    };
+
+    // ---- ABA 4: CICLO MENSTRUAL INTELIGENTE ----
+    function toggleCycleSymptomChip(iso, sym) {
+      const h = ensureHealthState();
+      h.cycle.dayNotes = h.cycle.dayNotes || {};
+      const note = h.cycle.dayNotes[iso] || { symptoms: [], mood: '', text: '' };
+      if (!Array.isArray(note.symptoms)) note.symptoms = [];
+      const i = note.symptoms.indexOf(sym);
+      if (i >= 0) note.symptoms.splice(i, 1);
+      else note.symptoms.push(sym);
+      h.cycle.dayNotes[iso] = note;
+      saveState();
+      renderHealthCycle();
+    }
+
+    function addCustomCycleSymptom(iso) {
+      const s = prompt('Adicionar sintoma para este dia:');
+      if (!s || !s.trim()) return;
+      toggleCycleSymptomChip(iso, s.trim());
+    }
+
+    function setCycleDayMood(iso, mood) {
+      const h = ensureHealthState();
+      h.cycle.dayNotes = h.cycle.dayNotes || {};
+      const note = h.cycle.dayNotes[iso] || { symptoms: [], mood: '', text: '' };
+      note.mood = mood;
+      h.cycle.dayNotes[iso] = note;
+      saveState();
+      renderHealthCycle();
+    }
+
+    function saveCycleDayText(iso, val) {
+      const h = ensureHealthState();
+      h.cycle.dayNotes = h.cycle.dayNotes || {};
+      const note = h.cycle.dayNotes[iso] || { symptoms: [], mood: '', text: '' };
+      note.text = val;
+      h.cycle.dayNotes[iso] = note;
+      saveState();
+    }
+
+    function selectCycleCalendarDay(iso) {
+      selectedCycleDayIso = iso;
+      renderHealthCycle();
+    }
+
+    window.renderHealthCycle = function renderHealthCycle() {
+      const h = ensureHealthState();
+      if (!h.cycle || typeof h.cycle !== 'object') h.cycle = { periods: [], dayNotes: {}, manualCycleLength: 28 };
+      const periods = (h.cycle.periods || []).slice().sort((a, b) => (a.start > b.start ? 1 : -1));
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const todayIso = toIsoDateLocal(today);
+
+      // Durações reais dos ciclos anteriores
+      const cycleLens = [];
+      for (let i = 1; i < periods.length; i++) {
+        const diff = Math.round((new Date(periods[i].start + 'T00:00:00') - new Date(periods[i - 1].start + 'T00:00:00')) / 86400000);
+        if (diff >= 15 && diff <= 60) cycleLens.push(diff);
+      }
+      const avgCycle = cycleLens.length
+        ? Math.round(cycleLens.reduce((a, b) => a + b, 0) / cycleLens.length)
+        : (Number(h.cycle.manualCycleLength) || 28);
+      const manualInput = document.getElementById('cycleManualLen');
+      if (manualInput) manualInput.value = avgCycle;
+
+      const periodDurs = periods.map(p => {
+        if (!p.end) return 5;
+        return Math.max(1, Math.min(12, Math.round((new Date(p.end + 'T00:00:00') - new Date(p.start + 'T00:00:00')) / 86400000) + 1));
+      });
+      const avgMenstruation = periodDurs.length ? Math.round(periodDurs.reduce((a, b) => a + b, 0) / periodDurs.length) : 5;
+
+      const lastPeriod = periods[periods.length - 1] || null;
+      let cycleDay = null, nextStartIso = null, ovulIso = null, daysToNext = null, daysToOvul = null, phaseInfo = null;
+      const fertileSet = new Set();
+
+      if (lastPeriod) {
+        const startD = new Date(lastPeriod.start + 'T00:00:00');
+        cycleDay = Math.max(1, Math.floor((today - startD) / 86400000) + 1);
+        const nextD = new Date(startD); nextD.setDate(startD.getDate() + avgCycle);
+        nextStartIso = toIsoDateLocal(nextD);
+        daysToNext = Math.ceil((nextD - today) / 86400000);
+
+        const ovulD = new Date(nextD); ovulD.setDate(nextD.getDate() - 14);
+        ovulIso = toIsoDateLocal(ovulD);
+        daysToOvul = Math.ceil((ovulD - today) / 86400000);
+        for (let k = -4; k <= 1; k++) {
+          const fd = new Date(ovulD); fd.setDate(ovulD.getDate() + k);
+          fertileSet.add(toIsoDateLocal(fd));
+        }
+
+        const ovDayNum = Math.max(10, avgCycle - 14);
+        if (cycleDay <= avgMenstruation) {
+          phaseInfo = { name: 'Menstrual', range: `Dias 1 a ${avgMenstruation}`, desc: 'Momento de acolher o corpo, respeitar o nível de energia e priorizar recuperação.', train: 'Treinos leves, caminhada e mobilidade', food: 'Ferro, magnésio e hidratação reforçada', well: 'Priorize sono e pausas conscientes' };
+        } else if (cycleDay < ovDayNum - 1) {
+          phaseInfo = { name: 'Fase Folicular', range: `Dias ${avgMenstruation + 1} a ${ovDayNum - 2}`, desc: 'Mais energia, disposição e foco. Ótimo momento para treinos intensos e avançar nos estudos.', train: 'Alta intensidade e progressão de carga', food: 'Proteínas e carboidratos de qualidade', well: 'Aproveite o pico de foco e organização' };
+        } else if (cycleDay <= ovDayNum + 1) {
+          phaseInfo = { name: 'Ovulação', range: `Dias ${ovDayNum - 1} a ${ovDayNum + 1}`, desc: 'Pico de energia e clareza mental. Excelente janela para metas desafiadoras.', train: 'Força e treinos de performance', food: 'Antioxidantes, fibras e bastante água', well: 'Mantenha boa hidratação e alongamento' };
+        } else {
+          phaseInfo = { name: 'Fase Lútea', range: `Dias ${ovDayNum + 2} a ${avgCycle}`, desc: 'Energia reduz gradualmente nos dias finais. Organize rotinas com ritmo constante.', train: 'Intensidade moderada e técnica', food: 'Alimentos anti-inflamatórios e leveza', well: 'Reduza sobrecarga e cuide do descanso' };
+        }
+      }
+
+      // 1. Cinco Cards de Indicadores
+      const sumEl = document.getElementById('cycleSummaryCards');
+      if (sumEl) {
+        const ringPct = cycleDay ? Math.min(100, Math.round((cycleDay / avgCycle) * 100)) : 0;
+        const dash = 113.1 - (113.1 * ringPct) / 100;
+        sumEl.innerHTML = `
+          <div class="glass-card p-3.5 flex items-center gap-3">
+            <svg class="w-11 h-11 -rotate-90 shrink-0" viewBox="0 0 44 44">
+              <circle cx="22" cy="22" r="18" fill="none" stroke="var(--surface-soft)" stroke-width="4"></circle>
+              <circle cx="22" cy="22" r="18" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="${dash.toFixed(1)}"></circle>
+            </svg>
+            <div class="min-w-0">
+              <span class="text-[10px] text-muted block">Dia do ciclo</span>
+              <strong class="text-base font-extrabold text-main tabular-nums block">${cycleDay ? `${cycleDay} de ${avgCycle}` : '—'}</strong>
+            </div>
+          </div>
+          <div class="glass-card p-3.5 space-y-1">
+            <span class="text-[10px] text-muted block">Fase atual (estimativa)</span>
+            <strong class="text-sm font-extrabold text-main block truncate">${phaseInfo ? phaseInfo.name : 'Sem registros'}</strong>
+            <span class="inline-block px-2 py-0.5 rounded-full surface-soft text-[10px] text-muted">${phaseInfo ? phaseInfo.range : 'Registre o 1º período'}</span>
+          </div>
+          <div class="glass-card p-3.5 space-y-1">
+            <span class="text-[10px] text-muted block">Próxima menstruação (est.)</span>
+            <strong class="text-sm font-extrabold text-main tabular-nums block">${nextStartIso ? new Date(nextStartIso + 'T00:00:00').toLocaleDateString('pt-BR') : '—'}</strong>
+            <span class="text-[10px] text-muted block">${daysToNext !== null ? (daysToNext >= 0 ? `Em ${daysToNext} dias` : `Há ${Math.abs(daysToNext)} dias`) : 'Aguardando histórico'}</span>
+          </div>
+          <div class="glass-card p-3.5 space-y-1">
+            <span class="text-[10px] text-muted block">Ovulação (estimativa)</span>
+            <strong class="text-sm font-extrabold text-main tabular-nums block">${ovulIso ? new Date(ovulIso + 'T00:00:00').toLocaleDateString('pt-BR') : '—'}</strong>
+            <span class="text-[10px] text-muted block">${daysToOvul !== null ? (daysToOvul >= 0 ? `Em ${daysToOvul} dias` : `Há ${Math.abs(daysToOvul)} dias`) : 'Aguardando histórico'}</span>
+          </div>
+          <div class="glass-card p-3.5 space-y-1">
+            <span class="text-[10px] text-muted block">Duração média do ciclo</span>
+            <strong class="text-sm font-extrabold text-main tabular-nums block">${avgCycle} dias</strong>
+            <span class="text-[10px] text-muted block">${cycleLens.length ? `Baseado em ${cycleLens.length} ciclo(s)` : 'Estimativa padrão'}</span>
+          </div>
+        `;
+      }
+
+      // 2. Calendário Mensal
+      const mDate = typeof cycleViewMonth !== 'undefined' && cycleViewMonth ? new Date(cycleViewMonth) : new Date(today.getFullYear(), today.getMonth(), 1);
+      const mLbl = document.getElementById('cycleMonthLabel');
+      if (mLbl) mLbl.textContent = mDate.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+      const calEl = document.getElementById('cycleCalendarGrid');
+      if (calEl) {
+        const y = mDate.getFullYear(), m = mDate.getMonth();
+        const firstDow = new Date(y, m, 1).getDay();
+        const lastD = new Date(y, m + 1, 0).getDate();
+        const isInPeriod = (iso) => periods.some(p => {
+          const endIso = p.end || toIsoDateLocal(new Date(new Date(p.start + 'T00:00:00').getTime() + (avgMenstruation - 1) * 86400000));
+          return iso >= p.start && iso <= endIso;
+        });
+        const cells = [];
+        for (let i = 0; i < firstDow; i++) cells.push('<div></div>');
+        for (let d = 1; d <= lastD; d++) {
+          const iso = toIsoDateLocal(new Date(y, m, d));
+          const inP = isInPeriod(iso);
+          const isOv = iso === ovulIso;
+          const isFert = fertileSet.has(iso);
+          const isToday = iso === todayIso;
+          const isSel = iso === selectedCycleDayIso;
+          const hasNote = Boolean(h.cycle.dayNotes?.[iso]?.symptoms?.length || h.cycle.dayNotes?.[iso]?.text);
+          let bgCls = 'surface-soft text-main';
+          if (inP) bgCls = 'bg-rose-400/25 text-rose-400 font-bold';
+          else if (isOv) bgCls = 'bg-purple-500/35 text-purple-300 font-bold';
+          else if (isFert) bgCls = 'bg-purple-400/15 text-purple-300';
+          cells.push(`
+            <button type="button" onclick="selectCycleCalendarDay('${iso}')"
+              class="relative h-8 rounded-xl text-xs tabular-nums flex items-center justify-center transition cursor-pointer ${bgCls} ${isSel ? 'ring-2 ring-current' : (isToday ? 'border border-current font-bold' : '')}">
+              ${d}
+              ${hasNote ? '<span class="w-1 h-1 rounded-full bg-accent absolute bottom-1"></span>' : ''}
+            </button>
+          `);
+        }
+        calEl.innerHTML = cells.join('');
+      }
+
+      // 3. Painel Fase Atual
+      const phaseEl = document.getElementById('cyclePhasePanel');
+      if (phaseEl) {
+        phaseEl.innerHTML = phaseInfo ? `
+          <div class="space-y-1.5">
+            <span class="text-[10px] uppercase tracking-wider font-bold text-accent block">Fase atual: ${phaseInfo.name}</span>
+            <p class="text-[11px] text-muted">${phaseInfo.range} do ciclo</p>
+            <p class="text-xs text-main leading-relaxed pt-1">${phaseInfo.desc}</p>
+          </div>
+          <div class="space-y-2 pt-2 border-t" style="border-color: var(--border-card);">
+            <span class="text-[10.5px] font-bold text-main block">Cuidados e recomendações gerais</span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[10.5px]">
+              <div class="p-2.5 rounded-xl surface-soft space-y-0.5"><strong class="text-main block">Treino</strong><span class="text-muted leading-snug block">${phaseInfo.train}</span></div>
+              <div class="p-2.5 rounded-xl surface-soft space-y-0.5"><strong class="text-main block">Alimentação</strong><span class="text-muted leading-snug block">${phaseInfo.food}</span></div>
+              <div class="p-2.5 rounded-xl surface-soft space-y-0.5"><strong class="text-main block">Bem-estar</strong><span class="text-muted leading-snug block">${phaseInfo.well}</span></div>
+            </div>
+          </div>
+        ` : `
+          <div class="flex flex-col items-center justify-center text-center h-full py-6 space-y-2">
+            <i data-lucide="calendar-heart" class="w-8 h-8 text-accent opacity-70"></i>
+            <strong class="text-sm text-main">Sem ciclo registrado ainda</strong>
+            <p class="text-xs text-muted max-w-xs">Clique em <strong>Registrar início hoje</strong> para ativar o acompanhamento das fases e estimativas do seu ciclo.</p>
+          </div>
+        `;
+      }
+
+      // 4. Registros do Dia Selecionado
+      const edEl = document.getElementById('cycleDayEditor');
+      if (edEl) {
+        const note = h.cycle.dayNotes?.[selectedCycleDayIso] || { symptoms: [], mood: '', text: '' };
+        const syms = Array.isArray(note.symptoms) ? note.symptoms : [];
+        const presets = ['Cólica', 'Dor de cabeça', 'Fadiga', 'Inchaço', 'Sensibilidade'];
+        const allSyms = Array.from(new Set([...presets, ...syms]));
+        const selLabel = new Date(selectedCycleDayIso + 'T00:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
+        edEl.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-main">Sintomas (${selLabel})</span>
+            <button type="button" onclick="addCustomCycleSymptom('${selectedCycleDayIso}')" class="w-6 h-6 rounded-full surface-soft text-xs font-bold text-main flex items-center justify-center cursor-pointer" title="Adicionar sintoma">+</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${allSyms.map(s => {
+              const on = syms.includes(s);
+              return `<button type="button" onclick="toggleCycleSymptomChip('${selectedCycleDayIso}', '${escapeHtml(s).replace(/'/g, "\\'")}')"
+                class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition cursor-pointer ${on ? 'btn-accent' : 'surface-soft text-muted hover:text-main'}">${escapeHtml(s)}</button>`;
+            }).join('')}
+          </div>
+          <div class="space-y-1.5">
+            <span class="text-xs font-bold text-main block">Humor</span>
+            <div class="grid grid-cols-4 gap-1.5">
+              ${['Ótimo', 'Bem', 'Sensível', 'Cansada'].map(m => `
+                <button type="button" onclick="setCycleDayMood('${selectedCycleDayIso}', '${m}')"
+                  class="py-1.5 rounded-xl text-[11px] font-semibold transition cursor-pointer ${note.mood === m ? 'btn-accent' : 'surface-soft text-muted hover:text-main'}">${m}</button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="space-y-1">
+            <span class="text-xs font-bold text-main block">Observações</span>
+            <textarea rows="2" onchange="saveCycleDayText('${selectedCycleDayIso}', this.value)" placeholder="Anotações do dia..."
+              class="w-full surface-soft rounded-xl p-2.5 text-xs text-main focus:outline-none focus:border-accent resize-none">${escapeHtml(note.text || '')}</textarea>
+          </div>
+        `;
+      }
+
+      // 5. Regularidade e Últimos Ciclos
+      const regEl = document.getElementById('cycleRegularityCard');
+      if (regEl) {
+        const latestLen = cycleLens.length ? cycleLens[cycleLens.length - 1] : null;
+        const prevLen = cycleLens.length >= 2 ? cycleLens[cycleLens.length - 2] : null;
+        const variance = cycleLens.length >= 2 ? Math.max(...cycleLens) - Math.min(...cycleLens) : null;
+        const regLabel = variance === null ? 'Histórico insuficiente' : (variance <= 3 ? 'Ciclo estável' : `Variação de ±${Math.round(variance / 2)} dias`);
+        regEl.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-xs font-bold text-main flex items-center gap-1.5"><i data-lucide="bar-chart-2" class="w-3.5 h-3.5 text-accent"></i> Histórico &amp; Regularidade</h4>
+            <span class="px-2.5 py-0.5 rounded-full surface-soft text-[11px] font-semibold ${variance !== null && variance <= 3 ? 'text-emerald-400' : 'text-muted'}">${regLabel}</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="p-3 rounded-xl surface-soft"><strong class="text-base font-extrabold text-main tabular-nums block">${avgCycle}d</strong><span class="text-[10px] text-muted">Duração média</span></div>
+            <div class="p-3 rounded-xl surface-soft"><strong class="text-base font-extrabold text-main tabular-nums block">${avgMenstruation}d</strong><span class="text-[10px] text-muted">Menstruação (média)</span></div>
+            <div class="p-3 rounded-xl surface-soft"><strong class="text-base font-extrabold text-main tabular-nums block">${latestLen ? latestLen + 'd' : '—'}</strong><span class="text-[10px] text-muted">Ciclo mais recente</span></div>
+            <div class="p-3 rounded-xl surface-soft"><strong class="text-base font-extrabold text-main tabular-nums block">${prevLen ? prevLen + 'd' : '—'}</strong><span class="text-[10px] text-muted">Ciclo anterior</span></div>
+          </div>
+        `;
+      }
+
+      const histCnt = document.getElementById('cycleHistoryCountBadge');
+      if (histCnt) histCnt.textContent = `${periods.length} registrado(s)`;
+      const histList = document.getElementById('cycleHistoryList');
+      if (histList) {
+        histList.innerHTML = periods.length ? periods.slice().reverse().map((p, rIdx) => {
+          const origIdx = periods.length - 1 - rIdx;
+          const sTxt = new Date(p.start + 'T00:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+          const eTxt = p.end ? new Date(p.end + 'T00:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : 'em aberto';
+          return `
+            <div class="p-2.5 rounded-xl surface-soft flex items-center justify-between gap-2 text-xs">
+              <div class="min-w-0">
+                <strong class="text-main block">${sTxt} – ${eTxt}</strong>
+                <span class="text-[10px] text-muted">Período #${origIdx + 1}</span>
+              </div>
+              <button type="button" onclick="deleteCyclePeriod(${origIdx})" class="text-muted hover:text-rose-400 cursor-pointer shrink-0" title="Excluir">×</button>
+            </div>
+          `;
+        }).join('') : '<p class="col-span-full text-xs text-muted text-center py-4">Nenhum período registrado ainda.</p>';
+      }
+
+      // 6. Linha do Tempo Visual das Fases
+      const tlEl = document.getElementById('cycleTimelineCard');
+      if (tlEl) {
+        const ovDay = Math.max(10, avgCycle - 14);
+        const segs = Array.from({ length: avgCycle }, (_, i) => {
+          const dNum = i + 1;
+          let color = 'rgba(217, 164, 65, 0.35)'; // Lútea
+          if (dNum <= avgMenstruation) color = 'rgba(244, 63, 94, 0.72)'; // Menstruação
+          else if (dNum < ovDay - 1) color = 'rgba(192, 132, 252, 0.35)'; // Folicular
+          else if (dNum <= ovDay + 1) color = 'rgba(168, 85, 247, 0.85)'; // Ovulação
+          const isCur = cycleDay === dNum;
+          return `<div title="Dia ${dNum}" class="h-3.5 rounded-sm flex-1 transition ${isCur ? 'ring-2 ring-current scale-y-125' : ''}" style="background:${color};"></div>`;
+        }).join('');
+        tlEl.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs font-bold text-main">Visão do ciclo (${avgCycle} dias — estimativa)</h4>
+            ${cycleDay ? `<span class="text-[11px] font-semibold text-accent">Dia ${cycleDay}</span>` : ''}
+          </div>
+          <div class="flex items-center gap-0.5">${segs}</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10.5px] text-muted pt-1">
+            <div><strong class="text-main">Menstruação</strong> · Dias 1–${avgMenstruation}</div>
+            <div><strong class="text-main">Fase Folicular</strong> · Dias ${avgMenstruation + 1}–${ovDay - 2}</div>
+            <div><strong class="text-main">Ovulação</strong> · Dias ${ovDay - 1}–${ovDay + 1}</div>
+            <div><strong class="text-main">Fase Lútea</strong> · Dias ${ovDay + 2}–${avgCycle}</div>
+          </div>
+        `;
+      }
+      if (window.lucide) lucide.createIcons();
+    };
   </script>
 
   <!-- ========================================================
