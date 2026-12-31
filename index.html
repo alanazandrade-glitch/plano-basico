@@ -1577,6 +1577,9 @@
                 <i data-lucide="more-vertical" class="w-4 h-4"></i>
               </button>
               <div id="studyMoreMenu" class="hidden absolute right-0 top-10 w-60 glass-card p-1.5 space-y-0.5 shadow-xl z-40">
+                <button type="button" onclick="toggleStudyMoreMenu(false); openGeminiFillModal('edital');" class="w-full px-3 py-2 rounded-xl text-left text-xs font-semibold text-accent hover:bg-black/5 flex items-center gap-2 cursor-pointer">
+                  <i data-lucide="wand-sparkles" class="w-3.5 h-3.5 text-accent"></i> Preencher com Gemini (IA)
+                </button>
                 <button type="button" onclick="toggleStudyMoreMenu(false); toggleStudySettingsPanel();" class="w-full px-3 py-2 rounded-xl text-left text-xs font-medium text-main hover:bg-black/5 flex items-center gap-2">
                   <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-muted"></i> Metas diárias / semanais
                 </button>
@@ -1670,67 +1673,74 @@
              ABA 1: VISÃO GERAL (INDICADORES, FOCO E PRÓXIMOS PASSOS)
              ======================================================== -->
         <div id="study-panel-overview" class="space-y-3.5">
-          <!-- FAIXA 1: INDICADORES & METAS EM UM ÚNICO CARD COMPACTO -->
-          <section class="glass-card p-4 space-y-3" data-study-card="ov-kpis">
+          <!-- FAIXA 1: CARD COM 4 QUADRADOS DE INDICADORES + METAS -->
+          <section class="glass-card p-3.5 sm:p-4 space-y-3" data-study-card="ov-kpis">
             <div id="cardBody-ov-kpis" class="space-y-3">
-              <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:divide-x" style="border-color: var(--border-card);">
-                <div class="flex items-center gap-3 min-w-0 lg:pr-3">
-                  <span class="w-9 h-9 rounded-full surface-soft flex items-center justify-center shrink-0 text-muted">
-                    <i data-lucide="clock" class="w-4 h-4"></i>
-                  </span>
-                  <div class="min-w-0 flex-1">
-                    <span class="text-[10.5px] text-muted block truncate">Horas estudadas</span>
-                    <div class="flex items-baseline justify-between gap-1.5">
-                      <strong id="stOvTotalTime" class="text-base sm:text-lg font-bold text-main tabular-nums whitespace-nowrap">0h 00min</strong>
-                      <span id="stOvSessionsCount" class="text-[10px] text-muted whitespace-nowrap">0 sessões</span>
-                    </div>
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+                <!-- Quadrado 1: Horas estudadas -->
+                <div class="surface-soft rounded-2xl p-3 sm:p-3.5 border flex flex-col justify-between gap-2.5 min-h-[104px]" style="border-color: var(--border-card);">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span class="w-8 h-8 rounded-xl glass-card flex items-center justify-center shrink-0 text-accent">
+                      <i data-lucide="clock" class="w-4 h-4"></i>
+                    </span>
+                    <span id="stOvSessionsCount" class="text-[10px] font-medium text-muted tabular-nums whitespace-nowrap">0 sessões</span>
+                  </div>
+                  <div class="min-w-0">
+                    <span class="text-[11px] text-muted block leading-tight">Horas estudadas</span>
+                    <strong id="stOvTotalTime" class="text-lg sm:text-xl font-extrabold text-main tabular-nums leading-tight block mt-0.5 whitespace-nowrap">0h 00min</strong>
                   </div>
                 </div>
-                <div class="flex items-center gap-3 min-w-0 lg:px-3">
-                  <span class="w-9 h-9 rounded-full surface-soft flex items-center justify-center shrink-0 text-muted">
-                    <i data-lucide="clipboard-check" class="w-4 h-4"></i>
-                  </span>
-                  <div class="min-w-0 flex-1">
-                    <span class="text-[10.5px] text-muted block truncate">Questões resolvidas</span>
-                    <div class="flex items-baseline justify-between gap-1.5">
-                      <strong id="stOvTotalQ" class="text-base sm:text-lg font-bold text-main tabular-nums">0</strong>
-                      <span class="text-[10px] text-muted whitespace-nowrap"><span id="stOvCorrect" class="font-semibold text-main">0</span>✓ / <span id="stOvWrong" class="text-rose-400 font-semibold">0</span>×</span>
-                    </div>
+
+                <!-- Quadrado 2: Questões resolvidas -->
+                <div class="surface-soft rounded-2xl p-3 sm:p-3.5 border flex flex-col justify-between gap-2.5 min-h-[104px]" style="border-color: var(--border-card);">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span class="w-8 h-8 rounded-xl glass-card flex items-center justify-center shrink-0 text-accent">
+                      <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+                    </span>
+                    <span class="text-[10px] text-muted tabular-nums whitespace-nowrap"><span id="stOvCorrect" class="font-semibold text-main">0</span>✓ / <span id="stOvWrong" class="text-rose-400 font-semibold">0</span>×</span>
+                  </div>
+                  <div class="min-w-0">
+                    <span class="text-[11px] text-muted block leading-tight">Questões resolvidas</span>
+                    <strong id="stOvTotalQ" class="text-lg sm:text-xl font-extrabold text-main tabular-nums leading-tight block mt-0.5">0</strong>
                   </div>
                 </div>
-                <div class="flex items-center gap-3 min-w-0 lg:px-3">
-                  <span class="w-9 h-9 rounded-full surface-soft flex items-center justify-center shrink-0 text-muted">
-                    <i data-lucide="target" class="w-4 h-4"></i>
-                  </span>
-                  <div class="min-w-0 flex-1">
-                    <span class="text-[10.5px] text-muted block truncate">% de acertos</span>
-                    <div class="flex items-baseline justify-between gap-1.5">
-                      <strong id="stOvAccuracy" class="text-base sm:text-lg font-bold text-accent tabular-nums">0%</strong>
-                      <span id="stOvPagesSpeed" class="text-[10px] text-muted whitespace-nowrap">0 pág</span>
-                    </div>
+
+                <!-- Quadrado 3: % de acertos -->
+                <div class="surface-soft rounded-2xl p-3 sm:p-3.5 border flex flex-col justify-between gap-2.5 min-h-[104px]" style="border-color: var(--border-card);">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span class="w-8 h-8 rounded-xl glass-card flex items-center justify-center shrink-0 text-accent">
+                      <i data-lucide="target" class="w-4 h-4"></i>
+                    </span>
+                    <span id="stOvPagesSpeed" class="text-[10px] font-medium text-muted tabular-nums whitespace-nowrap">0 pág</span>
+                  </div>
+                  <div class="min-w-0">
+                    <span class="text-[11px] text-muted block leading-tight">% de acertos</span>
+                    <strong id="stOvAccuracy" class="text-lg sm:text-xl font-extrabold text-accent tabular-nums leading-tight block mt-0.5">0%</strong>
                   </div>
                 </div>
-                <div class="flex items-center gap-3 min-w-0 lg:pl-3">
-                  <span class="w-9 h-9 rounded-full surface-soft flex items-center justify-center shrink-0 text-muted">
-                    <i data-lucide="file-text" class="w-4 h-4"></i>
-                  </span>
-                  <div class="min-w-0 flex-1 space-y-1">
-                    <div class="flex items-center justify-between gap-1">
-                      <span class="text-[10.5px] text-muted truncate">Progresso do edital</span>
-                      <span class="text-[10px] text-muted whitespace-nowrap"><span id="stOvTopicsDone" class="font-semibold text-main">0</span>/<span id="stOvTopicsTotal">0</span> tóp.</span>
+
+                <!-- Quadrado 4: Progresso do edital -->
+                <div class="surface-soft rounded-2xl p-3 sm:p-3.5 border flex flex-col justify-between gap-2 min-h-[104px]" style="border-color: var(--border-card);">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span class="w-8 h-8 rounded-xl glass-card flex items-center justify-center shrink-0 text-accent">
+                      <i data-lucide="file-text" class="w-4 h-4"></i>
+                    </span>
+                    <span class="text-[10px] text-muted tabular-nums whitespace-nowrap"><span id="stOvTopicsDone" class="font-semibold text-main">0</span>/<span id="stOvTopicsTotal">0</span> tóp.</span>
+                  </div>
+                  <div class="min-w-0 space-y-1.5">
+                    <div class="flex items-baseline justify-between gap-1">
+                      <span class="text-[11px] text-muted leading-tight">Progresso do edital</span>
+                      <strong id="stOvEditalPct" class="text-base sm:text-lg font-extrabold text-main tabular-nums leading-none">0%</strong>
                     </div>
-                    <div class="flex items-center gap-2">
-                      <strong id="stOvEditalPct" class="text-base sm:text-lg font-bold text-main tabular-nums leading-none">0%</strong>
-                      <div class="flex-1 h-1.5 rounded-full overflow-hidden" style="background: var(--surface-soft);">
-                        <div id="stOvEditalMiniBar" class="h-full bg-accent rounded-full transition-all duration-300" style="width:0%"></div>
-                      </div>
+                    <div class="h-1.5 rounded-full overflow-hidden" style="background: var(--border-card);">
+                      <div id="stOvEditalMiniBar" class="h-full bg-accent rounded-full transition-all duration-300" style="width:0%"></div>
                     </div>
                   </div>
                 </div>
               </div>
 
               <!-- Linha inferior: Metas diária e semanais -->
-              <div class="pt-3 border-t grid grid-cols-1 md:grid-cols-3 gap-3 text-xs" style="border-color: var(--border-card);">
+              <div class="pt-2.5 border-t grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs" style="border-color: var(--border-card);">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-muted flex items-center gap-1.5"><i data-lucide="circle-dot" class="w-3.5 h-3.5 opacity-70"></i> Meta diária</span>
                   <strong id="stDailyGoalLabel" class="text-main tabular-nums">0 / 180 min</strong>
@@ -4230,10 +4240,110 @@
       <div id="aiAssistantBody" class="space-y-3 overflow-y-auto pr-1 flex-1"></div>
 
       <div class="pt-3 border-t flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border-card);">
-        <span class="text-[10px] text-muted">Atualizado em tempo real conforme você usa o planner.</span>
+        <button type="button" onclick="closeModal('aiAssistantModal'); openGeminiFillModal();"
+          class="px-3.5 py-1.5 rounded-full btn-accent text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="wand-sparkles" class="w-3.5 h-3.5"></i> Preencher dados com Gemini
+        </button>
         <button type="button" onclick="renderAiAssistant(currentAiTab); showToast('Análise atualizada!');"
-          class="px-3.5 py-1.5 rounded-full surface-soft text-xs font-semibold text-main hover:border-accent border border-transparent flex items-center gap-1.5">
+          class="px-3.5 py-1.5 rounded-full surface-soft text-xs font-semibold text-main hover:border-accent border border-transparent flex items-center gap-1.5 cursor-pointer">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-accent"></i> Atualizar análise
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL: CONECTOR GEMINI — PREENCHER DADOS COM IA
+       ======================================================== -->
+  <div id="geminiFillModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onclick="if(event.target===this) closeModal('geminiFillModal')">
+    <div class="glass-card w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-3.5 border-b flex items-center justify-between gap-2" style="border-color: var(--border-card);">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-8 h-8 rounded-xl bg-accent-soft text-accent flex items-center justify-center shrink-0">
+            <i data-lucide="wand-sparkles" class="w-4 h-4"></i>
+          </span>
+          <div class="min-w-0">
+            <h3 class="text-sm font-bold text-main truncate">Conector Gemini · Preencher Dados</h3>
+            <p class="text-[10.5px] text-muted truncate">Cole texto livre, edital, rotina ou gastos para preencher o planner</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('geminiFillModal')" class="w-7 h-7 rounded-full surface-soft flex items-center justify-center text-muted hover:text-main shrink-0 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-3.5 text-xs flex-1">
+        <!-- Status da Conexão Gemini -->
+        <div class="p-3 rounded-2xl surface-soft space-y-2.5 border" style="border-color: var(--border-card);">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="geminiConnBadge" class="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold surface-soft text-muted">Não conectado</span>
+              <span id="geminiModelBadge" class="text-[10.5px] text-muted">gemini-2.5-flash</span>
+            </div>
+            <button type="button" onclick="toggleQuickForm('geminiInlineKeyBox', 'geminiInlineKeyInput')" class="text-[11px] font-semibold text-accent hover:underline cursor-pointer">
+              Configurar chave API
+            </button>
+          </div>
+          <div id="geminiInlineKeyBox" class="hidden space-y-2 pt-2 border-t" style="border-color: var(--border-card);">
+            <div class="flex flex-col sm:flex-row gap-1.5">
+              <input id="geminiInlineKeyInput" type="password" placeholder="Cole sua chave Gemini (AIza...)" autocomplete="off"
+                class="flex-1 min-w-0 glass-card rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-accent"/>
+              <select id="geminiInlineModelSelect" class="glass-card rounded-xl px-2.5 py-1.5 text-xs focus:outline-none">
+                <option value="gemini-2.5-flash">Gemini 2.5 Flash (rápido)</option>
+                <option value="gemini-2.5-pro">Gemini 2.5 Pro (detalhado)</option>
+              </select>
+              <button type="button" onclick="saveGeminiKeyFromModal()" class="px-3.5 py-1.5 rounded-xl btn-accent text-xs font-semibold shrink-0 cursor-pointer">Conectar</button>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-muted">
+              <span>Sua chave fica salva apenas no seu navegador.</span>
+              <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-accent font-semibold hover:underline">Obter chave gratuita no Google AI Studio ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modo de preenchimento -->
+        <div class="flex flex-wrap items-center gap-1.5" id="geminiFillModeBtns">
+          <button type="button" data-gmode="all" onclick="setGeminiFillMode('all')" class="px-3 py-1 rounded-full text-[11px] font-semibold btn-accent cursor-pointer">Tudo no planner</button>
+          <button type="button" data-gmode="edital" onclick="setGeminiFillMode('edital')" class="px-3 py-1 rounded-full text-[11px] font-semibold surface-soft text-muted hover:text-main cursor-pointer">Disciplinas & Edital</button>
+          <button type="button" data-gmode="finance" onclick="setGeminiFillMode('finance')" class="px-3 py-1 rounded-full text-[11px] font-semibold surface-soft text-muted hover:text-main cursor-pointer">Finanças</button>
+          <button type="button" data-gmode="tasks" onclick="setGeminiFillMode('tasks')" class="px-3 py-1 rounded-full text-[11px] font-semibold surface-soft text-muted hover:text-main cursor-pointer">Tarefas & Rotina</button>
+        </div>
+
+        <!-- Entrada de texto natural -->
+        <div class="space-y-1.5">
+          <textarea id="geminiFillPrompt" rows="4" placeholder="Ex.: Estudei 1h30 de Direito Constitucional (Atos Administrativos), fiz 25 questões e acertei 20. Amanhã pagar conta de luz R$ 145,50 e revisar resumo de Português. Hoje bebi 1.5L de água."
+            class="w-full surface-soft rounded-2xl p-3 text-xs text-main leading-relaxed focus:outline-none focus:border-accent resize-y"></textarea>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[10px] text-muted">Exemplos:</span>
+            <button type="button" onclick="fillGeminiExample('all')" class="px-2 py-0.5 rounded-full surface-soft text-[10px] text-muted hover:text-main cursor-pointer">Dia completo</button>
+            <button type="button" onclick="fillGeminiExample('edital')" class="px-2 py-0.5 rounded-full surface-soft text-[10px] text-muted hover:text-main cursor-pointer">Colar disciplinas</button>
+            <button type="button" onclick="fillGeminiExample('finance')" class="px-2 py-0.5 rounded-full surface-soft text-[10px] text-muted hover:text-main cursor-pointer">Contas do mês</button>
+          </div>
+        </div>
+
+        <!-- Ação de análise -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="geminiAnalyzeBtn" onclick="runGeminiSmartFill()" class="px-4 py-2 rounded-full btn-accent text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Analisar com Gemini
+          </button>
+          <span id="geminiFillStatus" class="text-[11px] text-muted"></span>
+        </div>
+
+        <!-- Prévia dos itens extraídos -->
+        <div id="geminiFillPreviewWrap" class="hidden space-y-2.5 pt-2 border-t" style="border-color: var(--border-card);">
+          <div class="flex items-center justify-between gap-2">
+            <strong class="text-xs text-main">Itens prontos para preencher</strong>
+            <span id="geminiFillCountBadge" class="text-[10.5px] font-semibold text-accent">0 itens</span>
+          </div>
+          <div id="geminiFillPreviewList" class="space-y-1.5 max-h-48 overflow-y-auto pr-0.5"></div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3 border-t flex items-center justify-between gap-2" style="border-color: var(--border-card);">
+        <button type="button" onclick="closeModal('geminiFillModal')" class="px-3.5 py-1.5 rounded-full surface-soft text-xs font-semibold text-muted hover:text-main cursor-pointer">Fechar</button>
+        <button type="button" id="geminiApplyBtn" onclick="applyGeminiExtractedData()" disabled
+          class="px-4 py-1.5 rounded-full btn-accent text-xs font-bold disabled:opacity-40 cursor-pointer flex items-center gap-1.5">
+          <i data-lucide="check" class="w-3.5 h-3.5"></i> Aplicar no planner
         </button>
       </div>
     </div>
@@ -5054,6 +5164,36 @@
           class="px-3.5 py-1.5 rounded-full bg-rose-500/15 text-rose-500 hover:bg-rose-500/25 border border-rose-500/35 text-xs font-bold shrink-0">
           Começar do zero
         </button>
+      </div>
+
+      <!-- Conector Gemini (IA para preenchimento assistido) -->
+      <div class="p-3.5 rounded-xl surface-soft space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold text-main flex items-center gap-1.5">
+              <i data-lucide="wand-sparkles" class="w-3.5 h-3.5 text-accent"></i> Conector Gemini (IA)
+            </span>
+            <span class="text-[10px] text-muted block">Conecte sua chave do Google Gemini para preencher tarefas, estudos, editais e finanças por texto.</span>
+          </div>
+          <span id="settingsGeminiStatusBadge" class="px-2 py-0.5 rounded-full glass-card text-[10px] font-semibold text-muted shrink-0">Não conectado</span>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-1.5">
+          <input id="settingsGeminiKeyInput" type="password" placeholder="Chave API Gemini (AIza...)" autocomplete="off"
+            class="flex-1 min-w-0 glass-card rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-accent"/>
+          <select id="settingsGeminiModelSelect" class="glass-card rounded-xl px-2.5 py-1.5 text-xs focus:outline-none">
+            <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+            <option value="gemini-2.5-pro">Gemini 2.5 Pro</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="saveGeminiKeyFromSettings()" class="px-3 py-1.5 rounded-full btn-accent text-[11px] font-semibold cursor-pointer">Salvar chave</button>
+            <button type="button" onclick="testGeminiConnection()" class="px-3 py-1.5 rounded-full glass-card text-[11px] font-semibold text-main hover:border-accent border border-transparent cursor-pointer">Testar</button>
+            <button type="button" onclick="closeModal('settingsModal'); openGeminiFillModal();" class="px-3 py-1.5 rounded-full glass-card text-[11px] font-semibold text-accent hover:border-accent border border-transparent cursor-pointer">Preencher com Gemini</button>
+            <button type="button" onclick="clearGeminiKey()" class="px-2.5 py-1.5 rounded-full glass-card text-[11px] font-semibold text-rose-400 hover:border-rose-400/50 border border-transparent cursor-pointer">Desconectar</button>
+          </div>
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-[10.5px] text-accent font-semibold hover:underline">Obter chave ↗</a>
+        </div>
       </div>
 
       <!-- Módulos opcionais (Saúde — opt-in: Ciclo Menstrual, Apple Saúde e Hevy) -->
@@ -22721,8 +22861,406 @@
         updateHomeArchitectureIndicators();
         syncHealthOptInToggles();
         applyHealthOptInModules();
+        if (typeof syncGeminiConnectorUI === 'function') syncGeminiConnectorUI();
       }, 120);
     })();
+
+    // ================= CONECTOR GEMINI (PREENCHIMENTO INTELIGENTE DE DADOS) =================
+    const GEMINI_KEY_STORAGE = 'bbf_gemini_api_key';
+    const GEMINI_MODEL_STORAGE = 'bbf_gemini_model';
+    let currentGeminiFillMode = 'all';
+    let lastGeminiExtracted = null;
+
+    function getGeminiConfig() {
+      let apiKey = '';
+      let model = 'gemini-2.5-flash';
+      try {
+        apiKey = (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
+        model = (localStorage.getItem(GEMINI_MODEL_STORAGE) || 'gemini-2.5-flash').trim();
+      } catch {}
+      return { apiKey, model };
+    }
+
+    function syncGeminiConnectorUI() {
+      const { apiKey, model } = getGeminiConfig();
+      const connected = Boolean(apiKey && apiKey.length >= 10);
+      const badgeCls = connected
+        ? 'px-2.5 py-0.5 rounded-full text-[10.5px] font-bold bg-emerald-500/15 text-emerald-400'
+        : 'px-2.5 py-0.5 rounded-full text-[10.5px] font-bold surface-soft text-muted';
+      const badgeText = connected ? 'Gemini conectado ✓' : 'Não conectado';
+      const b1 = document.getElementById('geminiConnBadge');
+      const b2 = document.getElementById('settingsGeminiStatusBadge');
+      const m1 = document.getElementById('geminiModelBadge');
+      if (b1) { b1.className = badgeCls; b1.textContent = badgeText; }
+      if (b2) { b2.className = badgeCls; b2.textContent = badgeText; }
+      if (m1) m1.textContent = model;
+
+      const inpSet = document.getElementById('settingsGeminiKeyInput');
+      const modSet = document.getElementById('settingsGeminiModelSelect');
+      const inpMod = document.getElementById('geminiInlineKeyInput');
+      const modMod = document.getElementById('geminiInlineModelSelect');
+      if (inpSet && !inpSet.value && apiKey) inpSet.value = apiKey;
+      if (modSet) modSet.value = model;
+      if (inpMod && !inpMod.value && apiKey) inpMod.value = apiKey;
+      if (modMod) modMod.value = model;
+    }
+
+    function saveGeminiCredentials(key, model) {
+      const cleanKey = String(key || '').trim();
+      const cleanModel = String(model || 'gemini-2.5-flash').trim();
+      if (!cleanKey || cleanKey.length < 10) {
+        showToast('Cole uma chave API válida do Google Gemini (começa com AIza...).');
+        return false;
+      }
+      try {
+        localStorage.setItem(GEMINI_KEY_STORAGE, cleanKey);
+        localStorage.setItem(GEMINI_MODEL_STORAGE, cleanModel);
+      } catch {}
+      syncGeminiConnectorUI();
+      showToast('Conector Gemini salvo neste dispositivo!');
+      return true;
+    }
+
+    function saveGeminiKeyFromSettings() {
+      const k = document.getElementById('settingsGeminiKeyInput')?.value || '';
+      const m = document.getElementById('settingsGeminiModelSelect')?.value || 'gemini-2.5-flash';
+      saveGeminiCredentials(k, m);
+    }
+
+    function saveGeminiKeyFromModal() {
+      const k = document.getElementById('geminiInlineKeyInput')?.value || '';
+      const m = document.getElementById('geminiInlineModelSelect')?.value || 'gemini-2.5-flash';
+      if (saveGeminiCredentials(k, m)) {
+        document.getElementById('geminiInlineKeyBox')?.classList.add('hidden');
+      }
+    }
+
+    function clearGeminiKey() {
+      try {
+        localStorage.removeItem(GEMINI_KEY_STORAGE);
+      } catch {}
+      const inpSet = document.getElementById('settingsGeminiKeyInput');
+      const inpMod = document.getElementById('geminiInlineKeyInput');
+      if (inpSet) inpSet.value = '';
+      if (inpMod) inpMod.value = '';
+      syncGeminiConnectorUI();
+      showToast('Conector Gemini desconectado.');
+    }
+
+    async function testGeminiConnection() {
+      const { apiKey, model } = getGeminiConfig();
+      const keyToTest = (document.getElementById('settingsGeminiKeyInput')?.value || apiKey || '').trim();
+      const modToTest = (document.getElementById('settingsGeminiModelSelect')?.value || model || 'gemini-2.5-flash').trim();
+      if (!keyToTest) {
+        showToast('Informe sua chave API do Gemini primeiro.');
+        return;
+      }
+      showToast('Testando conexão com o Gemini...');
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modToTest)}:generateContent?key=${encodeURIComponent(keyToTest)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: 'Responda apenas OK.' }] }] })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        saveGeminiCredentials(keyToTest, modToTest);
+        showToast('Conexão com o Gemini funcionando!');
+      } catch (err) {
+        showToast('Não foi possível validar a chave Gemini. Verifique se ela está ativa.');
+      }
+    }
+
+    function openGeminiFillModal(mode) {
+      lastGeminiExtracted = null;
+      syncGeminiConnectorUI();
+      setGeminiFillMode(mode || 'all');
+      const previewWrap = document.getElementById('geminiFillPreviewWrap');
+      const applyBtn = document.getElementById('geminiApplyBtn');
+      const statusEl = document.getElementById('geminiFillStatus');
+      if (previewWrap) previewWrap.classList.add('hidden');
+      if (applyBtn) applyBtn.disabled = true;
+      if (statusEl) statusEl.textContent = '';
+      openModal('geminiFillModal');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setGeminiFillMode(mode) {
+      currentGeminiFillMode = mode || 'all';
+      document.querySelectorAll('#geminiFillModeBtns button').forEach(b => {
+        const active = b.getAttribute('data-gmode') === currentGeminiFillMode;
+        b.className = active
+          ? 'px-3 py-1 rounded-full text-[11px] font-semibold btn-accent cursor-pointer'
+          : 'px-3 py-1 rounded-full text-[11px] font-semibold surface-soft text-muted hover:text-main cursor-pointer';
+      });
+    }
+
+    function fillGeminiExample(mode) {
+      setGeminiFillMode(mode);
+      const ta = document.getElementById('geminiFillPrompt');
+      if (!ta) return;
+      const samples = {
+        all: 'Estudei 1h30 de Direito Constitucional (Direitos Fundamentais), fiz 25 questões e acertei 21. Amanhã pagar conta de luz R$ 145,50 e revisar resumo de Português. Hoje bebi 1.5L de água.',
+        edital: 'Língua Portuguesa: Interpretação de texto, Concordância verbal, Crase\nDireito Administrativo: Atos administrativos, Licitações Lei 14.133, Poderes administrativos',
+        finance: 'Salário R$ 3500 receita dia 05\nAluguel R$ 1100 despesa Moradia dia 10\nInternet R$ 99,90 despesa Moradia dia 12'
+      };
+      ta.value = samples[mode] || samples.all;
+      ta.focus();
+    }
+
+    function localFallbackParseGeminiPrompt(text, mode) {
+      const todayIso = toIsoDateLocal(new Date());
+      const out = { tasks: [], studySessions: [], subjects: [], finance: [], health: {} };
+      const lines = text.split(/\n+/).map(l => l.trim()).filter(Boolean);
+
+      if (mode === 'edital') {
+        lines.forEach(line => {
+          const idx = line.indexOf(':');
+          if (idx > 0) {
+            const name = line.slice(0, idx).trim();
+            const topics = line.slice(idx + 1).split(/[,;]+/).map(t => t.trim()).filter(Boolean);
+            if (name) out.subjects.push({ name, topics });
+          } else if (line.length > 2) {
+            out.subjects.push({ name: line, topics: [] });
+          }
+        });
+        return out;
+      }
+
+      // Extração básica local de valores R$ (finanças)
+      lines.forEach(line => {
+        const moneyMatch = line.match(/R\$\s*([\d.]+(?:,\d{1,2})?)/i);
+        if (moneyMatch && (mode === 'finance' || /despesa|receita|pagar|aluguel|luz|internet|salário|salario|mercado|conta/i.test(line))) {
+          const amount = parseFloat(moneyMatch[1].replace(/\./g, '').replace(',', '.')) || 0;
+          const isIncome = /receita|salário|salario|ganhei|recebi|freela/i.test(line);
+          const cleanTitle = line.replace(moneyMatch[0], '').replace(/\b(despesa|receita|dia\s+\d{1,2})\b/gi, '').trim().slice(0, 60) || (isIncome ? 'Receita' : 'Despesa');
+          if (amount > 0) {
+            out.finance.push({
+              title: cleanTitle,
+              amount,
+              type: isIncome ? 'income' : 'expense',
+              category: isIncome ? 'Salário' : 'Geral',
+              dueDate: todayIso
+            });
+          }
+        }
+      });
+
+      // Extração básica local de água (ex: 1.5L ou 500ml)
+      const waterL = text.match(/(\d+(?:[.,]\d+)?)\s*l(?:itros?)?\s+de\s+[áa]gua/i);
+      const waterMl = text.match(/(\d{2,4})\s*ml\s+de\s+[áa]gua/i);
+      if (waterL) out.health.waterMl = Math.round(parseFloat(waterL[1].replace(',', '.')) * 1000);
+      else if (waterMl) out.health.waterMl = parseInt(waterMl[1], 10);
+
+      // Se modo tarefas ou nada extraído, cria tarefas das linhas
+      if (mode === 'tasks' || (!out.finance.length && !out.subjects.length && !out.health.waterMl)) {
+        lines.forEach(line => {
+          out.tasks.push({ title: line.slice(0, 90), priority: 'Média', date: todayIso });
+        });
+      }
+      return out;
+    }
+
+    async function runGeminiSmartFill() {
+      const promptText = (document.getElementById('geminiFillPrompt')?.value || '').trim();
+      const statusEl = document.getElementById('geminiFillStatus');
+      const btn = document.getElementById('geminiAnalyzeBtn');
+      if (!promptText) {
+        showToast('Escreva ou cole o texto que deseja preencher no planner.');
+        return;
+      }
+
+      const { apiKey, model } = getGeminiConfig();
+      const todayIso = toIsoDateLocal(new Date());
+
+      if (!apiKey) {
+        // Fallback local útil + convite para conectar a chave Gemini
+        if (statusEl) statusEl.textContent = 'Extração local básica (conecte sua chave Gemini acima para IA completa).';
+        lastGeminiExtracted = localFallbackParseGeminiPrompt(promptText, currentGeminiFillMode);
+        renderGeminiFillPreview(lastGeminiExtracted);
+        return;
+      }
+
+      if (btn) btn.disabled = true;
+      if (statusEl) statusEl.textContent = 'Analisando com o Gemini...';
+
+      const sysInstruction = [
+        `Hoje é ${todayIso}. Você é o conector de preenchimento do planner "Básico Bem Feito".`,
+        `Foco atual: ${currentGeminiFillMode}.`,
+        'Extraia do texto do usuário APENAS os itens mencionados e retorne um JSON válido com esta estrutura exata (omita arrays vazios se não houver):',
+        '{',
+        '  "tasks": [{"title": "...", "priority": "Alta|Média|Baixa", "date": "YYYY-MM-DD"}],',
+        '  "studySessions": [{"subject": "...", "topic": "...", "minutes": 60, "correct": 0, "wrong": 0}],',
+        '  "subjects": [{"name": "...", "topics": ["...", "..."]}],',
+        '  "finance": [{"title": "...", "amount": 100.5, "type": "expense|income", "category": "Geral", "dueDate": "YYYY-MM-DD"}],',
+        '  "health": {"waterMl": 0, "sleepMinutes": 0}',
+        '}',
+        'Nunca invente itens que não estejam no texto. Responda SOMENTE o JSON.'
+      ].join('\n');
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: `${sysInstruction}\n\nTexto do usuário:\n${promptText}` }] }],
+            generationConfig: { responseMimeType: 'application/json', temperature: 0.2 }
+          })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+        const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+        const parsed = JSON.parse(cleaned);
+        lastGeminiExtracted = {
+          tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+          studySessions: Array.isArray(parsed.studySessions) ? parsed.studySessions : [],
+          subjects: Array.isArray(parsed.subjects) ? parsed.subjects : [],
+          finance: Array.isArray(parsed.finance) ? parsed.finance : [],
+          health: parsed.health && typeof parsed.health === 'object' ? parsed.health : {}
+        };
+        if (statusEl) statusEl.textContent = 'Pronto! Revise os itens abaixo antes de aplicar.';
+        renderGeminiFillPreview(lastGeminiExtracted);
+      } catch (err) {
+        if (statusEl) statusEl.textContent = 'Falha na chamada ao Gemini — usando extração local básica.';
+        lastGeminiExtracted = localFallbackParseGeminiPrompt(promptText, currentGeminiFillMode);
+        renderGeminiFillPreview(lastGeminiExtracted);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function renderGeminiFillPreview(data) {
+      const wrap = document.getElementById('geminiFillPreviewWrap');
+      const listEl = document.getElementById('geminiFillPreviewList');
+      const badge = document.getElementById('geminiFillCountBadge');
+      const applyBtn = document.getElementById('geminiApplyBtn');
+      if (!wrap || !listEl) return;
+
+      const rows = [];
+      (data.tasks || []).forEach(t => rows.push({ tag: 'Tarefa', text: `${t.title}${t.date ? ` (${t.date})` : ''} • ${t.priority || 'Média'}` }));
+      (data.studySessions || []).forEach(s => rows.push({ tag: 'Sessão', text: `${s.subject}${s.topic ? ` — ${s.topic}` : ''} • ${s.minutes || 50} min${(s.correct || s.wrong) ? ` (${s.correct || 0}✓/${s.wrong || 0}×)` : ''}` }));
+      (data.subjects || []).forEach(sub => rows.push({ tag: 'Disciplina', text: `${sub.name}${sub.topics?.length ? ` (${sub.topics.length} tópicos)` : ''}` }));
+      (data.finance || []).forEach(f => rows.push({ tag: f.type === 'income' ? 'Receita' : 'Despesa', text: `${f.title} • R$ ${Number(f.amount || 0).toFixed(2).replace('.', ',')}` }));
+      if (Number(data.health?.waterMl) > 0) rows.push({ tag: 'Hidratação', text: `+${data.health.waterMl} mL de água` });
+      if (Number(data.health?.sleepMinutes) > 0) rows.push({ tag: 'Sono', text: `${Math.floor(data.health.sleepMinutes / 60)}h ${data.health.sleepMinutes % 60}min` });
+
+      wrap.classList.remove('hidden');
+      if (badge) badge.textContent = `${rows.length} ${rows.length === 1 ? 'item' : 'itens'}`;
+      if (applyBtn) applyBtn.disabled = rows.length === 0;
+      listEl.innerHTML = rows.length
+        ? rows.map(r => `
+            <div class="px-3 py-2 rounded-xl surface-soft flex items-center gap-2 text-[11px]">
+              <span class="px-2 py-0.5 rounded-full bg-accent-soft text-accent font-bold text-[9.5px] shrink-0">${escapeHtml(r.tag)}</span>
+              <span class="text-main truncate">${escapeHtml(r.text)}</span>
+            </div>
+          `).join('')
+        : '<p class="text-xs text-muted text-center py-3">Nenhum item identificado. Tente detalhar um pouco mais o texto.</p>';
+    }
+
+    function applyGeminiExtractedData() {
+      const data = lastGeminiExtracted;
+      if (!data) return;
+      const todayIso = toIsoDateLocal(new Date());
+      let applied = 0;
+
+      // 1. Tarefas
+      if (Array.isArray(data.tasks) && data.tasks.length) {
+        if (!Array.isArray(state.tasks)) state.tasks = [];
+        data.tasks.forEach(t => {
+          if (!t.title) return;
+          state.tasks.unshift({
+            id: uid(),
+            title: String(t.title).trim(),
+            priority: ['Alta', 'Média', 'Baixa'].includes(t.priority) ? t.priority : 'Média',
+            date: t.date || todayIso,
+            done: false
+          });
+          applied++;
+        });
+      }
+
+      // 2. Disciplinas & Tópicos
+      if (Array.isArray(data.subjects) && data.subjects.length) {
+        const st = ensureEstudeiState();
+        data.subjects.forEach(sub => {
+          const name = String(sub.name || '').trim();
+          if (!name) return;
+          let existing = st.subjects.find(s => String(s.name || '').toLowerCase() === name.toLowerCase());
+          if (!existing) {
+            existing = { id: uid(), name, topics: [], color: STUDY_SUBJECT_COLORS[st.subjects.length % STUDY_SUBJECT_COLORS.length] };
+            st.subjects.push(existing);
+            applied++;
+          }
+          if (!Array.isArray(existing.topics)) existing.topics = [];
+          (sub.topics || []).forEach(tp => {
+            const title = String(tp || '').trim();
+            if (!title) return;
+            if (!existing.topics.some(x => String(x.title || '').toLowerCase() === title.toLowerCase())) {
+              existing.topics.push({ id: uid(), title, status: 'not_started', done: false });
+              applied++;
+            }
+          });
+        });
+      }
+
+      // 3. Sessões de Estudo
+      if (Array.isArray(data.studySessions) && data.studySessions.length) {
+        const st = ensureEstudeiState();
+        data.studySessions.forEach(s => {
+          const subj = String(s.subject || 'Estudo Geral').trim();
+          st.sessions.unshift({
+            id: uid(),
+            subject: subj,
+            topic: String(s.topic || '').trim(),
+            minutes: Math.max(5, Number(s.minutes) || 50),
+            correct: Math.max(0, Number(s.correct) || 0),
+            wrong: Math.max(0, Number(s.wrong) || 0),
+            category: 'Teoria + Questões',
+            date: new Date().toLocaleDateString('pt-BR'),
+            isoDate: todayIso
+          });
+          applied++;
+        });
+      }
+
+      // 4. Finanças
+      if (Array.isArray(data.finance) && data.finance.length) {
+        if (!Array.isArray(state.wallet)) state.wallet = [];
+        data.finance.forEach(f => {
+          const amount = Number(f.amount) || 0;
+          if (!f.title || amount <= 0) return;
+          state.wallet.unshift({
+            id: uid(),
+            title: String(f.title).trim(),
+            amount,
+            type: f.type === 'income' ? 'income' : 'expense',
+            category: String(f.category || (f.type === 'income' ? 'Salário' : 'Geral')).trim(),
+            dueDate: f.dueDate || todayIso,
+            paid: false
+          });
+          applied++;
+        });
+      }
+
+      // 5. Saúde
+      if (Number(data.health?.waterMl) > 0) {
+        state.health = state.health || {};
+        state.health.waterMl = (Number(state.health.waterMl) || 0) + Number(data.health.waterMl);
+        applied++;
+      }
+
+      if (applied > 0) {
+        saveState();
+        if (typeof renderHome === 'function') renderHome();
+        if (typeof renderStudies === 'function') renderStudies();
+        if (typeof renderWallet === 'function') renderWallet();
+        if (typeof renderHealth === 'function') renderHealth();
+        closeModal('geminiFillModal');
+        showToast(`${applied} registro(s) preenchido(s) no planner com sucesso!`);
+      } else {
+        showToast('Nenhum item válido para aplicar.');
+      }
+    }
   </script>
 
   <!-- ========================================================
