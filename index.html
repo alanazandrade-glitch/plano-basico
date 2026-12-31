@@ -496,8 +496,32 @@
       scroll-snap-align: center;
     }
 
-    #aiAssistantFab {
-      bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 4.75rem);
+    #aiAssistantFab,
+    #floatingGeminiBtn {
+      bottom: calc(max(0.75rem, env(safe-area-inset-bottom, 0px)) + 4.75rem);
+    }
+
+    /* Adaptação de Safe Area (iPhone Dynamic Island / Notch / Status Bar) */
+    #globalTopHeader {
+      padding-top: env(safe-area-inset-top, 0px);
+      min-height: calc(56px + env(safe-area-inset-top, 0px));
+    }
+    #appSidebar {
+      padding-top: calc(0.75rem + env(safe-area-inset-top, 0px));
+      padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    }
+    #authScreen {
+      padding-top: max(1.25rem, env(safe-area-inset-top, 0px));
+      padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+    }
+    @media (max-width: 1023px) and (display-mode: standalone) {
+      #globalTopHeader {
+        padding-top: max(env(safe-area-inset-top, 0px), 44px);
+        min-height: calc(56px + max(env(safe-area-inset-top, 0px), 44px));
+      }
+      #appSidebar {
+        padding-top: calc(0.75rem + max(env(safe-area-inset-top, 0px), 44px));
+      }
     }
 
     @media (max-width: 639px) {
@@ -538,9 +562,10 @@
     }
 
     @media (min-width: 1024px) {
-      #aiAssistantFab {
-        bottom: 1.25rem;
-        right: 1.25rem;
+      #aiAssistantFab,
+      #floatingGeminiBtn {
+        bottom: 1.5rem;
+        right: 1.5rem;
       }
     }
   </style>
@@ -818,6 +843,13 @@
        ======================================================== -->
   <div id="appShell" class="hidden pb-24 lg:pb-0">
     <div id="sidebarBackdrop" onclick="toggleMobileSidebar(false)" class="hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-xs lg:hidden"></div>
+    <!-- Botão Flutuante Global do Conector Gemini (acessível de qualquer página) -->
+    <button type="button" id="floatingGeminiBtn" onclick="openGeminiFillModal()"
+      title="Conector Gemini — Preencher dados com IA" aria-label="Abrir Conector Gemini"
+      class="fixed right-4 lg:right-6 z-40 h-11 px-3.5 sm:px-4 rounded-full btn-accent shadow-xl flex items-center gap-2 hover:scale-105 active:scale-95 transition cursor-pointer">
+      <i data-lucide="wand-sparkles" class="w-4 h-4 shrink-0"></i>
+      <span class="text-xs font-bold tracking-tight">Gemini</span>
+    </button>
     <div class="min-h-screen flex">
       <!-- MENU LATERAL ESQUERDO (EXPANDIDO ~240px / RECOLHIDO 64px NO PC; GAVETA NO CELULAR/TABLET) -->
       <aside id="appSidebar" data-menu-layout="classic" aria-label="Menu lateral"
@@ -1065,9 +1097,10 @@
 
       <!-- CONTEÚDO PRINCIPAL À DIREITA (CABEÇALHO FIXO ~56px + ÁREA DE PÁGINAS) -->
       <div id="appMainWrap" class="flex-1 min-w-0 flex flex-col">
-        <!-- Cabeçalho Global Limpo (~56px) -->
-        <header id="globalTopHeader" class="sticky top-0 z-30 h-14 px-3 sm:px-6 border-b flex items-center justify-between gap-3"
+        <!-- Cabeçalho Global Limpo (~56px + safe-area iPhone) -->
+        <header id="globalTopHeader" class="sticky top-0 z-30 px-3 sm:px-6 border-b flex items-center"
           style="background: color-mix(in srgb, var(--bg-page) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-color: var(--border-card);">
+          <div class="w-full min-h-[56px] flex items-center justify-between gap-3">
           <div class="flex items-center gap-2.5 min-w-0">
             <button type="button" onclick="toggleDesktopOrMobileSidebar()" title="Alternar barra lateral" aria-label="Alternar barra lateral"
               class="w-8 h-8 rounded-xl surface-soft flex items-center justify-center text-muted hover:text-main transition cursor-pointer shrink-0">
@@ -1123,6 +1156,7 @@
                 </button>
               </div>
             </div>
+          </div>
           </div>
         </header>
 
