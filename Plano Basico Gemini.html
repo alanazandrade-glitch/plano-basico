@@ -894,52 +894,8 @@
           </div>
         </div>
 
-        <!-- BASE FIXA DA BARRA: TREINO DE HOJE COMPACTO + POMODORO + RODAPÉ -->
-        <div class="space-y-2 shrink-0">
-          <!-- Card Compacto de Treino de Hoje (acima do Pomodoro; oculto no modo recolhido) -->
-          <section id="homeCard-workout" class="sb-hide-collapsed surface-soft rounded-2xl border overflow-hidden transition-all" style="border-color: var(--border-card);">
-            <div onclick="toggleHomeWorkoutCollapse()" role="button" tabindex="0" class="px-3 py-2.5 space-y-1 cursor-pointer hover:opacity-90 transition">
-              <div class="flex items-center justify-between gap-1.5">
-                <span class="text-[9px] uppercase tracking-[0.06em] font-bold text-muted flex items-center gap-1 min-w-0 whitespace-nowrap">
-                  <i data-lucide="dumbbell" class="w-3 h-3 text-accent shrink-0"></i> Treino de hoje
-                </span>
-                <div class="flex items-center gap-1 shrink-0" onclick="event.stopPropagation()">
-                  <span id="homeWorkoutSyncBadge" class="hidden">Análise do dia</span>
-                  <button type="button" onclick="toggleHomeTodayWorkout()" id="homeWorkoutDoneBtn" class="w-5 h-5 rounded-full glass-card text-muted hover:text-main flex items-center justify-center transition cursor-pointer" title="Marcar treino como concluído" aria-label="Marcar treino como concluído">
-                    <i data-lucide="check" class="w-3 h-3"></i>
-                  </button>
-                  <button type="button" onclick="editHomeTodayWorkout(false)" class="w-5 h-5 rounded-full glass-card text-muted hover:text-main flex items-center justify-center transition cursor-pointer" title="Editar treino" aria-label="Editar treino">
-                    <i data-lucide="pencil" class="w-2.5 h-2.5"></i>
-                  </button>
-                  <button type="button" id="homeWorkoutCollapseBtn" onclick="toggleHomeWorkoutCollapse()" class="w-5 h-5 rounded-full glass-card text-muted hover:text-main flex items-center justify-center transition cursor-pointer" title="Expandir horário rápido e dica" aria-label="Expandir treino">
-                    <i data-lucide="chevron-down" class="w-3 h-3"></i>
-                  </button>
-                </div>
-              </div>
-              <div class="flex items-center justify-between gap-1.5 text-xs">
-                <span id="homeNextWorkoutName" onclick="event.stopPropagation(); goToWorkoutPlanner()" role="button" tabindex="0" class="font-bold text-main truncate cursor-pointer hover:underline">Descanso</span>
-                <span id="homeNextWorkoutDay" class="hidden">quarta-feira</span>
-                <button type="button" id="homeNextWorkoutTime" onclick="event.stopPropagation(); editHomeTodayWorkout(true)" title="Editar horário do treino"
-                  class="text-[11px] font-semibold text-muted hover:text-main tabular-nums shrink-0 cursor-pointer">18:30h</button>
-              </div>
-            </div>
-
-            <div id="homeWorkoutBody" class="hidden px-3 pb-2.5 pt-2 border-t space-y-2" style="border-color: var(--border-card);">
-              <div id="homeWorkoutQuickTimeBtns" class="grid grid-cols-4 gap-1">
-                <button type="button" data-qtime="06:30" onclick="setHomeWorkoutQuickTime('06:30')" class="home-qtime-btn py-1 rounded-lg glass-card text-[10px] font-semibold text-main tabular-nums transition cursor-pointer">06:30</button>
-                <button type="button" data-qtime="12:00" onclick="setHomeWorkoutQuickTime('12:00')" class="home-qtime-btn py-1 rounded-lg glass-card text-[10px] font-semibold text-main tabular-nums transition cursor-pointer">12:00</button>
-                <button type="button" data-qtime="18:30" onclick="setHomeWorkoutQuickTime('18:30')" class="home-qtime-btn py-1 rounded-lg glass-card text-[10px] font-semibold text-main tabular-nums transition cursor-pointer">18:30</button>
-                <button type="button" data-qtime="19:30" onclick="setHomeWorkoutQuickTime('19:30')" class="home-qtime-btn py-1 rounded-lg glass-card text-[10px] font-semibold text-main tabular-nums transition cursor-pointer">19:30</button>
-              </div>
-              <input id="homeWorkoutQuickTimeInput" type="time" onchange="setHomeWorkoutQuickTime(this.value)" aria-label="Escolher horário personalizado do treino"
-                class="w-full glass-card rounded-lg px-2 py-1 text-[11px] font-semibold text-main tabular-nums focus:outline-none focus:border-accent"/>
-              <div class="text-[10.5px] text-muted leading-snug not-italic space-y-0.5">
-                <p id="homeWorkoutSmartTip" class="text-main/90 not-italic">Separe a roupa antes para ir no horário.</p>
-                <p id="homeWorkoutSmartQuote" class="font-medium text-muted not-italic">“Você nunca se arrepende de um treino feito.”</p>
-              </div>
-            </div>
-          </section>
-
+        <!-- BASE FIXA DA BARRA: POMODORO + RODAPÉ -->
+        <div class="space-y-2.5 shrink-0">
           <!-- Mini Pomodoro no modo recolhido (botão circular com progresso em volta) -->
           <div id="sidebarPomodoroCollapsed" class="hidden items-center justify-center">
             <button type="button" onclick="toggleTaskPomodoro()" title="Iniciar / Pausar Pomodoro" aria-label="Iniciar ou pausar Pomodoro"
@@ -1229,12 +1185,15 @@
           <div class="lg:col-span-7 flex">
             <div class="glass-card p-5 flex flex-col gap-3.5 w-full">
               <div class="flex items-center justify-between gap-2">
-                <h3 class="text-sm font-bold text-main">Tarefas do Dia</h3>
-                <span id="homeTasksPendingBadge" class="text-xs font-medium text-muted tabular-nums">0 pendentes</span>
+                <div class="flex items-center gap-2 min-w-0">
+                  <h3 class="text-sm font-bold text-main">Tarefas do Dia</h3>
+                  <span id="homeTasksPendingBadge" class="text-[11px] font-medium text-muted tabular-nums">0 pendentes</span>
+                </div>
+                <button type="button" onclick="toggleQuickForm('homeTaskForm', 'newTaskInput')" class="px-3 py-1 rounded-full btn-accent text-[11px] font-semibold shrink-0 cursor-pointer">+ Tarefa</button>
               </div>
 
-              <!-- Linha de adição rápida sempre pronta (com botão Mais para opções extras) -->
-              <form id="homeTaskForm" onsubmit="addTask(event)" class="space-y-2">
+              <!-- Formulário recolhido sob o botão + Tarefa -->
+              <form id="homeTaskForm" onsubmit="addTask(event)" class="hidden space-y-2">
                 <div class="flex items-center gap-1.5">
                   <input id="newTaskInput" type="text" placeholder="+ Adicionar tarefa..."
                     class="flex-1 min-w-0 surface-soft rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-accent"/>
@@ -1304,18 +1263,13 @@
               </div>
             </div>
 
-            <!-- Card Estudo do Dia compacto com dica recolhível -->
+            <!-- Card Estudo do Dia compacto (sincronizado exclusivamente com o Ciclo de Estudos) -->
             <div class="glass-card p-5 flex flex-col justify-between gap-3 flex-1">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-sm font-bold text-main">Estudo do Dia</span>
-                <div class="flex items-center gap-1">
-                  <div class="inline-flex rounded-full surface-soft p-0.5 text-[9.5px]" role="group" aria-label="Fonte do Estudo do Dia">
-                    <button type="button" id="homeStudySourceCycle" onclick="setHomeStudySource('cycle')"
-                      class="px-2 py-0.5 rounded-full font-semibold transition">Ciclo</button>
-                    <button type="button" id="homeStudySourcePlanner" onclick="setHomeStudySource('planner')"
-                      class="px-2 py-0.5 rounded-full font-semibold transition">Plano</button>
-                  </div>
-                  <button type="button" onclick="switchTab('studies')" class="p-1.5 rounded-full surface-soft text-muted hover:text-main transition" title="Editar disciplinas e estudos">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full surface-soft text-[10px] font-semibold text-muted">Ciclo de estudos</span>
+                  <button type="button" onclick="switchTab('studies'); switchStudyMainTab('planejamento');" class="p-1.5 rounded-full surface-soft text-muted hover:text-main transition cursor-pointer" title="Editar ciclo de estudos">
                     <i data-lucide="pencil" class="w-3 h-3"></i>
                   </button>
                 </div>
@@ -1423,7 +1377,54 @@
           </div>
         </section>
 
-        <!-- Treino de hoje movido para a barra lateral acima do Pomodoro -->
+        <!-- Card Horizontal de Treino de Hoje (de volta na página inicial) -->
+        <section id="homeCard-workout" class="glass-card overflow-hidden">
+          <div onclick="toggleHomeWorkoutCollapse()" role="button" tabindex="0" class="px-5 py-3 flex flex-wrap items-center justify-between gap-2 cursor-pointer hover:opacity-90 transition">
+            <div class="flex items-center gap-2 min-w-0 flex-wrap">
+              <strong class="text-xs sm:text-[13px] font-bold text-main">Treino de hoje</strong>
+              <span class="text-muted opacity-50">·</span>
+              <span id="homeNextWorkoutName" onclick="event.stopPropagation(); goToWorkoutPlanner()" role="button" tabindex="0" class="text-xs sm:text-[13px] font-medium text-main cursor-pointer hover:underline truncate">Descanso</span>
+              <span class="text-muted opacity-50">·</span>
+              <span id="homeNextWorkoutDay" class="text-xs text-muted hidden sm:inline">quarta-feira</span>
+              <span class="text-muted opacity-50 hidden sm:inline">·</span>
+              <button type="button" id="homeNextWorkoutTime" onclick="event.stopPropagation(); editHomeTodayWorkout(true)" title="Editar horário do treino"
+                class="text-xs font-semibold text-main tabular-nums hover:underline cursor-pointer">18:30h</button>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
+              <span id="homeWorkoutSyncBadge" class="hidden sm:inline-block text-[10px] font-medium px-2 py-0.5 rounded-full surface-soft text-muted">Análise do dia</span>
+              <button type="button" onclick="toggleHomeTodayWorkout()" id="homeWorkoutDoneBtn" class="w-7 h-7 rounded-full surface-soft text-muted hover:text-main flex items-center justify-center transition cursor-pointer" title="Marcar treino de hoje como concluído" aria-label="Marcar treino como concluído">
+                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+              </button>
+              <button type="button" onclick="editHomeTodayWorkout(false)" class="w-7 h-7 rounded-full surface-soft text-muted hover:text-main flex items-center justify-center transition cursor-pointer" title="Editar detalhes do treino" aria-label="Editar treino">
+                <i data-lucide="pencil" class="w-3 h-3"></i>
+              </button>
+              <button type="button" id="homeWorkoutCollapseBtn" onclick="toggleHomeWorkoutCollapse()" class="w-7 h-7 rounded-full surface-soft text-muted hover:text-main flex items-center justify-center transition cursor-pointer" title="Expandir ou recolher horário rápido" aria-label="Expandir treino">
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="homeWorkoutBody" class="hidden px-5 pb-4 pt-3 border-t space-y-2.5" style="border-color: var(--border-card); background: color-mix(in srgb, var(--surface-soft) 55%, var(--bg-card));">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-medium text-muted">Horário rápido:</span>
+              <div id="homeWorkoutQuickTimeBtns" class="flex flex-wrap items-center gap-1.5">
+                <button type="button" data-qtime="06:30" onclick="setHomeWorkoutQuickTime('06:30')" class="home-qtime-btn px-2.5 py-1 rounded-full surface-soft text-[11px] font-semibold text-main tabular-nums transition cursor-pointer">06:30</button>
+                <button type="button" data-qtime="12:00" onclick="setHomeWorkoutQuickTime('12:00')" class="home-qtime-btn px-2.5 py-1 rounded-full surface-soft text-[11px] font-semibold text-main tabular-nums transition cursor-pointer">12:00</button>
+                <button type="button" data-qtime="18:30" onclick="setHomeWorkoutQuickTime('18:30')" class="home-qtime-btn px-2.5 py-1 rounded-full surface-soft text-[11px] font-semibold text-main tabular-nums transition cursor-pointer">18:30</button>
+                <button type="button" data-qtime="19:30" onclick="setHomeWorkoutQuickTime('19:30')" class="home-qtime-btn px-2.5 py-1 rounded-full surface-soft text-[11px] font-semibold text-main tabular-nums transition cursor-pointer">19:30</button>
+              </div>
+              <input id="homeWorkoutQuickTimeInput" type="time" onchange="setHomeWorkoutQuickTime(this.value)" aria-label="Escolher horário personalizado do treino"
+                class="surface-soft rounded-xl px-2.5 py-1 text-xs font-semibold text-main tabular-nums focus:outline-none focus:border-accent"/>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] text-muted not-italic">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0 text-accent"></i>
+              <span id="homeWorkoutSmartTip" class="text-main/90 not-italic">Separe a roupa antes para ir no horário.</span>
+              <span class="opacity-40">•</span>
+              <span id="homeWorkoutSmartQuote" class="font-medium text-main not-italic">“Você nunca se arrepende de um treino feito.”</span>
+            </div>
+          </div>
+        </section>
+
         <!-- Atalhos antigos movidos para o menu ⋮ do cabeçalho -->
         <section id="homeBottomActions" class="hidden" aria-hidden="true"></section>
 
@@ -1507,13 +1508,16 @@
             </div>
 
             <div id="agendaRightPanelTasks" class="flex flex-col gap-3 flex-1">
-              <div>
-                <h3 id="agendaSelectedDateTitle" class="text-sm font-bold text-main capitalize">Dia selecionado</h3>
-                <div id="agendaHolidayBadge" class="hidden mt-1.5 px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-400/30 text-[11px] text-rose-400">
-                  <span id="agendaHolidayText"></span>
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <h3 id="agendaSelectedDateTitle" class="text-sm font-bold text-main capitalize truncate">Dia selecionado</h3>
+                  <div id="agendaHolidayBadge" class="hidden mt-1.5 px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-400/30 text-[11px] text-rose-400">
+                    <span id="agendaHolidayText"></span>
+                  </div>
                 </div>
+                <button type="button" onclick="toggleQuickForm('agendaTaskForm', 'agendaNewTaskInput')" class="px-3 py-1 rounded-full btn-accent text-[11px] font-semibold shrink-0 cursor-pointer">+ Tarefa</button>
               </div>
-              <form onsubmit="addAgendaTask(event)" class="flex gap-1.5">
+              <form id="agendaTaskForm" onsubmit="addAgendaTask(event)" class="hidden flex gap-1.5">
                 <input id="agendaNewTaskTimeInput" type="time"
                   class="surface-soft rounded-xl px-2 py-2 text-xs focus:outline-none focus:border-accent"/>
                 <input id="agendaNewTaskInput" type="text" placeholder="Nova tarefa para este dia..."
@@ -1537,13 +1541,13 @@
             <h3 class="text-sm font-bold text-main flex items-center gap-2">
               <i data-lucide="calendar-range" class="w-4 h-4 text-accent"></i> Eventos do mês
             </h3>
-            <span class="text-[11px] text-muted">Próximos compromissos e feriados</span>
+            <button type="button" onclick="toggleQuickForm('agendaEventForm', 'simpleEventTitle')" class="px-3 py-1 rounded-full btn-accent text-[11px] font-semibold shrink-0 cursor-pointer">+ Evento</button>
           </div>
-          <form onsubmit="addSimpleEvent(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-1.5">
+          <form id="agendaEventForm" onsubmit="addSimpleEvent(event)" class="hidden grid grid-cols-1 sm:grid-cols-12 gap-1.5">
             <input id="simpleEventDate" type="date" required class="sm:col-span-3 surface-soft rounded-xl px-2.5 py-2 text-xs focus:outline-none focus:border-accent"/>
             <input id="simpleEventTime" type="time" class="sm:col-span-2 surface-soft rounded-xl px-2 py-2 text-xs focus:outline-none focus:border-accent"/>
             <input id="simpleEventTitle" type="text" required placeholder="Nome do evento..." class="sm:col-span-5 surface-soft rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-accent"/>
-            <button type="submit" class="sm:col-span-2 py-2 rounded-xl btn-accent text-xs font-bold">+ Evento</button>
+            <button type="submit" class="sm:col-span-2 py-2 rounded-xl btn-accent text-xs font-bold cursor-pointer">Salvar</button>
           </form>
           <div id="agendaUpcomingList" class="space-y-2 max-h-64 overflow-y-auto pr-0.5 flex-1"></div>
         </section>
@@ -1886,25 +1890,9 @@
             </div>
           </section>
 
-          <!-- Radar de Concursos compacto -->
-          <section class="glass-card p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <i data-lucide="radar" class="w-4 h-4 text-accent"></i>
-                <h3 class="text-xs uppercase tracking-wider font-bold text-main">Radar & Atualizações de Concursos</h3>
-              </div>
-              <div class="flex items-center gap-2">
-                <button type="button" onclick="openContestRadarModal()" class="px-3 py-1 rounded-full surface-soft hover:border-accent border border-transparent text-[11px] font-semibold text-main cursor-pointer">Filtros do Radar</button>
-                <a href="https://www.estrategiaconcursos.com.br/blog/concursos-abertos/" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-full surface-soft hover:border-accent border border-transparent text-[11px] font-semibold text-accent flex items-center gap-1">
-                  Portal Estratégia <i data-lucide="external-link" class="w-3 h-3"></i>
-                </a>
-              </div>
-            </div>
-            <div id="studyOverviewRadarBody" class="space-y-1.5"></div>
-          </section>
-
           <!-- Compatibilidade legada -->
           <div class="hidden" aria-hidden="true">
+            <div id="studyOverviewRadarBody"></div>
             <select id="studyPlatformSelect"></select>
             <input id="studyPlatformTitle" />
             <input id="studyPlatformUrl" />
@@ -1917,17 +1905,20 @@
              ABA 3: DISCIPLINAS (CONTEÚDOS, ASSUNTOS E PROGRESSO)
              ======================================================== -->
         <div id="study-panel-edital" class="hidden space-y-4">
-          <div class="glass-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <form onsubmit="addSubject(event)" class="flex gap-2 flex-1 max-w-lg">
+          <div class="glass-card p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleQuickForm('studyAddSubjectForm', 'newSubjectInput')" class="px-3.5 py-1.5 rounded-full btn-accent text-xs font-semibold shrink-0 cursor-pointer">+ Disciplina</button>
+                <span id="stEditalProgressPct" class="px-3 py-1 rounded-full bg-accent-soft text-accent text-xs font-bold tabular-nums shrink-0">0%</span>
+              </div>
+              <input id="studySubjectSearch" type="text" oninput="renderStudies()" placeholder="Buscar disciplina..."
+                class="surface-soft rounded-full px-3.5 py-1.5 text-xs w-full sm:w-56 focus:outline-none focus:border-accent"/>
+            </div>
+            <form id="studyAddSubjectForm" onsubmit="addSubject(event)" class="hidden flex gap-2">
               <input id="newSubjectInput" type="text" placeholder="Nova disciplina (ex.: Direito Constitucional)"
                 class="flex-1 min-w-0 surface-soft rounded-full px-4 py-2 text-xs focus:outline-none focus:border-accent"/>
-              <button type="submit" class="px-4 py-2 rounded-full btn-accent text-xs font-bold shrink-0 cursor-pointer">+ Disciplina</button>
+              <button type="submit" class="px-4 py-2 rounded-full btn-accent text-xs font-bold shrink-0 cursor-pointer">Salvar</button>
             </form>
-            <div class="flex items-center gap-2">
-              <input id="studySubjectSearch" type="text" oninput="renderStudies()" placeholder="Buscar disciplina..."
-                class="surface-soft rounded-full px-4 py-2 text-xs w-full sm:w-52 focus:outline-none focus:border-accent"/>
-              <span id="stEditalProgressPct" class="px-3 py-1.5 rounded-full bg-accent-soft text-accent text-xs font-bold tabular-nums shrink-0">0%</span>
-            </div>
           </div>
 
           <!-- Grid Compacto de Cards de Disciplinas (clicar abre #subjectDetailModal com tópicos) -->
@@ -1968,13 +1959,16 @@
                   <h4 class="text-xs uppercase tracking-wider font-bold text-main">Sequência & Distribuição</h4>
                   <span id="stCycleProgressTime" class="text-[11px] font-semibold text-accent tabular-nums">0h 00min / 0h 00min</span>
                 </div>
-                <button type="button" onclick="togglePersistentStudyCard('cy-seq')" id="minBtn-cy-seq" class="p-1.5 rounded-lg surface-soft text-muted hover:text-main"><i data-lucide="chevron-up" class="w-3.5 h-3.5"></i></button>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="toggleQuickForm('studyAddCycleBlockForm', 'manualCycleSubject')" class="px-3 py-1 rounded-full btn-accent text-[11px] font-semibold cursor-pointer">+ Bloco</button>
+                  <button type="button" onclick="togglePersistentStudyCard('cy-seq')" id="minBtn-cy-seq" class="p-1.5 rounded-lg surface-soft text-muted hover:text-main"><i data-lucide="chevron-up" class="w-3.5 h-3.5"></i></button>
+                </div>
               </div>
               <div id="cardBody-cy-seq" class="space-y-3">
-                <form onsubmit="addManualCycleBlock(event)" class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+                <form id="studyAddCycleBlockForm" onsubmit="addManualCycleBlock(event)" class="hidden flex flex-wrap sm:flex-nowrap items-center gap-2">
                   <select id="manualCycleSubject" class="flex-1 min-w-0 surface-soft rounded-xl px-3 py-2 text-xs font-medium focus:outline-none"></select>
                   <input id="manualCycleMin" type="number" min="15" max="240" step="5" value="60" class="w-20 surface-soft rounded-xl px-2.5 py-2 text-xs font-semibold text-center"/>
-                  <button type="submit" class="px-3.5 py-2 rounded-xl btn-accent text-xs font-bold shrink-0 cursor-pointer">+ Bloco</button>
+                  <button type="submit" class="px-3.5 py-2 rounded-xl btn-accent text-xs font-bold shrink-0 cursor-pointer">Salvar</button>
                 </form>
                 <div id="stCycleSequenceList" class="space-y-2 max-h-80 overflow-y-auto pr-0.5"></div>
               </div>
@@ -2098,15 +2092,15 @@
                 <h3 class="text-xs uppercase tracking-wider font-bold text-main">Desempenho por Disciplina</h3>
                 <button type="button" onclick="togglePersistentStudyCard('perf-table')" id="minBtn-perf-table" class="p-1.5 rounded-lg surface-soft text-muted hover:text-main"><i data-lucide="chevron-up" class="w-3.5 h-3.5"></i></button>
               </div>
-              <div id="cardBody-perf-table" class="max-h-72 overflow-y-auto pr-0.5">
-                <table class="w-full text-left border-collapse text-xs">
+              <div id="cardBody-perf-table" class="max-h-72 overflow-y-auto overflow-x-hidden pr-0.5">
+                <table class="w-full table-fixed text-left border-collapse text-[11px] sm:text-xs">
                   <thead>
-                    <tr class="text-[10px] uppercase tracking-wider text-muted border-b" style="border-color: var(--border-card);">
-                      <th class="py-2 pr-2">Disciplina</th>
-                      <th class="py-2 px-2 text-right">Horas</th>
-                      <th class="py-2 px-2 text-right text-emerald-400">✓</th>
-                      <th class="py-2 px-2 text-right text-rose-400">×</th>
-                      <th class="py-2 pl-2 text-right">%</th>
+                    <tr class="text-[9.5px] sm:text-[10px] uppercase tracking-wider text-muted border-b" style="border-color: var(--border-card);">
+                      <th class="py-2 pr-1.5">Disciplina</th>
+                      <th class="py-2 px-1 text-right w-[56px] sm:w-[68px] whitespace-nowrap">Horas</th>
+                      <th class="py-2 px-1 text-right text-emerald-400 w-[26px] sm:w-[34px] whitespace-nowrap">✓</th>
+                      <th class="py-2 px-1 text-right text-rose-400 w-[26px] sm:w-[34px] whitespace-nowrap">×</th>
+                      <th class="py-2 pl-1 text-right w-[38px] sm:w-[46px] whitespace-nowrap">%</th>
                     </tr>
                   </thead>
                   <tbody id="stPerfSubjectsTable" class="divide-y" style="border-color: var(--border-card);"></tbody>
@@ -3255,10 +3249,13 @@
           <!-- Esquerda: minhas tarefas, com busca e filtros -->
           <div class="glass-card p-4 sm:p-5 space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-bold text-main flex items-center gap-2">
-                <i data-lucide="list-checks" class="w-4 h-4 text-accent"></i> Minhas tarefas
-              </h3>
-              <span id="workKpiPct" class="text-[11px] font-semibold text-muted tabular-nums">0%</span>
+              <div class="flex items-center gap-2">
+                <h3 class="text-sm font-bold text-main flex items-center gap-2">
+                  <i data-lucide="list-checks" class="w-4 h-4 text-accent"></i> Minhas tarefas
+                </h3>
+                <span id="workKpiPct" class="text-[11px] font-semibold text-muted tabular-nums">0%</span>
+              </div>
+              <button type="button" onclick="toggleQuickForm('workTaskForm', 'workTaskTitle')" class="px-3 py-1 rounded-full btn-accent text-[11px] font-semibold shrink-0 cursor-pointer">+ Tarefa</button>
             </div>
 
             <div class="flex flex-col sm:flex-row gap-2">
@@ -3272,17 +3269,17 @@
               </div>
             </div>
 
-            <form onsubmit="addWorkTask(event)" class="flex flex-wrap sm:flex-nowrap gap-1.5">
+            <form id="workTaskForm" onsubmit="addWorkTask(event)" class="hidden flex flex-wrap sm:flex-nowrap gap-1.5">
               <input id="workTaskTitle" type="text" required placeholder="Nova tarefa..."
                 class="flex-1 min-w-[140px] surface-soft rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-accent"/>
               <input id="workTaskDue" type="date"
                 class="surface-soft rounded-xl px-2 py-1.5 text-xs focus:outline-none focus:border-accent"/>
               <select id="workTaskPriority" class="surface-soft rounded-xl px-2 py-1.5 text-xs focus:outline-none">
-                <option value="Alta" class="bg-[#161a1e] text-white">Alta</option>
-                <option value="Média" class="bg-[#161a1e] text-white">Média</option>
-                <option value="Baixa" class="bg-[#161a1e] text-white">Baixa</option>
+                <option value="Alta">Alta</option>
+                <option value="Média">Média</option>
+                <option value="Baixa">Baixa</option>
               </select>
-              <button type="submit" class="px-3 py-1.5 rounded-xl btn-accent text-xs shrink-0">+</button>
+              <button type="submit" class="px-3 py-1.5 rounded-xl btn-accent text-xs font-semibold shrink-0 cursor-pointer">Salvar</button>
             </form>
 
             <div id="workTasksList" class="space-y-1.5 max-h-64 overflow-y-auto pr-0.5"></div>
@@ -3294,20 +3291,23 @@
               <h3 class="text-sm font-bold text-main flex items-center gap-2">
                 <i data-lucide="calendar-days" class="w-4 h-4" style="color: var(--color-blue);"></i> Agenda semanal
               </h3>
-              <button type="button" onclick="switchTab('agenda')"
-                class="px-3 py-1 rounded-full surface-soft text-[11px] font-semibold text-main hover:border-accent border border-transparent">
-                Calendário completo →
-              </button>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="toggleQuickForm('workEventForm', 'workEventTitle')" class="px-3 py-1 rounded-full btn-accent text-[11px] font-semibold cursor-pointer">+ Compromisso</button>
+                <button type="button" onclick="switchTab('agenda')"
+                  class="px-2.5 py-1 rounded-full surface-soft text-[11px] font-semibold text-main hover:border-accent border border-transparent cursor-pointer">
+                  Calendário →
+                </button>
+              </div>
             </div>
 
             <div id="workWeekStrip" class="grid grid-cols-7 gap-1.5"></div>
 
-            <form onsubmit="addWorkEvent(event)" class="flex gap-1.5">
+            <form id="workEventForm" onsubmit="addWorkEvent(event)" class="hidden flex gap-1.5">
               <input id="workEventTitle" type="text" required placeholder="Compromisso neste dia..."
                 class="flex-1 surface-soft rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-accent"/>
               <input id="workEventTime" type="time"
                 class="surface-soft rounded-xl px-2 py-1.5 text-xs focus:outline-none focus:border-accent"/>
-              <button type="submit" class="px-3 py-1.5 rounded-xl btn-accent text-xs shrink-0">+</button>
+              <button type="submit" class="px-3 py-1.5 rounded-xl btn-accent text-xs font-semibold shrink-0 cursor-pointer">Salvar</button>
             </form>
 
             <div id="workEventsList" class="space-y-1.5 max-h-56 overflow-y-auto pr-0.5"></div>
@@ -3319,18 +3319,21 @@
           <!-- Esquerda: compras e despesas profissionais -->
           <div class="glass-card p-4 sm:p-5 space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-bold text-main flex items-center gap-2">
-                <i data-lucide="shopping-bag" class="w-4 h-4 text-accent"></i> Compras e despesas profissionais
-              </h3>
-              <span id="workPurchasesTotal" class="text-xs font-bold text-accent tabular-nums">R$ 0,00</span>
+              <div class="flex items-center gap-2 min-w-0">
+                <h3 class="text-sm font-bold text-main flex items-center gap-2 truncate">
+                  <i data-lucide="shopping-bag" class="w-4 h-4 text-accent shrink-0"></i> Compras e despesas
+                </h3>
+                <span id="workPurchasesTotal" class="text-xs font-bold text-accent tabular-nums shrink-0">R$ 0,00</span>
+              </div>
+              <button type="button" onclick="toggleQuickForm('workPurchaseForm', 'workPurchaseTitle')" class="px-3 py-1 rounded-full btn-accent text-[11px] font-semibold shrink-0 cursor-pointer">+ Despesa</button>
             </div>
 
-            <form onsubmit="addWorkPurchase(event)" class="flex gap-1.5">
+            <form id="workPurchaseForm" onsubmit="addWorkPurchase(event)" class="hidden flex gap-1.5">
               <input id="workPurchaseTitle" type="text" required placeholder="Item ou despesa..."
                 class="flex-1 surface-soft rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-accent"/>
               <input id="workPurchaseAmount" type="number" step="0.01" min="0" placeholder="R$ 0,00"
                 class="w-24 surface-soft rounded-xl px-2.5 py-1.5 text-xs focus:outline-none focus:border-accent"/>
-              <button type="submit" class="px-3 py-1.5 rounded-xl btn-accent text-xs shrink-0">+ Adicionar</button>
+              <button type="submit" class="px-3 py-1.5 rounded-xl btn-accent text-xs font-semibold shrink-0 cursor-pointer">Salvar</button>
             </form>
 
             <div id="workPurchasesList" class="space-y-1.5 max-h-48 overflow-y-auto pr-0.5"></div>
@@ -3366,15 +3369,18 @@
            MÓDULO: CASA & COMPRAS (AMBIENTES, LISTA DE DESEJOS E LISTA DE COMPRAS)
            ======================================================== -->
       <main id="view-casa" class="hidden w-full space-y-4">
-        <section class="pt-1 pb-3 border-b flex flex-wrap items-end justify-between gap-3" style="border-color: var(--border-card);">
-          <div class="space-y-1">
-            <h2 class="text-2xl sm:text-[26px] font-bold text-main tracking-tight leading-tight">Casa e Compras</h2>
-            <p id="casaSubtitle" class="text-xs sm:text-[13px] text-muted leading-relaxed">Ambientes com etapas de organização, lista de desejos e lista de compras integrada.</p>
+        <section class="pt-1 pb-3 border-b space-y-2.5" style="border-color: var(--border-card);">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div class="space-y-1">
+              <h2 class="text-2xl sm:text-[26px] font-bold text-main tracking-tight leading-tight">Casa e Compras</h2>
+              <p id="casaSubtitle" class="text-xs sm:text-[13px] text-muted leading-relaxed">Ambientes com etapas de organização, lista de desejos e lista de compras integrada.</p>
+            </div>
+            <button type="button" onclick="toggleQuickForm('casaRoomAddForm', 'newCasaRoomInput')" class="px-3.5 py-1.5 rounded-full btn-accent text-xs font-semibold shrink-0 cursor-pointer">+ Ambiente</button>
           </div>
-          <form onsubmit="addCasaRoom(event)" class="flex items-center gap-1.5">
+          <form id="casaRoomAddForm" onsubmit="addCasaRoom(event)" class="hidden flex items-center gap-1.5 max-w-md">
             <input id="newCasaRoomInput" type="text" placeholder="Novo ambiente (ex.: Varanda)..."
-              class="surface-soft rounded-full px-3.5 py-1.5 text-xs focus:outline-none focus:border-accent w-48 sm:w-56"/>
-            <button type="submit" class="px-3.5 py-1.5 rounded-full btn-accent text-xs font-semibold shrink-0">+ Ambiente</button>
+              class="flex-1 min-w-0 surface-soft rounded-full px-3.5 py-1.5 text-xs focus:outline-none focus:border-accent"/>
+            <button type="submit" class="px-3.5 py-1.5 rounded-full btn-accent text-xs font-semibold shrink-0 cursor-pointer">Salvar</button>
           </form>
         </section>
 
@@ -3386,10 +3392,13 @@
           <!-- Lista de Desejos -->
           <div class="lg:col-span-6 glass-card p-5 space-y-3.5">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-bold text-main">Lista de desejos</h3>
-              <span id="casaWishSummary" class="text-xs text-muted tabular-nums">0 item(ns)</span>
+              <div class="flex items-center gap-2 min-w-0">
+                <h3 class="text-sm font-bold text-main">Lista de desejos</h3>
+                <span id="casaWishSummary" class="text-xs text-muted tabular-nums truncate">0 item(ns)</span>
+              </div>
+              <button type="button" onclick="toggleQuickForm('casaWishForm', 'casaWishTitle')" class="px-3 py-1 rounded-full btn-accent text-[11px] font-semibold shrink-0 cursor-pointer">+ Desejo</button>
             </div>
-            <form onsubmit="addCasaWish(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <form id="casaWishForm" onsubmit="addCasaWish(event)" class="hidden grid grid-cols-1 sm:grid-cols-12 gap-2">
               <input id="casaWishTitle" type="text" required placeholder="Item desejado..."
                 class="sm:col-span-7 surface-soft rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-accent"/>
               <select id="casaWishRoom" class="sm:col-span-5 surface-soft rounded-xl px-2.5 py-2 text-xs focus:outline-none focus:border-accent"></select>
@@ -3397,29 +3406,32 @@
                 class="sm:col-span-5 surface-soft rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-accent"/>
               <input id="casaWishUrl" type="url" placeholder="Link ou foto (opcional)"
                 class="sm:col-span-5 surface-soft rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-accent"/>
-              <button type="submit" class="sm:col-span-2 py-2 rounded-xl btn-accent text-xs font-bold">+</button>
+              <button type="submit" class="sm:col-span-2 py-2 rounded-xl btn-accent text-xs font-bold cursor-pointer">Salvar</button>
             </form>
             <div id="casaWishList" class="space-y-2 max-h-72 overflow-y-auto pr-0.5"></div>
           </div>
 
-          <!-- Lista de Compras (sincronizada com a Agenda) -->
+          <!-- Lista de Compras -->
           <div class="lg:col-span-6 glass-card p-5 space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-sm font-bold text-main">Lista de compras</h3>
-              <div id="casaShoppingFilters" class="inline-flex items-center gap-1 surface-soft p-1 rounded-full">
-                <button type="button" data-csfilter="all" onclick="setCasaShoppingFilter('all')" class="px-3 py-1 rounded-full text-[11px] font-semibold btn-accent">Todos</button>
-                <button type="button" data-csfilter="Mercado" onclick="setCasaShoppingFilter('Mercado')" class="px-3 py-1 rounded-full text-[11px] font-semibold text-muted hover:text-main">Mercado</button>
-                <button type="button" data-csfilter="Casa" onclick="setCasaShoppingFilter('Casa')" class="px-3 py-1 rounded-full text-[11px] font-semibold text-muted hover:text-main">Casa</button>
+              <div class="flex items-center gap-2">
+                <div id="casaShoppingFilters" class="inline-flex items-center gap-1 surface-soft p-1 rounded-full">
+                  <button type="button" data-csfilter="all" onclick="setCasaShoppingFilter('all')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold btn-accent">Todos</button>
+                  <button type="button" data-csfilter="Mercado" onclick="setCasaShoppingFilter('Mercado')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold text-muted hover:text-main">Mercado</button>
+                  <button type="button" data-csfilter="Casa" onclick="setCasaShoppingFilter('Casa')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold text-muted hover:text-main">Casa</button>
+                </div>
+                <button type="button" onclick="toggleQuickForm('casaShoppingForm', 'casaShoppingInput')" class="px-3 py-1 rounded-full btn-accent text-[11px] font-semibold shrink-0 cursor-pointer">+ Item</button>
               </div>
             </div>
-            <form onsubmit="addCasaShoppingItem(event)" class="flex flex-wrap sm:flex-nowrap gap-1.5">
+            <form id="casaShoppingForm" onsubmit="addCasaShoppingItem(event)" class="hidden flex flex-wrap sm:flex-nowrap gap-1.5">
               <input id="casaShoppingInput" type="text" required placeholder="Adicionar item..."
                 class="flex-1 min-w-[140px] surface-soft rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-accent"/>
               <select id="casaShoppingCat" class="surface-soft rounded-xl px-2.5 py-2 text-xs focus:outline-none">
                 <option value="Mercado">Mercado</option>
                 <option value="Casa">Casa</option>
               </select>
-              <button type="submit" class="px-4 py-2 rounded-xl btn-accent text-xs font-semibold shrink-0">Adicionar</button>
+              <button type="submit" class="px-4 py-2 rounded-xl btn-accent text-xs font-semibold shrink-0 cursor-pointer">Salvar</button>
             </form>
             <div id="casaShoppingList" class="space-y-2 max-h-72 overflow-y-auto pr-0.5"></div>
           </div>
@@ -8790,54 +8802,14 @@
           : 'px-2 py-0.5 rounded-full font-semibold transition text-muted hover:text-main';
       }
 
+      const unifiedStudy = typeof getUnifiedCycleStudySuggestion === 'function'
+        ? getUnifiedCycleStudySuggestion()
+        : { subject: 'Nenhuma disciplina ainda', topic: 'Cadastre seu ciclo de estudos em Estudos', minutes: 50, accuracy: null, hasData: false };
       const subjects = state.studies?.subjects || [];
-      let pickedSubject = subjects.length ? subjects[0].name : 'Nenhuma disciplina ainda';
-      let pickedTopic = subjects.length ? 'Revisão e questões do dia' : 'Cadastre suas disciplinas em Estudos';
-      let pickedMinutes = 50;
-      let pickedAccuracy = null;
-
-      const calcSubAccuracy = (sub) => {
-        const topics = sub?.topics || [];
-        const q = topics.reduce((a, t) => a + (Number(t.questions) || 0), 0);
-        const c = topics.reduce((a, t) => a + (Number(t.correct) || 0), 0);
-        return q > 0 ? Math.round((c / q) * 100) : null;
-      };
-
-      const pickSmartFromSubjects = () => {
-        if (!subjects.length) return;
-        const ranked = subjects.map(s => {
-          const acc = calcSubAccuracy(s);
-          const pendingTopic = (s.topics || []).find(t => !t.done);
-          return { sub: s, acc: acc === null ? 55 : acc, hasPending: !!pendingTopic, pendingTopic };
-        }).sort((a, b) => {
-          if (a.hasPending !== b.hasPending) return a.hasPending ? -1 : 1;
-          return a.acc - b.acc;
-        });
-        const best = ranked[0];
-        if (best) {
-          pickedSubject = best.sub.name;
-          pickedTopic = best.pendingTopic?.title || (best.sub.topics?.[0]?.title) || 'Revisão geral do conteúdo';
-          pickedAccuracy = calcSubAccuracy(best.sub);
-        }
-      };
-
-      if (source === 'planner') {
-        const plannerDays = state.studies?.planner?.days || [];
-        const pDay = plannerDays[activeDayIdx] || plannerDays[todayPlanIdx];
-        const blocks = Array.isArray(pDay?.blocks) ? pDay.blocks : [];
-        const block = blocks.find(b => !b.done) || blocks[0];
-        if (block && block.subject) {
-          pickedSubject = block.subject;
-          pickedMinutes = Number(block.minutes) || 50;
-          const matchSub = subjects.find(s => s.name.toLowerCase() === block.subject.toLowerCase());
-          pickedTopic = block.topic || matchSub?.topics?.find(t => !t.done)?.title || matchSub?.topics?.[0]?.title || 'Revisão dirigida e questões';
-          pickedAccuracy = matchSub ? calcSubAccuracy(matchSub) : null;
-        } else {
-          pickSmartFromSubjects();
-        }
-      } else {
-        pickSmartFromSubjects();
-      }
+      let pickedSubject = unifiedStudy.subject;
+      let pickedTopic = unifiedStudy.topic;
+      let pickedMinutes = unifiedStudy.minutes;
+      let pickedAccuracy = unifiedStudy.accuracy;
 
       const getSmartStudyTip = (subj, topic, acc) => {
         if (!subjects.length) {
@@ -14419,11 +14391,11 @@
               const bc = pctBadgeColors(r.pct, r.tot);
               return `
                 <tr class="hover:bg-white/[0.03] cursor-pointer" onclick="openSubjectDetailModal('${r.sub.id}')">
-                  <td class="py-2 pr-2 font-semibold text-main"><span class="inline-flex items-center gap-2"><span class="w-1.5 h-3.5 rounded-full" style="background:${r.color}"></span>${r.sub.name}</span></td>
-                  <td class="py-2 px-2 text-right text-muted tabular-nums">${fmtStudyHM(r.min)}</td>
-                  <td class="py-2 px-2 text-right text-emerald-400 font-semibold tabular-nums">${r.cor}</td>
-                  <td class="py-2 px-2 text-right text-rose-400 font-semibold tabular-nums">${r.wrg}</td>
-                  <td class="py-2 pl-2 text-right"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold" style="background:${bc.bg}; color:${bc.color};">${r.tot ? `${r.pct}%` : '-'}</span></td>
+                  <td class="py-2 pr-1.5 font-semibold text-main whitespace-nowrap overflow-hidden"><div class="flex items-center gap-1.5 min-w-0"><span class="w-1.5 h-3 rounded-full shrink-0" style="background:${r.color}"></span><span class="truncate">${r.sub.name}</span></div></td>
+                  <td class="py-2 px-1 text-right text-muted tabular-nums whitespace-nowrap">${fmtStudyHM(r.min)}</td>
+                  <td class="py-2 px-1 text-right text-emerald-400 font-semibold tabular-nums whitespace-nowrap">${r.cor}</td>
+                  <td class="py-2 px-1 text-right text-rose-400 font-semibold tabular-nums whitespace-nowrap">${r.wrg}</td>
+                  <td class="py-2 pl-1 text-right whitespace-nowrap"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold" style="background:${bc.bg}; color:${bc.color};">${r.tot ? `${r.pct}%` : '-'}</span></td>
                 </tr>
               `;
             }).join('')
@@ -15666,26 +15638,33 @@
             ? 'background: rgba(248, 113, 113, 0.22); color: var(--color-red); border: 1px solid rgba(248, 113, 113, 0.45);'
             : 'background: rgba(234, 179, 8, 0.18); color: var(--color-yellow); border: 1px solid rgba(234, 179, 8, 0.35);');
         return `
-          <div class="px-3 py-2.5 rounded-xl surface-soft border-l-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2" style="border-left-color: ${badgeColor};">
-            <div class="flex items-center gap-2 min-w-0 flex-1">
-              <input type="checkbox" ${e.paid ? 'checked' : ''} onchange="toggleEntryPaid('${e.id}')" class="w-4 h-4 shrink-0 cursor-pointer" style="accent-color: var(--accent);"/>
-              <span class="text-xs font-semibold text-main truncate ${e.paid ? 'line-through opacity-75' : ''}" title="${String(e.title || '').replace(/"/g, '&quot;')}">${e.title}</span>
-              <span class="text-[10.5px] text-muted truncate max-w-[96px] shrink-0">• ${e.category || 'Geral'}</span>
-              <span class="px-1.5 py-0.5 rounded-full text-[9.5px] font-bold whitespace-nowrap shrink-0" style="${statusStyle}">${statusLabel}</span>
-              ${isExp ? `
-                <input type="date" value="${e.dueDate || ''}" onchange="updateEntryDueDate('${e.id}', this.value)"
-                  title="Data de vencimento" aria-label="Data de vencimento"
-                  class="compact-date-input surface-soft rounded-md px-1.5 py-0.5 text-muted focus:text-main focus:outline-none focus:border-accent w-[106px] shrink-0"/>
-              ` : (e.dueDate ? `<span class="text-[10.5px] text-muted tabular-nums whitespace-nowrap shrink-0">${new Date(e.dueDate+'T00:00:00').toLocaleDateString('pt-BR')}</span>` : '')}
+          <div class="px-3 py-2.5 rounded-xl surface-soft border-l-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 overflow-hidden" style="border-left-color: ${badgeColor};">
+            <div class="flex items-center justify-between sm:justify-start gap-2 min-w-0 sm:flex-1">
+              <div class="flex items-center gap-2 min-w-0 flex-1">
+                <input type="checkbox" ${e.paid ? 'checked' : ''} onchange="toggleEntryPaid('${e.id}')" class="w-4 h-4 shrink-0 cursor-pointer" style="accent-color: var(--accent);"/>
+                <span class="text-xs font-semibold text-main truncate ${e.paid ? 'line-through opacity-75' : ''}" title="${String(e.title || '').replace(/"/g, '&quot;')}">${e.title}</span>
+              </div>
+              <span class="sm:hidden text-xs font-bold tabular-nums whitespace-nowrap shrink-0" style="color:${badgeColor};">${isExp ? '-' : '+'}${fmtBRL(e.amount)}</span>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0 ml-auto">
-              <span class="text-xs font-bold tabular-nums whitespace-nowrap" style="color:${badgeColor};">${isExp ? '-' : '+'}${fmtBRL(e.amount)}</span>
-              <button type="button" onclick="openWalletEditModal('${e.id}')" class="text-muted hover:text-accent p-1 shrink-0" title="Editar">
-                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-              </button>
-              <button type="button" onclick="deleteEntry('${e.id}')" class="text-muted hover:text-rose-400 p-1 shrink-0" title="Excluir">
-                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-              </button>
+            <div class="flex items-center justify-between sm:justify-end gap-2 pl-6 sm:pl-0 min-w-0 shrink-0">
+              <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
+                <span class="text-[10.5px] text-muted truncate max-w-[92px]">${e.category || 'Geral'}</span>
+                <span class="px-1.5 py-0.5 rounded-full text-[9.5px] font-bold whitespace-nowrap shrink-0" style="${statusStyle}">${statusLabel}</span>
+                ${isExp ? `
+                  <input type="date" value="${e.dueDate || ''}" onchange="updateEntryDueDate('${e.id}', this.value)"
+                    title="Data de vencimento" aria-label="Data de vencimento"
+                    class="compact-date-input surface-soft rounded-md px-1.5 py-0.5 text-muted focus:text-main focus:outline-none focus:border-accent w-[104px] shrink-0"/>
+                ` : (e.dueDate ? `<span class="text-[10.5px] text-muted tabular-nums whitespace-nowrap shrink-0">${new Date(e.dueDate+'T00:00:00').toLocaleDateString('pt-BR')}</span>` : '')}
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <span class="hidden sm:inline text-xs font-bold tabular-nums whitespace-nowrap mr-0.5" style="color:${badgeColor};">${isExp ? '-' : '+'}${fmtBRL(e.amount)}</span>
+                <button type="button" onclick="openWalletEditModal('${e.id}')" class="text-muted hover:text-accent p-1 shrink-0 cursor-pointer" title="Editar">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" onclick="deleteEntry('${e.id}')" class="text-muted hover:text-rose-400 p-1 shrink-0 cursor-pointer" title="Excluir">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
             </div>
           </div>
         `;
@@ -18782,6 +18761,81 @@
         : '<span class="text-[11px] text-muted">Conclua uma sessão para acompanhar o tempo por disciplina.</span>';
     }
 
+    // Fonte única sincronizada entre Hoje (Estudo do Dia) e Estudos (Sugestão para estudar hoje) baseada no Ciclo de Estudos
+    function getUnifiedCycleStudySuggestion() {
+      const st = typeof ensureEstudeiState === 'function' ? ensureEstudeiState() : (state.studies || {});
+      const subjects = st.subjects || [];
+      const sessions = st.sessions || [];
+      const cycleBlocks = Array.isArray(st.cycle?.blocks) ? st.cycle.blocks : (Array.isArray(st.cycle) ? st.cycle : []);
+
+      const calcAcc = (subName, subObj) => {
+        const subS = sessions.filter(s => String(s.subject || '').toLowerCase() === String(subName || '').toLowerCase());
+        let cor = subS.reduce((a, s) => a + (Number(s.correct) || 0), 0);
+        let tot = cor + subS.reduce((a, s) => a + (Number(s.wrong) || 0), 0);
+        if (!tot && subObj?.topics?.length) {
+          cor = subObj.topics.reduce((a, t) => a + (Number(t.correct) || 0), 0);
+          tot = subObj.topics.reduce((a, t) => a + (Number(t.questions) || 0), 0);
+        }
+        return tot > 0 ? Math.round((cor / tot) * 100) : null;
+      };
+
+      const findPendingTopic = (subObj) => {
+        const tps = subObj?.topics || [];
+        const pend = tps.find(t => (typeof getTopicStatus === 'function' ? getTopicStatus(t) !== 'done' : !t.done));
+        return pend?.title || pend?.name || tps[0]?.title || tps[0]?.name || 'Revisão dirigida e questões';
+      };
+
+      // 1. Prioridade absoluta: próximo bloco pendente no Ciclo de Estudos
+      const nextBlock = cycleBlocks.find(b => !b.done && Number(b.studiedMinutes || 0) < Number(b.minutes || 50))
+        || cycleBlocks.find(b => !b.done)
+        || cycleBlocks[0];
+
+      if (nextBlock && nextBlock.subject) {
+        const matchSub = subjects.find(s => String(s.name || '').toLowerCase() === String(nextBlock.subject || '').toLowerCase());
+        const topic = nextBlock.topic || findPendingTopic(matchSub);
+        const mins = Math.max(15, Number(nextBlock.minutes) || Number(st.config?.cycleBlockMin) || 50);
+        return {
+          hasData: true,
+          fromCycle: true,
+          subject: nextBlock.subject,
+          topic,
+          minutes: mins,
+          accuracy: calcAcc(nextBlock.subject, matchSub),
+          detail: `${topic} • Bloco do ciclo (${mins} min)`
+        };
+      }
+
+      // 2. Fallback caso o ciclo ainda não tenha blocos cadastrados
+      if (subjects.length) {
+        const ranked = subjects.map(s => {
+          const acc = calcAcc(s.name, s);
+          const pending = (s.topics || []).find(t => (typeof getTopicStatus === 'function' ? getTopicStatus(t) !== 'done' : !t.done));
+          return { sub: s, acc: acc === null ? 55 : acc, hasPending: !!pending, topic: findPendingTopic(s) };
+        }).sort((a, b) => (a.hasPending !== b.hasPending ? (a.hasPending ? -1 : 1) : a.acc - b.acc));
+        const best = ranked[0];
+        const mins = Number(st.config?.cycleBlockMin) || 50;
+        return {
+          hasData: true,
+          fromCycle: false,
+          subject: best.sub.name,
+          topic: best.topic,
+          minutes: mins,
+          accuracy: calcAcc(best.sub.name, best.sub),
+          detail: `${best.topic} • Gere seu ciclo em Planejamento`
+        };
+      }
+
+      return {
+        hasData: false,
+        fromCycle: false,
+        subject: 'Nenhuma disciplina ainda',
+        topic: 'Monte seu ciclo de estudos em Estudos → Planejamento',
+        minutes: 50,
+        accuracy: null,
+        detail: 'Cadastre disciplinas e gere seu ciclo para sincronizar.'
+      };
+    }
+
     function startRecommendedStudyFocus(subjectName, topicTitle) {
       switchStudyMainTab('sessao');
       const pomSub = document.getElementById('stPomSubject');
@@ -19056,36 +19110,16 @@
       const neglected = subStats.filter(s => s.mins === 0 || s.unstudiedCount > 0).sort((a, b) => a.mins - b.mins || (a.lastIso > b.lastIso ? 1 : -1))[0] || null;
       const overdueRevs = revisions.filter(r => r.status === 'pending' && r.dueDate <= todayIso);
 
-      // O que estudar hoje (prioridade: revisão atrasada -> baixo acerto -> negligenciada/edital)
+      // O que estudar hoje — 100% sincronizado com o card Estudo do Dia (Ciclo de Estudos)
       if (focusEl) {
-        let recTitle = '', recDetail = '', recSub = '', recTop = '';
-        if (overdueRevs.length) {
-          recSub = overdueRevs[0].subject || '';
-          recTop = overdueRevs[0].topic || '';
-          recTitle = `Revisar ${recSub}`;
-          recDetail = `${recTop ? `${recTop} • ` : ''}${overdueRevs.length} revisão(ões) pendente(s) para hoje`;
-        } else if (weakTopic) {
-          recSub = weakTopic.subject;
-          recTop = weakTopic.topic;
-          recTitle = `Reforçar ${weakTopic.subject}`;
-          recDetail = `${weakTopic.topic} está com ${weakTopic.acc}% de acerto (${weakTopic.tot}q)`;
-        } else if (neglected) {
-          recSub = neglected.name;
-          recTop = neglected.nextTopic;
-          recTitle = `Avançar em ${neglected.name}`;
-          recDetail = neglected.nextTopic ? `Próximo tópico do edital: ${neglected.nextTopic}` : 'Disciplina ainda sem horas registradas';
-        } else if (subjects[0]) {
-          recSub = subjects[0].name;
-          recTitle = `Continuar ${subjects[0].name}`;
-          recDetail = 'Mantenha a consistência com questões ou revisão ativa';
-        }
-        const safeSub = escapeHtml(recSub).replace(/'/g, "\\'");
-        const safeTop = escapeHtml(recTop).replace(/'/g, "\\'");
+        const unified = getUnifiedCycleStudySuggestion();
+        const safeSub = escapeHtml(unified.subject).replace(/'/g, "\\'");
+        const safeTop = escapeHtml(unified.topic).replace(/'/g, "\\'");
         focusEl.innerHTML = `
           <div class="min-w-0">
-            <span class="text-[10px] uppercase tracking-wider font-bold text-accent block">Sugestão para estudar hoje</span>
-            <strong class="text-xs sm:text-sm font-bold text-main block truncate">${escapeHtml(recTitle || 'Iniciar bloco de estudo')}</strong>
-            <span class="text-[11px] text-muted block truncate">${escapeHtml(recDetail || 'Selecione uma disciplina na Sessão de estudos')}</span>
+            <span class="text-[10px] uppercase tracking-wider font-bold text-accent block">${unified.fromCycle ? 'Sugestão do Ciclo para hoje' : 'Sugestão para estudar hoje'}</span>
+            <strong class="text-xs sm:text-sm font-bold text-main block truncate">${escapeHtml(unified.subject)}</strong>
+            <span class="text-[11px] text-muted block truncate">${escapeHtml(unified.detail)}</span>
           </div>
           <button type="button" onclick="startRecommendedStudyFocus('${safeSub}', '${safeTop}')" class="px-3.5 py-1.5 rounded-full btn-accent text-xs font-semibold shrink-0 flex items-center gap-1.5 cursor-pointer">
             <i data-lucide="play" class="w-3 h-3"></i> Iniciar foco
@@ -22061,6 +22095,17 @@
       const show = typeof force === 'boolean' ? force : menu.classList.contains('hidden');
       menu.classList.toggle('hidden', !show);
       if (show && window.lucide) lucide.createIcons();
+    }
+
+    function toggleQuickForm(formId, focusId) {
+      const form = document.getElementById(formId);
+      if (!form) return;
+      const opening = form.classList.contains('hidden');
+      form.classList.toggle('hidden', !opening);
+      if (opening && focusId) {
+        setTimeout(() => { document.getElementById(focusId)?.focus(); }, 30);
+      }
+      if (window.lucide) lucide.createIcons();
     }
 
     function toggleSidebarPomControls(force) {
